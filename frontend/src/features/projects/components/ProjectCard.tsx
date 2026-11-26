@@ -21,7 +21,7 @@ export function ProjectCard({ project, className, style }: { project: Project; c
     <Card as="article" interactive className={cn('group flex h-full flex-col', className)} style={style}>
       <div className="flex flex-wrap items-center gap-2">
         <ProjectStatusBadge status={project.status} />
-        <Badge tone="primary">{formatStatus(project.methodology, locale)}</Badge>
+        <Badge>{formatStatus(project.methodology, locale)}</Badge>
       </div>
       <h2 className="mt-4 text-h4 sm:text-h3">
         {/* Liên kết kéo giãn phủ toàn thẻ: cả thẻ bấm được nhưng chỉ một điểm dừng Tab */}

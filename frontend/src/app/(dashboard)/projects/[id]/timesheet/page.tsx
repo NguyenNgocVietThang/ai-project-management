@@ -156,7 +156,7 @@ export default function TimesheetPage() {
             <div className="max-h-[32rem] overflow-auto">
               <table className="w-full min-w-[640px] text-body-sm">
                 <caption className="sr-only">{t('entriesCaption')}</caption>
-                <thead className="sticky top-0 z-10 bg-muted text-left text-caption uppercase text-muted-foreground">
+                <thead className="sticky top-0 z-10 bg-muted text-left text-caption text-muted-foreground">
                   <tr>
                     <th scope="col" className="px-4 py-3 font-medium">{t('date')}</th>
                     <th scope="col" className="px-4 py-3 font-medium">{t('member')}</th>
@@ -212,7 +212,7 @@ function Metric({
     <Card className={cn(alert && 'border-warning/40')}>
       <div className={cn('flex items-center gap-2', alert ? 'text-warning' : 'text-primary')}>
         {icon}
-        <span className="text-overline uppercase text-muted-foreground">{label}</span>
+        <span className="text-overline text-muted-foreground">{label}</span>
       </div>
       <p className="mt-3 text-h3 tabular-nums">{value}</p>
     </Card>

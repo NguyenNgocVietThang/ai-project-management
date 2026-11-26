@@ -12,6 +12,12 @@
       "runtimeExecutable": "powershell",
       "runtimeArgs": ["-NoProfile", "-Command", "Set-Location backend; .venv/Scripts/uvicorn.exe app.main:app --host 0.0.0.0 --port 8000 --reload"],
       "port": 8000
+    },
+    {
+      "name": "backend-qa-tmp",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "$be = (Resolve-Path backend).Path; Set-Location 'C:/Users/VIET THANG/AppData/Local/Temp/claude/42899b1abcf49aec/6e7046b9-57a4-4d66-9810-2a1942c870fe/scratchpad/be'; & \"$be/.venv/Scripts/uvicorn.exe\" app.main:app --app-dir \"$be\" --host 0.0.0.0 --port 8000"],
+      "port": 8000
     }
   ]
 }

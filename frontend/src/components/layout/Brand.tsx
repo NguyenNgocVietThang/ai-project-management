@@ -1,13 +1,14 @@
 import { Layers } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
-export function Brand({ compact = false }: { compact?: boolean }) {
+// Logo phẳng: glyph một màu trên nền bậc raised, wordmark bằng font giao diện.
+export function Brand({ compact = false, markOnly = false }: { compact?: boolean; markOnly?: boolean }) {
   const t = useTranslations('shell')
   return <div className="flex min-w-0 items-center gap-3">
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/75 text-primary-foreground shadow-soft"><Layers className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" /></span>
-    <span className={compact ? 'hidden sm:block' : ''}>
-      <span className="block text-lead font-semibold tracking-tight">AI Project<span className="text-primary">.</span></span>
-      <span className="block whitespace-nowrap text-[0.625rem] font-medium tracking-[0.08em] text-muted-foreground">{t('brandSubtitle')}</span>
-    </span>
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-accent text-primary"><Layers className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /></span>
+    {!markOnly && <span className={compact ? 'hidden sm:block' : ''}>
+      <span className="block text-body font-medium leading-5">AI Project</span>
+      <span className="block whitespace-nowrap text-caption text-muted-foreground">{t('brandSubtitle')}</span>
+    </span>}
   </div>
 }

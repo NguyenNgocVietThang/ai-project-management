@@ -36,7 +36,7 @@ export function ChangeRequestList({
     return (
       <SkeletonRegion label={tw('loadingChangeRequests')} className="space-y-3">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="space-y-3 rounded-xl border border-border/80 bg-card p-4 shadow-soft">
+          <div key={i} className="space-y-3 rounded-xl border border-border/80 bg-card p-4">
             <div className="flex items-center justify-between gap-3">
               <Skeleton className="h-4 w-2/3" />
               <Skeleton className="h-6 w-20 rounded-full" />

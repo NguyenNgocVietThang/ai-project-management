@@ -28,7 +28,7 @@ export function SkeletonText({ lines = 3, className }: { lines?: number; classNa
 /** Card giả có cùng bố cục với card thật (badge, tiêu đề, mô tả, thanh tiến độ). */
 export function SkeletonCard({ className }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={cn('rounded-xl border border-border/80 bg-card p-6 shadow-soft', className)}>
+    <div aria-hidden="true" className={cn('rounded-xl border border-border/80 bg-card p-6 ', className)}>
       <div className="flex gap-2"><Skeleton className="h-6 w-20 rounded-full" /><Skeleton className="h-6 w-16 rounded-full" /></div>
       <Skeleton className="mt-4 h-6 w-2/3" />
       <SkeletonText lines={2} className="mt-3" />
@@ -42,7 +42,7 @@ export function SkeletonStatGrid({ count = 4 }: { count?: number }) {
   return (
     <div className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="rounded-xl border border-border/80 bg-card p-4 shadow-soft sm:p-6">
+        <div key={i} className="rounded-xl border border-border/80 bg-card p-4 sm:p-6">
           <div className="flex justify-between"><Skeleton className="h-4 w-20" /><Skeleton className="h-8 w-8 rounded-lg" /></div>
           <Skeleton className="mt-6 h-9 w-16" />
         </div>
@@ -53,7 +53,7 @@ export function SkeletonStatGrid({ count = 4 }: { count?: number }) {
 
 export function SkeletonTable({ rows = 6, cols = 4 }: { rows?: number; cols?: number }) {
   return (
-    <div aria-hidden="true" className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-soft">
+    <div aria-hidden="true" className="overflow-hidden rounded-xl border border-border/80 bg-card">
       <div className="flex gap-4 border-b bg-muted/50 px-4 py-3">
         {Array.from({ length: cols }, (_, i) => <Skeleton key={i} className="h-4 flex-1" />)}
       </div>

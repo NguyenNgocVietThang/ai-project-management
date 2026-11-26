@@ -1,29 +1,26 @@
 'use client'
 
-import { ArrowRight, ArrowUpRight, CalendarDays } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useFormatter, useTranslations } from 'next-intl'
 import { ButtonLink } from '@/components/common/Button'
 import { ErrorState } from '@/components/common/PageState'
-import { RevealText } from '@/components/motion/RevealText'
 import { SectionHeader } from '@/components/ui/PageHeader'
 import { SkeletonCard, SkeletonPageHeader, SkeletonRegion, SkeletonStatGrid } from '@/components/ui/Skeleton'
 import { ActiveProjectsGrid } from '@/features/dashboard/components/ActiveProjectsGrid'
+import { ProjectTimeline } from '@/features/dashboard/components/ProjectTimeline'
 import { MyTasksList } from '@/features/dashboard/components/MyTasksList'
 import { RecentActivityFeed } from '@/features/dashboard/components/RecentActivityFeed'
 import { StatsRow } from '@/features/dashboard/components/StatsRow'
 import { useDashboardSummary } from '@/features/dashboard/hooks/useDashboard'
-import { useAuth } from '@/hooks/useAuth'
 import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 
 export default function DashboardPage() {
   const getApiErrorMessage = useApiErrorMessage()
-  const { user } = useAuth()
   const { data, isLoading, isError, error, refetch } = useDashboardSummary()
   const t = useTranslations('home')
   const tc = useTranslations('common')
   const format = useFormatter()
   const now = new Date()
-  const hour = now.getHours()
 
   // Khung xương có cùng bố cục với trang thật: đầu trang, 4 chỉ số, lưới dự án.
   if (isLoading) {
@@ -42,32 +39,31 @@ export default function DashboardPage() {
     return <ErrorState message={getApiErrorMessage(error)} onRetry={() => void refetch()} retryLabel={tc('retry')} />
   }
 
-  const greeting = t('greeting', {
-    greeting: t(hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'),
-    name: user?.full_name?.split(' ').filter(Boolean).at(-1) ?? '',
-  })
-
   return (
     <div className="space-y-8">
-      {/* Ảnh phong cảnh đổi theo theme; lớp phủ giữ tiêu đề và hành động dễ đọc */}
-      <header className="dusk-landscape flex min-h-56 flex-col justify-end gap-6 rounded-2xl border border-border/50 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+      {/* Tiêu đề nêu ngữ cảnh (tên trang + ngày), không chào hỏi */}
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <RevealText text={greeting} className="text-2xl font-medium tracking-tight sm:text-4xl" />
-          <p className="mt-2 max-w-prose-ui text-body-sm text-muted-foreground sm:text-body">{t('subtitle')}</p>
+          <h1 className="text-h1">{t('title')}</h1>
+          <p className="mt-1 text-body-sm text-muted-foreground">
+            {format.dateTime(now, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+          </p>
         </div>
-        <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
-          <span className="inline-flex items-center gap-2 text-body-sm text-muted-foreground">
-            <CalendarDays className="h-4 w-4" aria-hidden="true" />
-            {format.dateTime(now, { day: 'numeric', month: 'short', year: 'numeric' })}
-          </span>
-          <ButtonLink href="/portfolios" variant="outline">
-            {t('viewPortfolios')}
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </ButtonLink>
-        </div>
+        <ButtonLink href="/portfolios" variant="outline">{t('viewPortfolios')}</ButtonLink>
       </header>
 
       <StatsRow stats={data.stats} />
+
+      <ProjectTimeline
+        today={now}
+        rows={data.active_projects.map(p => ({
+          id: p.id,
+          name: p.name,
+          daysRemaining: p.days_remaining,
+          progressPercent: p.progress_percent,
+          href: `/projects/${p.id}/overview`,
+        }))}
+      />
 
       <section aria-labelledby="active-projects-title">
         <SectionHeader
@@ -75,7 +71,7 @@ export default function DashboardPage() {
           title={t('projects')}
           description={t('projectSubtitle')}
           action={
-            <ButtonLink href="/projects" variant="ghost" className="text-primary">
+            <ButtonLink href="/projects" variant="ghost">
               {t('viewProjects')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>

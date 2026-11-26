@@ -35,7 +35,7 @@ export function EmailVerificationBanner({
     // Banner cảnh báo dùng token warning (tự đổi sáng/tối), không hard-code bảng màu amber.
     <section
       aria-labelledby="email-verification-title"
-      className="mb-6 animate-fade-in rounded-xl border border-warning/25 bg-warning-soft p-4 shadow-xs sm:p-6"
+      className="mb-6 animate-fade-in rounded-xl border border-warning/25 bg-warning-soft p-4 sm:p-6"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -43,7 +43,7 @@ export function EmailVerificationBanner({
             <MailWarning className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <h2 id="email-verification-title" className="text-body font-semibold text-foreground">
+            <h2 id="email-verification-title" className="text-body font-medium text-foreground">
                {tAccount('verifyYourEmailAddress')} </h2>
             <p className="mt-1 max-w-prose-ui break-words text-body-sm text-muted-foreground">
                {tAccount('weSentAVerificationLinkTo')} {email} {tAccount('youCanContinueUsingYourAccountWhileYouVerifyIt')} </p>

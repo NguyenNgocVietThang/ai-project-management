@@ -93,7 +93,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
             <li key={crumb.href} className={cn('flex min-w-0 items-center gap-1', hiddenOnMobile && 'hidden md:flex')}>
               <ChevronRight className={cn('h-4 w-4 shrink-0 text-muted-foreground/70', index === 0 && 'hidden sm:block')} aria-hidden="true" />
               {last ? (
-                <span aria-current="page" className="truncate font-semibold text-foreground">{crumb.label}</span>
+                <span aria-current="page" className="truncate font-medium text-foreground">{crumb.label}</span>
               ) : (
                 <Link href={crumb.href} className="truncate rounded-md px-1 text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4">
                   {crumb.label}

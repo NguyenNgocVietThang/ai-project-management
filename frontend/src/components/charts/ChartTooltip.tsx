@@ -63,7 +63,7 @@ export function ChartTooltip({
                 style={{ background: entryColor(entry) }}
               />
               <span className="text-muted-foreground">{entry.name}</span>
-              <span className="ml-auto pl-3 font-semibold tabular-nums text-foreground">{shown}</span>
+              <span className="ml-auto pl-3 font-medium tabular-nums text-foreground">{shown}</span>
             </li>
           )
         })}

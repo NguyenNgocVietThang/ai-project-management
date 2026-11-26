@@ -7,7 +7,6 @@ import { useLocale, useTranslations } from 'next-intl'
  * Hiển thị tối đa 20 task, kèm badge quá hạn và mức nghiêm trọng
  */
 import Link from 'next/link'
-import { AlertTriangle, Flag } from 'lucide-react'
 import { Badge, type BadgeTone } from '@/components/ui/Badge'
 import { Card, CardTitle } from '@/components/ui/Card'
 import { formatDate, formatStatus } from '@/lib/format'
@@ -37,31 +36,29 @@ function TaskRow({ task }: { task: MyTaskItem }) {
   return (
     <Link
       href={`/projects/${task.project_id}/tasks`}
-      className="group flex min-h-11 items-start gap-3 rounded-lg p-3 transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex min-h-11 items-start gap-3 rounded-lg p-3 transition-colors hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span
         aria-hidden="true"
         className={cn('mt-2 h-2 w-2 shrink-0 rounded-full', STATUS_DOT[task.status.toLowerCase()] ?? 'bg-muted-foreground')}
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-body-sm font-medium text-foreground transition-colors group-hover:text-primary">
+        <p className="truncate text-body-sm font-medium text-foreground">
           {task.name}
         </p>
         <p className="mt-1 truncate text-caption text-muted-foreground">{task.project_name}</p>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-1">
         <Badge size="sm" tone={PRIORITY_TONE[task.priority.toLowerCase()] ?? 'neutral'}>
-          <Flag className="h-3 w-3" aria-hidden="true" />
           {formatStatus(task.priority, locale)}
         </Badge>
         {task.is_overdue && (
-          <span className="flex items-center gap-1 text-caption font-medium text-destructive">
-            <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+          <span className="font-mono text-caption tabular-nums text-destructive">
             {task.due_date ? formatDate(task.due_date, locale) : t('overdue')}
           </span>
         )}
         {!task.is_overdue && task.due_date && (
-          <span className="text-caption text-muted-foreground">{formatDate(task.due_date, locale)}</span>
+          <span className="font-mono text-caption tabular-nums text-muted-foreground">{formatDate(task.due_date, locale)}</span>
         )}
       </div>
     </Link>
@@ -78,7 +75,7 @@ export function MyTasksList({ tasks }: MyTasksListProps) {
     <Card as="section" flush className="overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-4 sm:px-6">
         <CardTitle>{t('myTasks')}</CardTitle>
-        <Badge tone="primary" size="sm" className="tabular-nums">{tasks.length}</Badge>
+        <span className="font-mono text-caption tabular-nums text-muted-foreground">{tasks.length}</span>
       </div>
       <div className="divide-y">
         {tasks.length === 0 ? (

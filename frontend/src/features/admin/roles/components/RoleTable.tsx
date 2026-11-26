@@ -41,7 +41,7 @@ export function RoleTable({
       {/* Bảng tự cuộn bên trong wrapper, thead dính khi cuộn dọc */}
       <div className="max-h-[70vh] overflow-auto">
         <table className="w-full min-w-[720px] text-left text-body-sm">
-          <thead className="sticky top-0 z-10 bg-card text-caption uppercase text-muted-foreground">
+          <thead className="sticky top-0 z-10 bg-card text-caption text-muted-foreground">
             <tr className="bg-muted/50">
               <th scope="col" className="px-4 py-3 font-medium"> {tAccount('role')} </th>
               <th scope="col" className="px-4 py-3 font-medium"> {tAccount('permissions')} </th>

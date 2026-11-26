@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { AlertTriangle, ShieldAlert, Sparkles } from 'lucide-react'
+import { AlertTriangle, ShieldAlert } from 'lucide-react'
 import { Alert } from '@/components/common/Alert'
 import { Button } from '@/components/common/Button'
 import { Badge, type BadgeTone } from '@/components/ui/Badge'
@@ -93,8 +93,7 @@ export function RiskWidget({ projectId }: { projectId: number }) {
           disabled={isRunning}
           onClick={() => void runScan()}
         >
-          {!requestMutation.isPending && <Sparkles className="h-4 w-4" aria-hidden="true" />}
-          {t('scanRisk')}
+                    {t('scanRisk')}
         </Button>
       </CardHeader>
 
@@ -147,7 +146,7 @@ export function RiskWidget({ projectId }: { projectId: number }) {
 
             {parsed.factors.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-overline uppercase text-muted-foreground">{t('riskFactors')}</h4>
+                <h4 className="text-overline text-muted-foreground">{t('riskFactors')}</h4>
                 <ul className="space-y-2">
                   {parsed.factors.map((factor, index) => {
                     const severity = isRiskLevel(factor.severity) ? factor.severity : 'MEDIUM'
@@ -170,7 +169,7 @@ export function RiskWidget({ projectId }: { projectId: number }) {
 
             {parsed.suggestions.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-overline uppercase text-muted-foreground">{t('mitigation')}</h4>
+                <h4 className="text-overline text-muted-foreground">{t('mitigation')}</h4>
                 <ul className="list-disc space-y-1 pl-6 text-body-sm text-foreground">
                   {parsed.suggestions.map((suggestion, index) => (
                     <li key={index}>{suggestion}</li>

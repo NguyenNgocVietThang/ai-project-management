@@ -178,7 +178,7 @@ function DeletePhaseDialog({ phase, phases, onClose, onDelete, isLoading }: { ph
   </Modal>
 }
 
-const TEXTAREA_CLASS = 'min-h-24 w-full rounded-lg border border-input bg-card p-3 text-body shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-body-sm'
+const TEXTAREA_CLASS = 'min-h-24 w-full rounded-lg border border-input bg-card p-3 text-body transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-body-sm'
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) { return <label className="block space-y-2 text-body-sm font-medium"><span>{label}</span>{children}</label> }
 function Empty({ label }: { label: string }) { return <p className="rounded-lg border border-dashed bg-card/60 p-4 text-center text-body-sm text-muted-foreground">{label}</p> }
@@ -198,7 +198,7 @@ function WBSSkeleton() {
   const t = useTranslations('wbs')
   return <SkeletonRegion label={t('loading')} className="space-y-4">
     <div className="space-y-2"><Skeleton className="h-7 w-48" /><Skeleton className="h-4 w-72 max-w-full" /></div>
-    <div className="space-y-4">{[0, 1].map(i => <div key={i} className="rounded-xl border border-border/80 bg-card p-4 shadow-soft"><Skeleton className="h-5 w-1/3" /><SkeletonText lines={1} className="mt-3 w-1/2" /></div>)}</div>
+    <div className="space-y-4">{[0, 1].map(i => <div key={i} className="rounded-xl border border-border/80 bg-card p-4"><Skeleton className="h-5 w-1/3" /><SkeletonText lines={1} className="mt-3 w-1/2" /></div>)}</div>
     <div className="grid gap-6 xl:grid-cols-2"><SkeletonCard /><SkeletonCard /></div>
   </SkeletonRegion>
 }

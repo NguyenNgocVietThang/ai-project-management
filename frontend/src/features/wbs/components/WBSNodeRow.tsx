@@ -17,7 +17,7 @@ export function WBSNodeRow({ name, kind, status, statusCode, dates, count, actio
         <ChevronDown className={`mt-1 h-5 w-5 shrink-0 transition-transform ${expanded ? '' : '-rotate-90'}`} aria-hidden="true" />
         <span className="min-w-0 flex-1">
           <span className="mb-1 block text-xs text-muted-foreground">{kind}</span>
-          <span className="block break-words text-sm font-semibold [overflow-wrap:anywhere]">{name}</span>
+          <span className="block break-words text-sm font-medium [overflow-wrap:anywhere]">{name}</span>
           <span id={`${contentId}-metadata`} className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground"><span>{count}</span><span>{dates}</span></span>
           <Badge tone={tone} size="sm" className="mt-2">{status}</Badge>
         </span>

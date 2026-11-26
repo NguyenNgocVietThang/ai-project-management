@@ -27,7 +27,7 @@ export function ChatMessageItem({ message, isOwn }: Props) {
         </div>
         <p
           className={cn(
-            'whitespace-pre-wrap break-words rounded-2xl px-4 py-2 text-body-sm',
+            'whitespace-pre-wrap break-words rounded-xl px-4 py-2 text-body-sm',
             isOwn ? 'rounded-br-md bg-primary text-primary-foreground' : 'rounded-bl-md bg-muted text-foreground'
           )}
         >

@@ -58,7 +58,7 @@ export default function VersionsPage() {
         <SkeletonRegion label={t('loading')} className="grid gap-6 xl:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
           <div className="space-y-3">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="space-y-3 rounded-xl border border-border/80 bg-card p-4 shadow-soft">
+              <div key={i} className="space-y-3 rounded-xl border border-border/80 bg-card p-4">
                 <Skeleton className="h-4 w-1/2" />
                 <Skeleton className="h-3 w-3/4" />
                 <div className="flex gap-2"><Skeleton className="h-9 w-20" /><Skeleton className="h-9 w-24" /></div>
@@ -133,12 +133,12 @@ export default function VersionsPage() {
                   <li
                     key={version.id}
                     className={cn(
-                      'rounded-xl border border-border/80 bg-card p-4 shadow-soft transition-colors duration-200',
+                      'rounded-xl border border-border/80 bg-card p-4 transition-colors duration-200',
                       (isBase || isTarget) && 'border-primary/40'
                     )}
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <strong className="text-body-sm font-semibold tabular-nums text-foreground">{t('versionNumber', { number: version.version_number })}</strong>
+                      <strong className="text-body-sm font-medium tabular-nums text-foreground">{t('versionNumber', { number: version.version_number })}</strong>
                       <span className="min-w-0 break-words text-body-sm text-foreground">{version.label}</span>
                       {version.is_baseline && <Badge tone="primary" size="sm">{t('baseline')}</Badge>}
                     </div>

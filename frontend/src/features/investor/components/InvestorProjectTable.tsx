@@ -15,7 +15,7 @@ export function InvestorProjectTable({ projects }: { projects: InvestorProjectRo
     <Card flush className="overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-body-sm">
-          <thead className="bg-muted/50 text-left text-caption uppercase text-muted-foreground">
+          <thead className="bg-muted/50 text-left text-caption text-muted-foreground">
             <tr>
               <th scope="col" className="px-4 py-3 font-medium">{t('table.project')}</th>
               <th scope="col" className="px-4 py-3 font-medium">{t('table.progress')}</th>

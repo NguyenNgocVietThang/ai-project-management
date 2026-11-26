@@ -21,7 +21,7 @@ type VerificationState =
 function VerifyEmailSkeleton({ label }: { label: string }) {
   return (
     <SkeletonRegion label={label} className="flex flex-col items-center gap-6 text-center">
-      <Skeleton className="h-14 w-14 rounded-2xl" />
+      <Skeleton className="h-14 w-14 rounded-xl" />
       <div className="flex w-full flex-col items-center gap-2">
         <Skeleton className="h-8 w-1/2" />
         <Skeleton className="h-4 w-3/4" />
@@ -89,14 +89,14 @@ function VerifyEmailContent() {
   return (
     <div className="flex flex-col items-center gap-6 text-center" aria-live="polite">
       {state.status === 'loading' ? (
-        <Skeleton className="h-14 w-14 rounded-2xl" />
+        <Skeleton className="h-14 w-14 rounded-xl" />
       ) : (
         // Ô biểu tượng trạng thái: nền nhạt cùng tông với biểu tượng.
         <span
           className={
             isSuccess
-              ? 'flex h-14 w-14 animate-scale-in items-center justify-center rounded-2xl bg-success-soft ring-8 ring-success-soft/40'
-              : 'flex h-14 w-14 animate-scale-in items-center justify-center rounded-2xl bg-destructive/10 ring-8 ring-destructive/5'
+              ? 'flex h-14 w-14 animate-scale-in items-center justify-center rounded-xl bg-success-soft ring-8 ring-success-soft/40'
+              : 'flex h-14 w-14 animate-scale-in items-center justify-center rounded-xl bg-destructive/10 ring-8 ring-destructive/5'
           }
         >
           {isSuccess ? (

@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { AlertTriangle, Download, FileText, Sparkles } from 'lucide-react'
+import { AlertTriangle, Download, FileText } from 'lucide-react'
 import { Button } from '@/components/common/Button'
 import { Label } from '@/components/common/Label'
 import { EmptyState, ErrorState, LoadingState } from '@/components/common/PageState'
@@ -117,11 +117,9 @@ export default function DocumentsPage() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button fullWidth={false} className="w-full sm:w-auto" onClick={() => requestDoc('SRS')} isLoading={pendingType === 'SRS'} disabled={generate.isPending}>
-              {pendingType !== 'SRS' && <Sparkles className="h-4 w-4" aria-hidden="true" />}
               {t('generateSrs')}
             </Button>
             <Button fullWidth={false} className="w-full sm:w-auto" variant="outline" onClick={() => requestDoc('BRD')} isLoading={pendingType === 'BRD'} disabled={generate.isPending}>
-              {pendingType !== 'BRD' && <Sparkles className="h-4 w-4" aria-hidden="true" />}
               {t('generateBrd')}
             </Button>
           </div>
@@ -142,14 +140,14 @@ export default function DocumentsPage() {
               const percent = doc.progress.total_groups > 0 ? Math.round((doc.progress.completed_groups / doc.progress.total_groups) * 100) : 0
               const downloading = download.isPending && download.variables?.id === doc.id
               return (
-                <li key={doc.id} className="flex min-w-0 flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 shadow-soft sm:p-6">
+                <li key={doc.id} className="flex min-w-0 flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 sm:p-6">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-start gap-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent" aria-hidden="true">
                         <FileText className="h-5 w-5 text-accent-foreground" />
                       </span>
                       <div className="min-w-0">
-                        <p className="break-words text-body font-semibold text-foreground">{t('docTitle', { type: doc.doc_type, version: doc.version })}</p>
+                        <p className="break-words text-body font-medium text-foreground">{t('docTitle', { type: doc.doc_type, version: doc.version })}</p>
                         <p className="text-caption text-muted-foreground">
                           {t(`languages.${doc.language}`)} · <time dateTime={doc.created_at}>{formatDateTime(doc.created_at, locale)}</time>
                         </p>

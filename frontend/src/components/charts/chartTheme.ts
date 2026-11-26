@@ -49,7 +49,7 @@ export function colorForStatus(status: string, index = 0): string {
 }
 
 /** Kiểu chữ cho nhãn trục. */
-export const axisTick = { fill: 'hsl(var(--muted-foreground))', fontSize: 12 } as const
+export const axisTick = { fill: 'hsl(var(--muted-foreground))', fontSize: 11, fontFamily: 'var(--font-mono)' } as const
 
 /** Props chung cho XAxis/YAxis: không vạch, không đường trục, chữ muted. */
 export const axisProps = {
@@ -61,12 +61,12 @@ export const axisProps = {
 /** Props chung cho CartesianGrid. */
 export const gridProps = {
   stroke: chartColors.grid,
-  strokeDasharray: '3 3',
+  strokeOpacity: 0.7,
 } as const
 
 /** Con trỏ dọc nét đứt cho biểu đồ đường/vùng. */
 export const lineCursor = {
-  stroke: chartColors.primary,
+  stroke: chartColors.muted,
   strokeWidth: 1,
   strokeDasharray: '4 4',
 } as const

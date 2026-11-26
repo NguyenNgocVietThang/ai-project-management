@@ -89,7 +89,7 @@ export default function PortfolioDetailPage() {
         {/* Bảng tự cuộn ngang trong khung, trang không bị cuộn ngang */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-body-sm">
-            <thead className="bg-muted/50 text-left text-caption uppercase text-muted-foreground">
+            <thead className="bg-muted/50 text-left text-caption text-muted-foreground">
               <tr><th scope="col" className="px-4 py-3 font-medium">{tw('project')}</th><th scope="col" className="px-4 py-3 font-medium">{tw('progress')}</th><th scope="col" className="px-4 py-3 font-medium">{tw('overdue')}</th><th scope="col" className="px-4 py-3 font-medium">{tw('budgetUsed')}</th></tr>
             </thead>
             <tbody>
@@ -134,8 +134,8 @@ function Metric({ icon: Icon, label, value, nested = false, className, style }: 
   return (
     <Card className={cn(nested && 'bg-muted/30 p-4 shadow-none sm:p-4', className)} style={style}>
       <div className="flex items-center gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent"><Icon className="h-4 w-4 text-accent-foreground" aria-hidden="true" /></span>
-        <span className="text-caption font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border"><Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" /></span>
+        <span className="text-caption font-medium text-muted-foreground">{label}</span>
       </div>
       <p className="mt-4 break-words text-h4 tabular-nums sm:text-h3">{value}</p>
     </Card>

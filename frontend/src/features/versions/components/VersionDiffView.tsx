@@ -58,7 +58,7 @@ export function VersionDiffView({ diff }: { diff: VersionDiff }) {
           ...group.changed.map((item) => ({ kind: 'changed' as const, item })),
         ]
         return (
-          <section key={entity} className="rounded-xl border border-border/80 bg-card p-4 shadow-soft" aria-labelledby={`diff-${entity}`}>
+          <section key={entity} className="rounded-xl border border-border/80 bg-card p-4" aria-labelledby={`diff-${entity}`}>
             <h4 id={`diff-${entity}`} className="text-h4 text-foreground">{t(`entities.${entity}`)}</h4>
             <p className="mt-1 text-caption text-muted-foreground">{t('summary', { added: counts.added, removed: counts.removed, changed: counts.changed })}</p>
             <ul className="mt-3 space-y-2">
@@ -72,7 +72,7 @@ export function VersionDiffView({ diff }: { diff: VersionDiff }) {
                         <Icon className="h-3 w-3" strokeWidth={3} />
                       </span>
                       <ItemTitle item={item} isDependency={isDependency} />
-                      <Badge tone={style.tone} size="sm" className="uppercase">{t(`kind.${kind}`)}</Badge>
+                      <Badge tone={style.tone} size="sm" className="">{t(`kind.${kind}`)}</Badge>
                     </div>
                     {kind === 'changed' && item.changes && (
                       <dl className="mt-2 space-y-1 pl-7 text-caption">

@@ -28,7 +28,7 @@ export function SegmentedControl<T extends string>({ value, onChange, options, l
             className={cn(
               'inline-flex min-h-9 items-center justify-center gap-2 rounded-md px-3 text-body-sm font-medium transition-[background-color,color,box-shadow] duration-200',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              active ? 'bg-card text-foreground shadow-soft' : 'text-muted-foreground hover:text-foreground'
+              active ? 'bg-card text-foreground ' : 'text-muted-foreground hover:text-foreground'
             )}
           >
             {Icon && <Icon className="h-4 w-4" aria-hidden="true" />}

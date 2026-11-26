@@ -25,7 +25,7 @@ export function SprintWorkspace({ tasks, sprints, onOpen }: { tasks: Task[]; spr
       <Select id={controlId} value={active.key} onChange={event => setSelected(event.target.value)}>{groups.map(group => <option key={group.key} value={group.key} aria-label={`${name(group)} · ${t('laneLoaded', { count: group.tasks.length })}`}>{name(group)} · {group.tasks.length}</option>)}</Select>
     </div>
     <nav aria-label={t('sprintNavigator')} className="sticky top-36 hidden min-w-0 rounded-lg border bg-muted p-2 lg:block">
-      <h3 className="px-2 py-2 text-body-sm font-semibold">{t('sprintNavigator')}</h3>
+      <h3 className="px-2 py-2 text-body-sm font-medium">{t('sprintNavigator')}</h3>
       <div className="max-h-[calc(100dvh-12rem)] space-y-1 overflow-y-auto overscroll-contain">{groups.map(group => <button key={group.key} type="button" aria-label={`${name(group)} · ${t('laneLoaded', { count: group.tasks.length })}`} aria-current={active.key === group.key ? 'true' : undefined} onClick={() => setSelected(group.key)} className={cn('flex min-h-12 w-full min-w-0 items-start gap-2 rounded-md border border-transparent px-3 py-2 text-left transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none', active.key === group.key && 'border-primary/30 bg-accent text-accent-foreground')}>
         <span className="min-w-0 flex-1 text-body-sm font-medium [overflow-wrap:anywhere]">{name(group)}</span><span className="pt-0.5 text-caption tabular-nums">{group.tasks.length}</span>
       </button>)}</div>

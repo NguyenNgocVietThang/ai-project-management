@@ -102,7 +102,7 @@ export function ChatPanel({ projectId }: Props) {
             {[0, 1, 2, 3].map(i => (
               <div key={i} className={cn('flex items-end gap-3', i % 2 === 1 && 'flex-row-reverse')}>
                 <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
-                <Skeleton className={cn('h-12 rounded-2xl', i % 2 === 1 ? 'w-1/3' : 'w-1/2')} />
+                <Skeleton className={cn('h-12 rounded-xl', i % 2 === 1 ? 'w-1/3' : 'w-1/2')} />
               </div>
             ))}
           </div>
@@ -170,7 +170,7 @@ export function ChatPanel({ projectId }: Props) {
           placeholder={t('chat.placeholder')}
           aria-label={t('chat.compose')}
           rows={1}
-          className="max-h-32 min-h-11 flex-1 resize-none rounded-lg border border-input bg-card px-3 py-2 text-body shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-body-sm"
+          className="max-h-32 min-h-11 flex-1 resize-none rounded-lg border border-input bg-card px-3 py-2 text-body transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-body-sm"
         />
         <Button
           onClick={handleSend}

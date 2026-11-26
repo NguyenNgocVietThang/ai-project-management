@@ -37,7 +37,7 @@ function KanbanColumn({ status, tasks, onOpen }: { status: TaskStatus; tasks: Ta
   const { setNodeRef, isOver } = useDroppable({ id: status })
   return <section ref={setNodeRef} aria-label={t(`statuses.${status}`)} className={cn('min-w-0 rounded-lg border bg-muted p-2 transition-colors motion-reduce:transition-none', isOver && 'border-primary bg-accent')}>
     <header className="mb-2 flex min-h-8 items-start justify-between gap-2 px-1">
-      <h3 className="min-w-0 break-words text-body-sm font-semibold"><Badge tone={STATUS_TONE[status]} dot className="h-auto min-h-6 max-w-full whitespace-normal py-0.5">{t(`statuses.${status}`)}</Badge></h3>
+      <h3 className="min-w-0 break-words text-body-sm font-medium"><Badge tone={STATUS_TONE[status]} dot className="h-auto min-h-6 max-w-full whitespace-normal py-0.5">{t(`statuses.${status}`)}</Badge></h3>
       <span aria-label={t('laneLoaded', { count: tasks.length })} className="pt-1 text-caption font-medium tabular-nums text-muted-foreground">{tasks.length}</span>
     </header>
     <div className="space-y-2">{tasks.map(task => <TaskCard key={task.id} task={task} onOpen={onOpen} />)}</div>
@@ -56,7 +56,7 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: (id: number) => void }
       {task.capabilities.can_change_status && <button ref={setActivatorNodeRef} type="button" aria-label={t('move', { name: task.name })} className="-my-1 flex h-9 w-9 shrink-0 touch-none cursor-grab items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing" {...listeners} {...attributes}><GripVertical className="h-4 w-4" aria-hidden="true" /></button>}
     </div>
     <button type="button" className="block w-full min-w-0 rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => onOpen(task.id)}>
-      <strong className="block text-body-sm font-semibold [overflow-wrap:anywhere]">{task.name}</strong>
+      <strong className="block text-body-sm font-medium [overflow-wrap:anywhere]">{task.name}</strong>
       {(task.is_critical || task.labels.length > 0) && <span className="mt-2 flex min-w-0 flex-wrap gap-1">
         {task.is_critical && <Badge tone="danger" size="sm">{t('critical')}</Badge>}
         {task.labels.slice(0, 2).map(label => <Badge key={label} size="sm" className="h-auto max-w-full whitespace-normal [overflow-wrap:anywhere]">{label}</Badge>)}

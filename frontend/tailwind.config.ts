@@ -34,20 +34,21 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       // Thang chu: moi cap gom co chu, line-height (boi so 4px) va letter-spacing.
       fontSize: {
-        display: ['2.25rem', { lineHeight: '2.5rem', letterSpacing: '-0.025em', fontWeight: '600' }],
-        h1: ['1.875rem', { lineHeight: '2.25rem', letterSpacing: '-0.02em', fontWeight: '600' }],
-        h2: ['1.5rem', { lineHeight: '2rem', letterSpacing: '-0.015em', fontWeight: '600' }],
-        h3: ['1.25rem', { lineHeight: '1.75rem', letterSpacing: '-0.01em', fontWeight: '600' }],
-        h4: ['1rem', { lineHeight: '1.5rem', letterSpacing: '-0.005em', fontWeight: '600' }],
+        display: ['2.25rem', { lineHeight: '2.5rem', letterSpacing: '-0.01em', fontWeight: '500' }],
+        h1: ['1.875rem', { lineHeight: '2.25rem', letterSpacing: '-0.005em', fontWeight: '500' }],
+        h2: ['1.5rem', { lineHeight: '2rem', letterSpacing: '0', fontWeight: '500' }],
+        h3: ['1.25rem', { lineHeight: '1.75rem', letterSpacing: '0', fontWeight: '500' }],
+        h4: ['1rem', { lineHeight: '1.5rem', letterSpacing: '0', fontWeight: '500' }],
         lead: ['1.125rem', { lineHeight: '1.75rem' }],
         body: ['1rem', { lineHeight: '1.5rem' }],
         'body-sm': ['0.875rem', { lineHeight: '1.25rem' }],
         caption: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.01em' }],
-        overline: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.12em', fontWeight: '600' }],
+        // Nhãn nhỏ: chữ thường, không giãn chữ rộng.
+        overline: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.01em', fontWeight: '500' }],
       },
       maxWidth: {
         'prose-ui': '68ch',
@@ -72,10 +73,6 @@ const config: Config = {
           '0%': { backgroundPosition: '200% 0' },
           '100%': { backgroundPosition: '-200% 0' },
         },
-        'word-rise': {
-          '0%': { opacity: '0', transform: 'translateY(0.4em)', filter: 'blur(4px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)', filter: 'blur(0)' },
-        },
         'fade-up': {
           '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
@@ -91,10 +88,9 @@ const config: Config = {
       },
       animation: {
         shimmer: 'shimmer 1.8s linear infinite',
-        'word-rise': 'word-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-up': 'fade-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'scale-in': 'scale-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both',
-        'fade-in': 'fade-in 200ms ease-out both',
+        'fade-in': 'fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
   },

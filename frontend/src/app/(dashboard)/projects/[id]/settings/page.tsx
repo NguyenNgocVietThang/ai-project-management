@@ -35,7 +35,7 @@ export default function ProjectSettingsPage() {
     return (
       <div className="space-y-8">
         {HEADER}
-        <SkeletonRegion label={tw('loadingSettings')} className="space-y-6 rounded-xl border border-border/80 bg-card p-4 shadow-soft sm:p-6">
+        <SkeletonRegion label={tw('loadingSettings')} className="space-y-6 rounded-xl border border-border/80 bg-card p-4 sm:p-6">
           <Skeleton className="h-5 w-40" />
           <div className="grid gap-4 md:grid-cols-2">
             {[0, 1, 2, 3, 4, 5].map((i) => (

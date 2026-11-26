@@ -40,7 +40,7 @@ export function GroupedTaskList({ tasks, phases, onOpen, onBulkStatus }: { tasks
       return <section key={group.key} aria-label={name} className="min-w-0 rounded-lg border bg-card">
         <h3><button type="button" aria-expanded={open} aria-controls={id} className="flex min-h-12 w-full min-w-0 items-center gap-2 rounded-lg bg-muted px-3 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4" onClick={() => setCollapsed(open ? [...collapsed, group.key] : collapsed.filter(key => key !== group.key))}>
           <ChevronDown aria-hidden="true" className={cn('h-4 w-4 shrink-0 transition-transform motion-reduce:transition-none', !open && '-rotate-90')} />
-          <span className="min-w-0 flex-1 text-body-sm font-semibold [overflow-wrap:anywhere]">{name}</span>
+          <span className="min-w-0 flex-1 text-body-sm font-medium [overflow-wrap:anywhere]">{name}</span>
           <span aria-label={t('laneLoaded', { count: group.tasks.length })} className="shrink-0 text-caption tabular-nums text-muted-foreground">{group.tasks.length}</span>
         </button></h3>
         <div id={id} hidden={!open}>

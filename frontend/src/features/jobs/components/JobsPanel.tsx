@@ -96,9 +96,9 @@ function JobsPanelContent() {
   const jobs = useJobs()
   const active = jobs.data?.filter(job => ['queued', 'running'].includes(job.status)).length ?? 0
   // Khung giống Card (bo 12px, viền mảnh, bóng mềm); <details> giữ hành vi thu gọn gốc.
-  return <details className="group mb-6 rounded-xl border border-border/80 bg-card px-4 py-3 text-card-foreground shadow-soft">
-    <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 rounded-lg text-body-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent"><ListChecks className="h-4 w-4 text-accent-foreground" aria-hidden="true" /></span>
+  return <details className="group mb-6 rounded-xl border border-border/80 bg-card px-4 py-3 text-card-foreground">
+    <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 rounded-lg text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border"><ListChecks className="h-4 w-4 text-muted-foreground" aria-hidden="true" /></span>
       {t('title')}
       {active > 0 && <Badge tone="primary" size="sm">{t('active', { count: active })}</Badge>}
       <span className="ml-auto text-caption font-normal text-muted-foreground">{t('recent')}</span>

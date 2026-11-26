@@ -135,7 +135,7 @@ export function Modal({ open, onClose, title, description, children, footer, cla
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'relative z-10 flex max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-soft-lg sm:max-h-[calc(100dvh-2rem)]',
+          'relative z-10 flex max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border/80 bg-card shadow-soft-lg sm:max-h-[calc(100dvh-2rem)]',
           className
         )}
       >

@@ -88,7 +88,7 @@ describe('task list interactions', () => {
     const user = userEvent.setup()
     const search = screen.getByRole('searchbox')
     await user.type(search, 'unmatched')
-    await waitFor(() => expect(screen.getByText('No tasks match the current filters.')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText('No tasks match the current filters')).toBeInTheDocument())
     expect(screen.getAllByRole('button', { name: 'Clear filters' }).length).toBeGreaterThan(0)
     mocks.loading = true
     rendered.rerender(<NextIntlClientProvider locale="en" messages={messages}><TasksPage /></NextIntlClientProvider>)

@@ -2,23 +2,23 @@ import { forwardRef, type HTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Card bấm được: nhấc nhẹ 2px + bóng đậm hơn khi hover (200ms). */
+  /** Card bấm được: viền đậm lên một bậc khi hover, không nhấc hay đổ bóng. */
   interactive?: boolean
   /** Bỏ padding mặc định (dùng cho bảng, biểu đồ tràn viền). */
   flush?: boolean
   as?: 'div' | 'article' | 'section'
 }
 
-/** Khối nội dung cơ sở: bo 16px, viền mảnh, nền đặc dễ đọc. */
+/** Khối nội dung cơ sở: bo 12px, viền mảnh, nền đặc dễ đọc. */
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ className, interactive = false, flush = false, as: Tag = 'div', ...props }, ref) => (
     <Tag
       ref={ref as never}
       className={cn(
-        'relative rounded-2xl border border-border/70 bg-card text-card-foreground',
+        'relative rounded-xl border border-border bg-card text-card-foreground',
         !flush && 'p-4 sm:p-6',
         interactive &&
-          'transition-[transform,box-shadow,border-color] duration-200 ease-out-soft hover:border-primary/30 hover:shadow-soft-md focus-within:border-primary/40',
+          'transition-colors duration-150 ease-out-soft hover:border-foreground/20 focus-within:border-foreground/25',
         className
       )}
       {...props}

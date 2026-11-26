@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { AlertTriangle, GitBranch, Sparkles } from 'lucide-react'
+import { AlertTriangle, GitBranch } from 'lucide-react'
 import { Button } from '@/components/common/Button'
 import { Label } from '@/components/common/Label'
 import { EmptyState, ErrorState, LoadingState } from '@/components/common/PageState'
@@ -102,8 +102,7 @@ export default function ProcessPage() {
             </Select>
           </div>
           <Button fullWidth={false} className="w-full sm:w-auto" onClick={() => generate.mutate({ language })} isLoading={generate.isPending} disabled={busy}>
-            {!generate.isPending && <Sparkles className="h-4 w-4" aria-hidden="true" />}
-            {t('generate')}
+                        {t('generate')}
           </Button>
         </div>
         {generate.isError && <p role="alert" className="mt-4 text-body-sm text-destructive">{errorText(generate.error, t('generateError'))}</p>}

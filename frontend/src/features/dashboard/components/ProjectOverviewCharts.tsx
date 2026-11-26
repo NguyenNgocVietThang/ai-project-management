@@ -176,7 +176,7 @@ export function ProjectOverviewCharts({ stats }: { stats: ProjectDashboardStats 
     <>
       <div className="grid gap-6 xl:grid-cols-3">
         {/* Biểu đồ vành khuyên phân bố công việc */}
-        <section className="min-w-0 rounded-xl border bg-card p-4 shadow-soft">
+        <section className="min-w-0 rounded-xl border bg-card p-4">
           <h2 className="mb-4 text-h4">{t('taskStatus')}</h2>
           <DonutChart
             data={statusData}
@@ -198,7 +198,7 @@ export function ProjectOverviewCharts({ stats }: { stats: ProjectDashboardStats 
         </section>
 
         {/* Biểu đồ vành khuyên ngân sách */}
-        <section className="min-w-0 rounded-xl border bg-card p-4 shadow-soft">
+        <section className="min-w-0 rounded-xl border bg-card p-4">
           <h2 className="mb-4 text-h4">{t('budget')}</h2>
           {stats.budget.budget ? (
             <>
@@ -229,16 +229,16 @@ export function ProjectOverviewCharts({ stats }: { stats: ProjectDashboardStats 
         </section>
 
         {/* Biểu đồ vùng burndown */}
-        <section className="min-w-0 rounded-xl border bg-card p-4 shadow-soft">
+        <section className="min-w-0 rounded-xl border bg-card p-4">
           <h2 className="mb-4 text-h4">{t('burndown')}</h2>
           <BurndownChart data={stats.burndown} height={240} labels={{ ideal: t('ideal'), remaining: t('remaining'), date: t('date'), empty: t('noBurndown'), summary: t('burndownSummary') }} />
         </section>
       </div>
 
       {stats.team_utilization.length > 0 && (
-        <section className="min-w-0 rounded-xl border bg-card p-4 shadow-soft">
+        <section className="min-w-0 rounded-xl border bg-card p-4">
           <div className="mb-4 flex items-center gap-2">
-            <Users className="h-4 w-4 text-primary" aria-hidden="true" />
+            <Users className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
             <h2 className="text-h4">{t('teamUtilization')}</h2>
           </div>
           <TeamUtilizationChart data={stats.team_utilization} />

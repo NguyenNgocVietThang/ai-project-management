@@ -89,7 +89,7 @@ export function RoleForm({ role, onSubmit, onCancel, isLoading, error }: RoleFor
         <textarea
           id="role-description"
           rows={3}
-          className="w-full rounded-lg border border-input bg-card px-3 py-2 text-body shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-body-sm"
+          className="w-full rounded-lg border border-input bg-card px-3 py-2 text-body transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-body-sm"
           {...register('description')}
         />
       </div>
@@ -105,7 +105,7 @@ export function RoleForm({ role, onSubmit, onCancel, isLoading, error }: RoleFor
             .sort(([a], [b]) => a.localeCompare(b))
             .map(([resource, permissions]) => (
               <div key={resource}>
-                <p className="mb-2 text-overline uppercase text-muted-foreground">
+                <p className="mb-2 text-overline text-muted-foreground">
                   {tAccount.has(`resources.${resource}`) ? tAccount(`resources.${resource}`) : resource}
                 </p>
                 <div className="grid gap-1 sm:grid-cols-2">

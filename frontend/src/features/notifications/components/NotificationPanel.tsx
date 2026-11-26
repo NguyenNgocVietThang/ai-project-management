@@ -30,8 +30,8 @@ export function NotificationPanel({ onClose: _onClose }: Props) {
       {/* Phần đầu */}
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
-          <Bell className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-          <span className="truncate text-body-sm font-semibold">{t('title')}</span>
+          <Bell className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="truncate text-body-sm font-medium">{t('title')}</span>
           {data && data.unread_count > 0 && (
             <Badge tone="primary" size="sm" className="tabular-nums">
               {data.unread_count}
@@ -87,7 +87,7 @@ export function NotificationPanel({ onClose: _onClose }: Props) {
         )}
         {!isLoading && (!data || data.items.length === 0) && (
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent">
               <Bell className="h-5 w-5 text-accent-foreground" aria-hidden="true" />
             </span>
             <p className="mt-4 text-body-sm font-medium text-foreground">

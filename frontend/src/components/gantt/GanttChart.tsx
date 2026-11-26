@@ -15,6 +15,7 @@ import type { CPMResponse } from '@/types/cpm.types'
 import {
   computeGanttLayout,
   ROW_HEIGHT,
+  toDayNumber,
   visibleRowRange,
   type GanttRow,
   type GanttZoom,
@@ -176,6 +177,11 @@ export function GanttChart({
   }
 
   const timelineWidth = (layout.axis?.width ?? 0) + RIGHT_PADDING
+  // Vạch hôm nay: chỉ vẽ khi ngày hiện tại nằm trong trục kế hoạch.
+  const todayX = layout.axis
+    ? (toDayNumber(new Date().toISOString()) - toDayNumber(layout.axis.start)) * layout.axis.pxPerDay
+    : null
+  const showToday = todayX !== null && layout.axis !== null && todayX >= 0 && todayX <= layout.axis.width
   const ticks = layout.axis && layout.axis.ticks.length === 0
     ? [{ date: layout.axis.start, x: 0, major: true }]
     : layout.axis?.ticks ?? []
@@ -280,7 +286,7 @@ export function GanttChart({
             {/* Hàng tiêu đề: cột tên + trục thời gian, dính trên cùng khi cuộn dọc. */}
             <div className="sticky top-0 z-20 flex border-b border-border bg-card" style={{ height: HEADER_HEIGHT }}>
               <div
-                className="sticky left-0 z-30 flex items-center border-r border-border bg-card px-3 text-sm font-semibold text-muted-foreground"
+                className="sticky left-0 z-30 flex items-center border-r border-border bg-card px-3 text-sm font-medium text-muted-foreground"
                 style={{ width: nameColumnWidth, minWidth: nameColumnWidth }}
               >
                 {labels.task}
@@ -295,11 +301,17 @@ export function GanttChart({
                       y2={HEADER_HEIGHT}
                       className="stroke-border"
                     />
-                    <text x={tick.x + 3} y={HEADER_HEIGHT - 10} className={cn('fill-muted-foreground text-xs', tick.major && 'font-semibold fill-foreground')}>
+                    <text x={tick.x + 3} y={HEADER_HEIGHT - 10} className={cn('fill-muted-foreground text-xs', tick.major && 'font-medium fill-foreground')}>
                       {tickFormatter.format(utcDate(tick.date))}
                     </text>
                   </g>
                 ))}
+                {showToday && (
+                  <g data-testid="gantt-today-header">
+                    <line x1={todayX!} x2={todayX!} y1={0} y2={HEADER_HEIGHT} className="stroke-primary" />
+                    <circle cx={todayX!} cy={HEADER_HEIGHT - 3} r={3} className="fill-primary" />
+                  </g>
+                )}
               </svg>
             </div>
 
@@ -329,11 +341,11 @@ export function GanttChart({
                     <button type="button" aria-label={describeRow(row)} aria-pressed={selectedId === row.task.id}
                       onFocus={() => setSelectedId(row.task.id)} onClick={() => setSelectedId(row.task.id)}
                       className="flex h-full w-full items-center gap-2 px-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-                    <span className={cn('truncate', row.critical ? 'font-semibold text-foreground' : 'text-foreground')} title={row.task.name}>
+                    <span className={cn('truncate', row.critical ? 'font-medium text-foreground' : 'text-foreground')} title={row.task.name}>
                       {row.task.name}
                     </span>
                     {row.critical && (
-                      <span className="shrink-0 rounded border border-destructive px-1 text-xs font-semibold text-destructive">
+                      <span className="shrink-0 rounded border border-destructive px-1 text-xs font-medium text-destructive">
                         {labels.critical}
                       </span>
                     )}
@@ -354,6 +366,11 @@ export function GanttChart({
                     className={tick.major ? 'stroke-border' : 'stroke-border/50'}
                   />
                 ))}
+
+                {/* Vạch hôm nay xuyên suốt các hàng */}
+                {showToday && (
+                  <line data-testid="gantt-today" x1={todayX!} x2={todayX!} y1={0} y2={layout.height} className="stroke-primary" strokeWidth={1} />
+                )}
 
                 {/* Dải ngang mờ đánh dấu hàng đang hover (nằm dưới mũi tên và thanh). */}
                 {hoveredRow && (
@@ -471,7 +488,7 @@ export function GanttChart({
 
       {layout.unscheduled.length > 0 && (
         <div className="rounded-lg border border-dashed border-border bg-card p-4" data-testid="gantt-unscheduled">
-          <h3 className="text-sm font-semibold text-foreground">{labels.unscheduledTitle}</h3>
+          <h3 className="text-sm font-medium text-foreground">{labels.unscheduledTitle}</h3>
           <p className="mt-1 text-xs text-muted-foreground">{labels.unscheduledHint}</p>
           <ul className="mt-2 space-y-1 text-xs text-foreground">
             {layout.unscheduled.map((task) => (

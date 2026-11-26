@@ -18,7 +18,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         ref={ref}
         aria-invalid={hasError || undefined}
         className={cn(
-          'h-11 w-full appearance-none rounded-lg border bg-card pl-3 pr-9 text-body sm:text-body-sm text-foreground shadow-xs',
+          'h-11 w-full appearance-none rounded-lg border bg-card pl-3 pr-9 text-body sm:text-body-sm text-foreground ',
           'transition-[border-color,box-shadow] duration-150 hover:border-primary/40',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           'disabled:cursor-not-allowed disabled:opacity-50',

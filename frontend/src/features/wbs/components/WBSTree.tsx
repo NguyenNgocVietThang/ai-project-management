@@ -39,7 +39,7 @@ export function WBSTree(props: Props) {
 
   return <div className="space-y-4">
     <section aria-labelledby="wbs-phases">
-      <h3 id="wbs-phases" className="mb-3 text-base font-semibold">{t('phases')}</h3>
+      <h3 id="wbs-phases" className="mb-3 text-base font-medium">{t('phases')}</h3>
       {props.phases.length === 0 && <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">{t('noPhases')}</p>}
       <ul className="space-y-2">{[...props.phases].sort((a, b) => a.order_index - b.order_index).map(phase => <WBSNodeRow key={phase.id} kind={t('phase')} name={phase.name} status={t(`statuses.${phase.status}`)} statusCode={phase.status} dates={dates(phase)} count={t('taskCount', { count: phase.task_count })} actionsLabel={t('actionsFor', { name: phase.name })} actions={props.canManage && <>
         {action(t('editPhase'), () => props.onEditPhase(phase))}
@@ -52,6 +52,6 @@ export function WBSTree(props: Props) {
         {props.canManage && <Button variant="outline" fullWidth={false} className="mt-3" onClick={() => props.onAddSprint(phase.id)}>{t('addSprint')}</Button>}
       </WBSNodeRow>)}</ul>
     </section>
-    {props.unphasedSprints.length > 0 && <section aria-labelledby="wbs-unphased"><h3 id="wbs-unphased" className="mb-3 text-base font-semibold">{t('unphasedSprints')}</h3><ul className="space-y-2">{props.unphasedSprints.map(sprint)}</ul></section>}
+    {props.unphasedSprints.length > 0 && <section aria-labelledby="wbs-unphased"><h3 id="wbs-unphased" className="mb-3 text-base font-medium">{t('unphasedSprints')}</h3><ul className="space-y-2">{props.unphasedSprints.map(sprint)}</ul></section>}
   </div>
 }

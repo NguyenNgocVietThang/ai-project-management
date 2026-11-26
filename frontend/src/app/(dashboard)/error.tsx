@@ -26,7 +26,7 @@ export default function DashboardError({
       role="alert"
       className="flex min-h-64 animate-fade-in flex-col items-center justify-center rounded-xl border border-destructive/25 bg-destructive/5 px-6 py-12 text-center"
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 ring-8 ring-destructive/5">
+      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-destructive/10 ring-8 ring-destructive/5">
         <AlertCircle className="h-6 w-6 text-destructive" aria-hidden="true" />
       </span>
       <h2 className="mt-6 text-h4 text-foreground">{t('somethingWentWrong')}</h2>

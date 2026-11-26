@@ -47,7 +47,7 @@ export function UserTable({
       <div className="max-h-[70vh] overflow-auto">
         <table className="w-full min-w-[820px] text-left text-body-sm">
           {/* thead dính: nền card đặc bên dưới để hàng cuộn qua không lộ chữ */}
-          <thead className="sticky top-0 z-10 bg-card text-caption uppercase text-muted-foreground">
+          <thead className="sticky top-0 z-10 bg-card text-caption text-muted-foreground">
             <tr className="bg-muted/50">
               <th scope="col" className="px-4 py-3 font-medium"> {tAccount('user')} </th>
               <th scope="col" className="px-4 py-3 font-medium"> {tAccount('roles')} </th>

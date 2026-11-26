@@ -14,7 +14,7 @@ import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 
 // Ô nhập nhiều dòng cùng kiểu với Input (bo 8px, viền input, focus ring).
 const TEXTAREA_CLASSES =
-  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
 export function ChangeRequestForm({
   projectId,

@@ -19,7 +19,7 @@ export function TaskWorkspaceRow({ task, onOpen, selected = false, onSelect }: {
     </label>}
     <div className="min-w-0 flex-1">
       <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
-        <button type="button" className="min-w-0 rounded text-left text-body-sm font-semibold [overflow-wrap:anywhere] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => onOpen(task.id)}>{task.name}</button>
+        <button type="button" className="min-w-0 rounded text-left text-body-sm font-medium [overflow-wrap:anywhere] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => onOpen(task.id)}>{task.name}</button>
         <div className="flex shrink-0 flex-wrap gap-1.5">
           <Badge tone={STATUS_TONE[task.status]} size="sm" dot>{t(`statuses.${task.status}`)}</Badge>
           <Badge tone={PRIORITY_TONE[task.priority]} size="sm">{t(`priorities.${task.priority}`)}</Badge>

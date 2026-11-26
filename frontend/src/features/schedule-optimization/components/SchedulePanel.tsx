@@ -4,7 +4,7 @@
 // `tasks` từ component cha để tra tên task theo task_id.
 import { useId, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { CalendarClock, Sparkles } from 'lucide-react'
+import { CalendarClock } from 'lucide-react'
 import { Alert } from '@/components/common/Alert'
 import { Button } from '@/components/common/Button'
 import { Label } from '@/components/common/Label'
@@ -30,7 +30,7 @@ const ACTION_TONE: Record<ScheduleSuggestion['action'], BadgeTone> = {
 
 // Ô nhập nhiều dòng cùng kiểu với Input (bo 8px, viền input, focus ring).
 const TEXTAREA_CLASSES =
-  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
 export interface SchedulePanelTask {
   id: number
@@ -110,8 +110,7 @@ export function SchedulePanel({ projectId, tasks = [], className }: SchedulePane
               />
             </div>
             <Button type="button" fullWidth={false} className="w-full sm:w-auto" isLoading={optimizeMutation.isPending} onClick={() => void run()}>
-              {!optimizeMutation.isPending && <Sparkles className="h-4 w-4" aria-hidden="true" />}
-              {t('optimizeSchedule')}
+                            {t('optimizeSchedule')}
             </Button>
           </div>
         )}
@@ -163,7 +162,7 @@ export function SchedulePanel({ projectId, tasks = [], className }: SchedulePane
               <div className="overflow-hidden rounded-xl border">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[560px] text-left text-body-sm">
-                    <thead className="bg-muted/50 text-caption uppercase text-muted-foreground">
+                    <thead className="bg-muted/50 text-caption text-muted-foreground">
                       <tr>
                         <th className="px-4 py-3 font-medium">{t('task')}</th>
                         <th className="px-4 py-3 font-medium">{t('action')}</th>

@@ -44,7 +44,7 @@ export function MiniProgressBar({
       aria-label={text}
       title={text}
       className={cn(
-        'h-1.5 overflow-hidden rounded-full bg-muted transition-transform duration-200 ease-out-soft hover:scale-y-150',
+        'h-1.5 overflow-hidden rounded-full bg-muted transition-transform duration-200 ease-out-soft ',
         className
       )}
     >

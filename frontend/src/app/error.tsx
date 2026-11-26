@@ -30,8 +30,8 @@ export default function GlobalError({
   // (thử lại là CTA chính, về dashboard là lối thoát phụ).
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background/80 px-4 py-12">
-      <div className="flex w-full max-w-md animate-fade-up flex-col items-center rounded-2xl border border-border/60 bg-card/80 px-6 py-12 text-center shadow-soft backdrop-blur-md">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 ring-8 ring-destructive/5">
+      <div className="flex w-full max-w-md animate-fade-up flex-col items-center rounded-xl border border-border/60 bg-card px-6 py-12 text-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-destructive/10 ring-8 ring-destructive/5">
           <AlertCircle className="h-6 w-6 text-destructive" aria-hidden="true" />
         </span>
         <h1 className="mt-6 text-h3 text-foreground">{t('somethingWentWrong')}</h1>

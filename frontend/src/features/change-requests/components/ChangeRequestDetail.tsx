@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ClipboardEdit, Send, Sparkles } from 'lucide-react'
+import { ClipboardEdit, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Alert } from '@/components/common/Alert'
 import { Button } from '@/components/common/Button'
@@ -104,7 +104,7 @@ export function ChangeRequestDetail({
     return (
       <SkeletonRegion label={tw('loadingChangeRequest')} className={LAYOUT_CLASSES[variant]}>
         <div className="min-w-0 space-y-6">
-          <div className="space-y-4 rounded-xl border border-border/80 bg-card p-6 shadow-soft">
+          <div className="space-y-4 rounded-xl border border-border/80 bg-card p-6">
             <Skeleton className="h-6 w-2/3" />
             <SkeletonText lines={4} />
           </div>
@@ -188,14 +188,14 @@ export function ChangeRequestDetail({
 
             {changeRequest.reason && (
               <div>
-                <h4 className="text-overline uppercase text-muted-foreground">{tw('reason')}</h4>
+                <h4 className="text-overline text-muted-foreground">{tw('reason')}</h4>
                 <p className="mt-2 max-w-prose-ui break-words text-body-sm text-foreground">{changeRequest.reason}</p>
               </div>
             )}
 
             {changeRequest.impact_description && (
               <div>
-                <h4 className="text-overline uppercase text-muted-foreground">{tw('reportedImpact')}</h4>
+                <h4 className="text-overline text-muted-foreground">{tw('reportedImpact')}</h4>
                 <p className="mt-2 max-w-prose-ui break-words text-body-sm text-foreground">{changeRequest.impact_description}</p>
               </div>
             )}
@@ -206,8 +206,7 @@ export function ChangeRequestDetail({
           <CardHeader>
             <div className="min-w-0">
               <CardTitle as={variant === 'page' ? 'h3' : 'h4'} id={`cr-impact-${changeRequest.id}`} className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
-                {tw('impactAnalysis')}
+                                {tw('impactAnalysis')}
               </CardTitle>
               <CardDescription>{tw('impactAnalysisDescription')}</CardDescription>
             </div>
@@ -225,8 +224,7 @@ export function ChangeRequestDetail({
                 onClick={runImpactAnalysis}
                 isLoading={runAnalysis.isPending}
               >
-                {!runAnalysis.isPending && <Sparkles className="h-4 w-4" aria-hidden="true" />}
-                {tw('runImpactAnalysis')}
+                                {tw('runImpactAnalysis')}
               </Button>
             </div>
           </CardHeader>
@@ -260,7 +258,7 @@ export function ChangeRequestDetail({
             {report && (
               <div className="space-y-4 rounded-lg border bg-muted/30 p-4 animate-fade-up">
                 {/* Báo cáo chỉ là khuyến nghị: con người quyết định từng bước duyệt. */}
-                <p className="text-overline uppercase text-warning">{ti('advisoryLabel')}</p>
+                <p className="text-overline text-warning">{ti('advisoryLabel')}</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <RiskLevelBadge level={report.risk_level} />
                   <span className="text-body-sm text-muted-foreground">{tw('riskScore', { score: new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(report.risk_score) })}</span>
@@ -272,20 +270,20 @@ export function ChangeRequestDetail({
                 </div>
                 <dl className="grid gap-3 sm:grid-cols-2">
                   <div className="rounded-lg border bg-card p-3">
-                    <dt className="text-overline uppercase text-muted-foreground">{tw('scheduleImpact')}</dt>
+                    <dt className="text-overline text-muted-foreground">{tw('scheduleImpact')}</dt>
                     <dd className="mt-1 text-h4 tabular-nums text-foreground">
                       {report.schedule_impact_days > 0 ? '+' : ''}
                       {tw('daysValue', { days: report.schedule_impact_days })}
                     </dd>
                   </div>
                   <div className="rounded-lg border bg-card p-3">
-                    <dt className="text-overline uppercase text-muted-foreground">{tw('costImpact')}</dt>
+                    <dt className="text-overline text-muted-foreground">{tw('costImpact')}</dt>
                     <dd className="mt-1 text-h4 tabular-nums text-foreground">{formatMoney(report.cost_impact, undefined, locale)}</dd>
                   </div>
                 </dl>
                 {report.summary && (
                   <div>
-                    <p className="text-overline uppercase text-muted-foreground">{tw('summary')}</p>
+                    <p className="text-overline text-muted-foreground">{tw('summary')}</p>
                     <p className="mt-1 max-w-prose-ui text-body-sm text-muted-foreground">{report.summary}</p>
                   </div>
                 )}

@@ -6,7 +6,7 @@
  * xếp hạng của AI để PM tự quyết định và tự tạo Assignment qua màn hình assignment
  * hiện có. Panel không tự vẽ khung Card: trang cha đặt nó bên trong Card của mục
  * "Đề xuất nhân sự" để tránh card lồng card. */
-import { Sparkles, User as UserIcon } from 'lucide-react'
+import { User as UserIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Alert } from '@/components/common/Alert'
@@ -55,7 +55,7 @@ export function ResourceRecommendationPanel({ taskId, taskLabel, className }: Re
     <div className={cn('space-y-4 rounded-xl border bg-muted/30 p-4', className)}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h4 className="text-overline uppercase text-muted-foreground">{t('suggestAssignees')}</h4>
+          <h4 className="text-overline text-muted-foreground">{t('suggestAssignees')}</h4>
           {taskLabel && <p className="mt-1 break-words text-body-sm font-medium text-foreground">{taskLabel}</p>}
         </div>
         <Button
@@ -66,8 +66,7 @@ export function ResourceRecommendationPanel({ taskId, taskLabel, className }: Re
           isLoading={busy}
           disabled={busy}
         >
-          {!busy && <Sparkles className="h-4 w-4" aria-hidden="true" />}
-          {t('suggestAssignees')}
+                    {t('suggestAssignees')}
         </Button>
       </div>
 
@@ -108,7 +107,7 @@ export function ResourceRecommendationPanel({ taskId, taskLabel, className }: Re
               <li key={item.user_id} className="rounded-lg border bg-card p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-caption font-semibold text-accent-foreground">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-caption font-medium text-accent-foreground">
                       #{item.rank}
                     </span>
                     <div className="min-w-0">

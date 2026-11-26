@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 
 
-import { Grid2X2, List, Plus, Search, Sparkles } from 'lucide-react'
+import { Grid2X2, List, Plus, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { Alert } from '@/components/common/Alert'
@@ -69,8 +69,7 @@ export default function ProjectsPage() {
       description={tw('planStaffAndMonitorProjectsAcrossPortfolios')}
       actions={<>
         <Button variant="outline" fullWidth={false} onClick={() => setGeneratingWithAI(true)}>
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
-          {tw('generateWithAI')} </Button>
+                    {tw('generateWithAI')} </Button>
         {newProjectButton}
       </>}
     />
@@ -121,7 +120,7 @@ export default function ProjectsPage() {
       {/* Bảng tự cuộn ngang trong khung, trang không bị cuộn ngang */}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-left text-body-sm">
-          <thead className="bg-muted/50 text-caption uppercase text-muted-foreground">
+          <thead className="bg-muted/50 text-caption text-muted-foreground">
             <tr><th scope="col" className="px-4 py-3 font-medium">{tw('project')}</th><th scope="col" className="px-4 py-3 font-medium">{tw('status')}</th><th scope="col" className="px-4 py-3 font-medium">{tw('portfolioLabel')}</th><th scope="col" className="px-4 py-3 font-medium">{tw('timeline')}</th><th scope="col" className="px-4 py-3 font-medium">{tw('progress')}</th></tr>
           </thead>
           <tbody>

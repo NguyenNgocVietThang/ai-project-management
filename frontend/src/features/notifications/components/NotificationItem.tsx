@@ -91,7 +91,7 @@ export function NotificationItem({ notification, onMarkRead, onDelete }: Props) 
           <p
             className={cn(
               'text-body-sm',
-              unread ? 'font-semibold text-foreground' : 'text-muted-foreground'
+              unread ? 'font-medium text-foreground' : 'text-muted-foreground'
             )}
           >
             {localizeSystemText(notification.title, ts, locale)}

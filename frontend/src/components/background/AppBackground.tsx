@@ -5,8 +5,7 @@ import { useEffect, useRef } from 'react'
 import { createFireworks, isInteractiveTarget, type FireworksMode } from './fireworks'
 import { useFireworksPreference } from './useFireworksPreference'
 
-/* Ảnh nền sáng/tối được chọn bằng --app-bg-image trong globals.css.
- * Lớp phủ bg-background làm dịu ảnh để nội dung phía trước dễ đọc hơn. */
+/* Lớp nền chỉ còn canvas pháo hoa (người dùng tự bật); nền trang là màu phẳng. */
 
 /** Đọc chế độ trực tiếp từ class trên <html> để không phụ thuộc ThemeProvider. */
 function currentMode(): FireworksMode {
@@ -47,11 +46,6 @@ export function AppBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'var(--app-bg-image)' }}
-      />
-      <div className="absolute inset-0 bg-background" style={{ opacity: 'var(--app-bg-overlay)' }} />
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
     </div>
   )

@@ -5,76 +5,75 @@
 /* Dusk-inspired product theme. Semantic status colors remain distinct.
  * Landscape is decorative; readable workspace surfaces are opaque. */
 @layer base {
+  /* Chủ đề "bàn lập kế hoạch": nền graphite trung tính, một màu nhấn xanh mực.
+   * Bề mặt không mang màu; màu chỉ nằm ở hành động chính, mục đang chọn,
+   * vạch hôm nay và dữ liệu biểu đồ. Màu ngữ nghĩa giữ riêng cho trạng thái. */
   :root {
     color-scheme: light;
-    --background: 240 14% 96%;
-    --foreground: 235 20% 15%;
-    --card: 240 20% 99%;
-    --card-foreground: 235 20% 15%;
-    --popover: 240 20% 99%;
-    --popover-foreground: 235 20% 15%;
-    --primary: 242 43% 46%;
-    --primary-foreground: 240 25% 98%;
-    --secondary: 240 15% 92%;
-    --secondary-foreground: 235 20% 22%;
-    --muted: 240 13% 93%;
-    --muted-foreground: 235 10% 39%;
-    --accent: 242 36% 92%;
-    --accent-foreground: 242 40% 33%;
-    --destructive: 0 67% 42%;
-    --destructive-foreground: 240 25% 98%;
-    --success: 158 62% 27%;
-    --success-foreground: 240 25% 98%;
-    --success-soft: 150 30% 94%;
-    --warning: 28 80% 33%;
-    --warning-foreground: 240 25% 98%;
-    --warning-soft: 38 55% 94%;
-    --info: 209 65% 35%;
-    --info-foreground: 240 25% 98%;
-    --info-soft: 210 40% 95%;
-    --border: 240 12% 84%;
-    --input: 240 10% 72%;
-    --ring: 242 43% 46%;
-    --shadow-color: 235 20% 25%;
-    --radius: 0.625rem;
-    --app-bg-image: url('/backgrounds/dusk-dawn.webp');
-    --app-bg-overlay: 0.72;
-    --landscape-scrim: 240 20% 97%;
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 212 52% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 0 0% 32%;
+    --accent: 240 5% 94%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 62% 27%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 150 25% 94%;
+    --warning: 30 80% 33%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 38 45% 94%;
+    --info: 210 55% 36%;
+    --info-foreground: 0 0% 100%;
+    --info-soft: 210 30% 95%;
+    --border: 240 6% 90%;
+    --input: 240 5% 80%;
+    --ring: 212 52% 39%;
+    --shadow-color: 0 0% 0%;
+    --sidebar: 0 0% 100%;
+    --radius: 0.5rem;
   }
   :root.dark {
     color-scheme: dark;
-    --background: 230 18% 9%;
-    --foreground: 240 16% 94%;
-    --card: 232 16% 13%;
-    --card-foreground: 240 16% 94%;
-    --popover: 232 16% 15%;
-    --popover-foreground: 240 16% 94%;
-    --primary: 238 70% 79%;
-    --primary-foreground: 235 28% 14%;
-    --secondary: 233 15% 20%;
-    --secondary-foreground: 240 16% 92%;
-    --muted: 233 13% 19%;
-    --muted-foreground: 235 12% 71%;
-    --accent: 238 25% 24%;
-    --accent-foreground: 238 72% 86%;
-    --destructive: 0 80% 75%;
-    --destructive-foreground: 235 28% 14%;
-    --success: 158 46% 66%;
-    --success-foreground: 235 28% 14%;
-    --success-soft: 158 25% 17%;
-    --warning: 34 80% 73%;
-    --warning-foreground: 235 28% 14%;
-    --warning-soft: 30 25% 18%;
-    --info: 207 70% 76%;
-    --info-foreground: 235 28% 14%;
-    --info-soft: 209 25% 19%;
-    --border: 234 12% 27%;
-    --input: 234 12% 43%;
-    --ring: 238 70% 79%;
-    --shadow-color: 230 22% 4%;
-    --app-bg-image: url('/backgrounds/dusk-night.webp');
-    --app-bg-overlay: 0.64;
-    --landscape-scrim: 230 20% 10%;
+    --background: 240 2% 8%;
+    --foreground: 0 0% 93%;
+    --card: 240 4% 10%;
+    --card-foreground: 0 0% 93%;
+    --popover: 240 3% 12%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 213 55% 71%;
+    --primary-foreground: 218 39% 10%;
+    --secondary: 240 3% 14%;
+    --secondary-foreground: 0 0% 93%;
+    --muted: 240 3% 14%;
+    --muted-foreground: 240 2% 64%;
+    --accent: 240 3% 15%;
+    --accent-foreground: 0 0% 93%;
+    --destructive: 358 75% 62%;
+    --destructive-foreground: 0 0% 8%;
+    --success: 151 48% 55%;
+    --success-foreground: 0 0% 8%;
+    --success-soft: 151 18% 14%;
+    --warning: 36 70% 64%;
+    --warning-foreground: 0 0% 8%;
+    --warning-soft: 36 18% 14%;
+    --info: 210 50% 70%;
+    --info-foreground: 0 0% 8%;
+    --info-soft: 210 18% 15%;
+    --border: 240 2% 17%;
+    --input: 240 3% 24%;
+    --ring: 213 55% 71%;
+    --shadow-color: 0 0% 0%;
+    --sidebar: 240 3% 6%;
   }
   * { @apply border-border; }
   html { -webkit-text-size-adjust: 100%; }
@@ -93,14 +92,10 @@
 }
 
 @layer components {
-  .surface { @apply rounded-2xl border border-border/70 bg-card text-card-foreground; }
+  .surface { @apply rounded-xl border border-border bg-card text-card-foreground; }
   .eyebrow { @apply text-caption font-medium text-muted-foreground; }
   .page-enter { @apply animate-fade-up; }
   .skip-link { @apply fixed left-4 top-4 z-[60] -translate-y-24 rounded-lg bg-primary px-4 py-3 font-medium text-primary-foreground focus:translate-y-0; }
-  .auth-grid {
-    background-image: linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
   /* Nền xương chờ tải: dải sáng chạy ngang trên màu muted. */
   .skeleton-shimmer {
     background-image: linear-gradient(90deg, hsl(var(--muted)) 0%, hsl(var(--muted-foreground) / 0.12) 50%, hsl(var(--muted)) 100%);
@@ -126,34 +121,10 @@
   .sidebar-tip { display: none; }
 }
 
-/* A single atmospheric family; imagery never sits directly behind dense data.
- * Layer order: decorative background 0, app 10, header 20, navigation 30,
- * dialogs 50, skip link 60. Existing overlays keep their established levels. */
+/* Khung ứng dụng: sidebar sâu hơn nền một bậc, nội dung nằm thẳng trên nền trang.
+ * Thứ tự lớp: nền 0, ứng dụng 10, header 20, điều hướng 30, hộp thoại 50, skip link 60. */
 @layer components {
-  .dusk-sidebar { background: hsl(var(--card) / 0.97); }
+  .dusk-sidebar { background: hsl(var(--sidebar)); }
   .dusk-topbar { background: hsl(var(--background) / 0.96); }
-  .dusk-workspace {
-    background: hsl(var(--background) / 0.97);
-    border: 1px solid hsl(var(--border) / 0.65);
-    border-radius: 20px;
-    padding: clamp(1rem, 2.2vw, 2rem);
-    min-width: 0;
-  }
-  .dusk-landscape {
-    background-image: linear-gradient(90deg, hsl(var(--landscape-scrim) / 0.94), hsl(var(--landscape-scrim) / 0.74) 60%, hsl(var(--landscape-scrim) / 0.3)), var(--app-bg-image);
-    background-position: center;
-    background-size: cover;
-  }
-  .dusk-auth-story {
-    background-image: linear-gradient(180deg, hsl(var(--landscape-scrim) / 0.86), hsl(var(--landscape-scrim) / 0.64) 52%, hsl(var(--landscape-scrim) / 0.88)), var(--app-bg-image);
-    background-position: center;
-    background-size: cover;
-  }
-}
-@media (max-width: 767px) {
-  .dusk-workspace { border-radius: 16px; padding: 1rem; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .dusk-sidebar, .dusk-topbar, .dusk-workspace { background: hsl(var(--background)); }
-  .dusk-auth-story, .dusk-landscape { background-image: none; background-color: hsl(var(--background)); }
+  .dusk-workspace { min-width: 0; }
 }

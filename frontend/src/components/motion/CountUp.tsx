@@ -3,18 +3,18 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Số đếm tăng dần từ 0 tới `value` trong `duration` ms (easing out-cubic).
+ * Số hiển thị ngay giá trị thật khi tải; chỉ tween khi `value` đổi (ví dụ sau refetch).
  * Dùng requestAnimationFrame nên không chặn luồng chính; tôn trọng
  * prefers-reduced-motion bằng cách hiện ngay giá trị cuối. Khi `value` đổi do
  * refetch, số chạy tiếp từ giá trị đang hiển thị chứ không quay về 0.
  */
 export function CountUp({ value, duration = 600, format }: { value: number; duration?: number; format?: (n: number) => string }) {
-  const [display, setDisplay] = useState(0)
-  const fromRef = useRef(0)
+  const [display, setDisplay] = useState(value)
+  const fromRef = useRef(value)
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce || duration <= 0) {
+    if (reduce || duration <= 0 || fromRef.current === value) {
       setDisplay(value)
       fromRef.current = value
       return

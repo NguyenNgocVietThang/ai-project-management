@@ -191,7 +191,7 @@ afterEach(() => { vi.useRealTimers() })
 describe('observable durable recovery', () => {
   it.each([
     [{}, 'Checking the saved job status...'],
-    [{ data: { status: 'PENDING' } }, 'Your project is queued.'],
+    [{ data: { status: 'PENDING' } }, 'Your project is queued'],
     [{ data: { status: 'PROCESSING' } }, 'AI is drafting your project plan...'],
     [{ pollingState: 'offline', data: { status: 'PROCESSING' } }, 'You are offline. Reconnect to check the saved job.'],
     [{ pollingState: 'hidden', data: { status: 'PROCESSING' } }, 'Status checks are paused while this tab is hidden. Return to this tab to continue.'],

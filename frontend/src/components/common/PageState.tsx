@@ -17,7 +17,7 @@ export function LoadingState({ label, variant = 'inline', className }: { label?:
   return (
     <SkeletonRegion label={label ?? t('loading')} className={cn('w-full', className)}>
       {variant === 'inline' && (
-        <div className="space-y-4 rounded-xl border border-border/80 bg-card p-6 shadow-soft">
+        <div className="space-y-4 rounded-xl border border-border/80 bg-card p-6">
           <Skeleton className="h-5 w-1/3" />
           <SkeletonText lines={3} />
         </div>
@@ -77,7 +77,7 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex min-h-56 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/60 px-6 py-12 text-center', className)}>
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent ring-8 ring-accent/40">
+      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent ring-8 ring-accent/40">
         <Icon className="h-6 w-6 text-accent-foreground" aria-hidden="true" />
       </span>
       <h3 className="mt-6 text-h4">{title}</h3>

@@ -10,8 +10,8 @@ export default function NotFound() {
   const tw = useTranslations('workspaceUi')
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background/80 px-4 py-12">
-      <div className="flex w-full max-w-md animate-fade-up flex-col items-center rounded-2xl border border-border/60 bg-card/80 px-6 py-12 text-center shadow-soft backdrop-blur-md">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent ring-8 ring-accent/40">
+      <div className="flex w-full max-w-md animate-fade-up flex-col items-center rounded-xl border border-border/60 bg-card px-6 py-12 text-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent ring-8 ring-accent/40">
           <FileQuestion className="h-6 w-6 text-accent-foreground" aria-hidden="true" />
         </span>
         <p className="eyebrow mt-6">404</p>

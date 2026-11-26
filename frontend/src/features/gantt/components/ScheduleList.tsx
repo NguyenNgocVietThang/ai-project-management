@@ -62,7 +62,7 @@ export function ScheduleList({ data, labels, locale }: ScheduleListProps) {
       <p className="text-sm text-muted-foreground">{labels.hint}</p>
       {groups.map(([date, tasks], index) => (
         <section key={date} aria-labelledby={`${id}-${index}`} className="min-w-0">
-          <h3 id={`${id}-${index}`} className="border-b border-border pb-2 text-sm font-semibold text-foreground">
+          <h3 id={`${id}-${index}`} className="border-b border-border pb-2 text-sm font-medium text-foreground">
             {grouping === 'week' ? labels.weekOf(formatDate(date)) : formatDate(date)}
           </h3>
           <ul className="divide-y divide-border">
@@ -83,7 +83,7 @@ export function ScheduleList({ data, labels, locale }: ScheduleListProps) {
         </section>
       ))}
       {unscheduled.length > 0 && <section aria-labelledby={`${id}-unscheduled`} className="rounded-lg border border-dashed border-border p-3">
-        <h3 id={`${id}-unscheduled`} className="text-sm font-semibold">{labels.unscheduledTitle}</h3>
+        <h3 id={`${id}-unscheduled`} className="text-sm font-medium">{labels.unscheduledTitle}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{labels.unscheduledHint}</p>
         <ul className="mt-2 space-y-2 text-sm">{unscheduled.map((task) => <li key={task.id} className="break-words">{task.name}</li>)}</ul>
       </section>}

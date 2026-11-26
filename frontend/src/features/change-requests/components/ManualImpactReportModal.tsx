@@ -18,7 +18,7 @@ const RISK_LABEL = { LOW: 'riskLow', MEDIUM: 'riskMedium', HIGH: 'riskHigh', CRI
 const SUMMARY_MAX = 5000
 
 const TEXTAREA_CLASSES =
-  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-destructive'
+  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-destructive'
 
 /** PM nhập đánh giá tác động thủ công — đường dự phòng khi AI lỗi hoặc hết hạn mức. */
 export function ManualImpactReportModal({

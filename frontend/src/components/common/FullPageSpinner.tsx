@@ -14,7 +14,7 @@ export function FullPageSpinner() {
         <Skeleton className="mb-6 h-10 w-36" />
         {[0, 1, 2, 3, 4].map(i => <Skeleton key={i} className="h-10 w-full" />)}
       </div>
-      <div aria-hidden="true" className="flex h-16 items-center justify-between border-b bg-card/80 px-4 sm:px-8">
+      <div aria-hidden="true" className="flex h-16 items-center justify-between border-b bg-card px-4 sm:px-8">
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-9 w-9 rounded-full" />
       </div>

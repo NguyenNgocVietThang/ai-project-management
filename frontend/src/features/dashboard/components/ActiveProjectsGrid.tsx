@@ -7,22 +7,21 @@ import { useLocale, useTranslations } from 'next-intl'
  * Hiển thị thanh tiến độ, đồng hồ ngân sách và badge số ngày còn lại
  */
 import Link from 'next/link'
-import { CalendarClock, TrendingUp } from 'lucide-react'
+import { FolderKanban } from 'lucide-react'
 import { ButtonLink } from '@/components/common/Button'
 import { EmptyState } from '@/components/common/PageState'
-import { Reveal } from '@/components/motion/RevealText'
 import { Card } from '@/components/ui/Card'
 import { ProjectStatusBadge } from '@/features/projects/components/ProjectStatusBadge'
 import { formatMoney } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { ActiveProjectSummary } from '@/features/dashboard/types/dashboard.types'
 
-/** Thanh tiến độ cao 8px, chiều rộng chuyển động mượt 500ms. */
+/** Thanh tiến độ mảnh 6px, góc vuông nhẹ như vạch trên giấy kẻ. */
 function ProgressBar({ value, toneClass = 'bg-primary' }: { value: number; toneClass?: string }) {
   const pct = Math.min(100, Math.max(0, value))
   return (
-    <div className="h-2 overflow-hidden rounded-full bg-muted">
-      <div className={cn('h-full rounded-full ', toneClass)} style={{ width: `${pct}%` }} />
+    <div className="h-1.5 overflow-hidden rounded-sm bg-muted">
+      <div className={cn('h-full', toneClass)} style={{ width: `${pct}%` }} />
     </div>
   )
 }
@@ -46,7 +45,7 @@ function ProjectCard({ project, className, style }: { project: ActiveProjectSumm
           {/* Liên kết kéo giãn phủ toàn thẻ: cả thẻ bấm được nhưng chỉ một điểm dừng Tab */}
           <Link
             href={`/projects/${project.id}/overview`}
-            className="transition-colors after:absolute after:inset-0 after:rounded-xl group-hover:text-primary focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+            className="transition-colors after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
           >
             {project.name}
           </Link>
@@ -57,11 +56,8 @@ function ProjectCard({ project, className, style }: { project: ActiveProjectSumm
       {/* Tiến độ */}
       <div>
         <div className="mb-2 flex justify-between text-caption text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <TrendingUp className="h-3 w-3" aria-hidden="true" />
-            {t('progress')}
-          </span>
-          <span className="font-medium text-foreground tabular-nums">
+          <span>{t('progress')}</span>
+          <span className="font-mono text-foreground tabular-nums">
             {Math.round(project.progress_percent)}%
           </span>
         </div>
@@ -72,14 +68,13 @@ function ProjectCard({ project, className, style }: { project: ActiveProjectSumm
       <div className="flex items-center justify-between text-caption text-muted-foreground">
         <span>
           {t('taskCount')}:{' '}
-          <span className="font-medium text-foreground tabular-nums">
+          <span className="font-mono text-foreground tabular-nums">
             {project.completed_task_count}/{project.task_count}
           </span>
         </span>
         {project.days_remaining !== null && (
-          <span className="flex items-center gap-1">
-            <CalendarClock className="h-3 w-3" aria-hidden="true" />
-            <span className={project.days_remaining <= 7 ? 'font-medium text-destructive' : 'text-muted-foreground'}>
+          <span>
+            <span className={project.days_remaining <= 7 ? 'text-destructive' : 'text-muted-foreground'}>
               {project.days_remaining < 0 ? t('daysOverdue', { count: Math.abs(project.days_remaining) }) : t('daysLeft', { count: project.days_remaining })}
             </span>
           </span>
@@ -91,10 +86,10 @@ function ProjectCard({ project, className, style }: { project: ActiveProjectSumm
         <div>
           <div className="mb-2 flex justify-between text-caption text-muted-foreground">
             <span>{t('budget')}</span>
-            <span className="tabular-nums">{budgetPct !== null ? `${Math.round(budgetPct)}%` : '-'}</span>
+            <span className="font-mono tabular-nums">{budgetPct !== null ? `${Math.round(budgetPct)}%` : '-'}</span>
           </div>
           <ProgressBar value={budgetPct ?? 0} toneClass={budgetTone} />
-          <div className="mt-1 flex justify-between gap-2 text-caption text-muted-foreground tabular-nums">
+          <div className="mt-1 flex justify-between gap-2 font-mono text-caption text-muted-foreground tabular-nums">
             <span>{formatMoney(project.budget_spent, project.currency, locale)}</span>
             <span>{formatMoney(project.budget, project.currency, locale)}</span>
           </div>
@@ -113,7 +108,7 @@ export function ActiveProjectsGrid({ projects }: ActiveProjectsGridProps) {
   if (projects.length === 0) {
     return (
       <EmptyState
-        icon={TrendingUp}
+        icon={FolderKanban}
         title={t('noProjects')}
         description={t('noProjectsDescription')}
         action={<ButtonLink href="/projects">{t('viewProjects')}</ButtonLink>}
@@ -121,10 +116,10 @@ export function ActiveProjectsGrid({ projects }: ActiveProjectsGridProps) {
     )
   }
   return (
-    <Reveal stagger={60} className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {projects.map((p) => (
         <ProjectCard key={p.id} project={p} />
       ))}
-    </Reveal>
+    </div>
   )
 }

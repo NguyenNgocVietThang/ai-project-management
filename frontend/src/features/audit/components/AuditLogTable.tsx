@@ -45,7 +45,7 @@ export function AuditLogTable({ logs }: { logs: AuditLog[] }) {
       {/* Bảng tự cuộn bên trong wrapper, thead dính khi cuộn dọc */}
       <div className="max-h-[70vh] overflow-auto">
         <table className="w-full min-w-[820px] text-left text-body-sm">
-          <thead className="sticky top-0 z-10 bg-card text-caption uppercase text-muted-foreground">
+          <thead className="sticky top-0 z-10 bg-card text-caption text-muted-foreground">
             <tr className="bg-muted/50">
               <th scope="col" className="w-12 px-2 py-3">
                 <span className="sr-only"> {tAccount('details')} </span>
@@ -122,7 +122,7 @@ export function AuditLogTable({ logs }: { logs: AuditLog[] }) {
                         <div className="grid gap-3 sm:grid-cols-2">
                           {log.old_values && (
                             <div>
-                              <p className="mb-1 text-overline uppercase text-muted-foreground"> {tAccount('before')} </p>
+                              <p className="mb-1 text-overline text-muted-foreground"> {tAccount('before')} </p>
                               <pre className="max-h-48 overflow-auto rounded-lg border bg-background p-3 text-caption">
                                 {JSON.stringify(log.old_values, null, 2)}
                               </pre>
@@ -130,7 +130,7 @@ export function AuditLogTable({ logs }: { logs: AuditLog[] }) {
                           )}
                           {log.new_values && (
                             <div>
-                              <p className="mb-1 text-overline uppercase text-muted-foreground"> {tAccount('after')} </p>
+                              <p className="mb-1 text-overline text-muted-foreground"> {tAccount('after')} </p>
                               <pre className="max-h-48 overflow-auto rounded-lg border bg-background p-3 text-caption">
                                 {JSON.stringify(log.new_values, null, 2)}
                               </pre>

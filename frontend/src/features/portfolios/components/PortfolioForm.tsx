@@ -72,7 +72,7 @@ export function PortfolioForm({ portfolio, onSubmit, onCancel, isLoading, error 
           rows={4}
           aria-invalid={Boolean(errors.description) || undefined}
           aria-describedby={errors.description ? "portfolio-description-error" : undefined}
-          className="w-full rounded-lg border border-input bg-card px-3 py-2 text-body shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-body-sm"
+          className="w-full rounded-lg border border-input bg-card px-3 py-2 text-body transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-body-sm"
           {...register('description')}
         />
         {errors.description && <p id="portfolio-description-error" role="alert" className="mt-1 text-body-sm text-destructive">{tv(errors.description.message || 'invalidChoice')}</p>}

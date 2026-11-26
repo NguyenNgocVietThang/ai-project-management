@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
-import { Be_Vietnam_Pro } from 'next/font/google'
+import { Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google'
 import { Providers } from '@/app/providers'
 import { themeInitScript } from '@/components/theme/ThemeProvider'
 import './globals.css'
@@ -10,9 +10,17 @@ import './globals.css'
 // không gây nhảy layout (next/font tự sinh font dự phòng có cùng số đo).
 const vietnam = Be_Vietnam_Pro({
   subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-sans',
+})
+
+// Font mono chỉ dùng cho số liệu, ngày và nhãn meta (chữ số đều cột).
+const mono = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext', 'vietnamese'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-mono',
 })
 
 export const metadata: Metadata = {
@@ -35,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const messages = await getMessages()
 
   return (
-    <html lang={locale} className={vietnam.variable} suppressHydrationWarning>
+    <html lang={locale} className={`${vietnam.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Chạy trước lần vẽ đầu tiên, nếu không người dùng ở chế độ tối sẽ thấy
             một cú chớp trắng ở mỗi lần tải trang. */}

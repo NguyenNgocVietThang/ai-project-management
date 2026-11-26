@@ -1,6 +1,6 @@
 'use client'
 
-import { CheckCircle2, HelpCircle, Lightbulb, MinusCircle, Pencil, Send, Sparkles } from 'lucide-react'
+import { CheckCircle2, HelpCircle, Lightbulb, MinusCircle, Pencil, Send } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useId, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -65,7 +65,7 @@ function ErrorNotice({ error }: { error: unknown }) {
 
 // Ô nhập nhiều dòng cùng kiểu với Input (bo 8px, viền input, focus ring).
 const TEXTAREA_CLASSES =
-  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+  'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
 // Bong bóng hội thoại: AI bên trái nền muted, người dùng bên phải nền accent.
 const AI_BUBBLE = 'max-w-[90%] break-words rounded-xl rounded-tl-sm bg-muted px-3 py-2 text-body-sm text-foreground'
@@ -124,7 +124,7 @@ function ItemRow({ briefId, itemKey, item, editable }: ItemRowProps) {
         <Badge
           size="sm"
           tone={isAssumption ? 'warning' : userConfirmed ? 'success' : 'neutral'}
-          className={cn('uppercase', isAssumption && 'border-dashed')}
+          className={cn(isAssumption && 'border-dashed')}
         >
           {isAssumption
             ? item.source === 'ai_assumption_confirmed' ? t('status.assumedAccepted') : t('status.assumed')
@@ -152,7 +152,7 @@ function ItemRow({ briefId, itemKey, item, editable }: ItemRowProps) {
       )}
       {proposal && mode === 'view' && editable && (
         <div className="mt-3 rounded-lg border border-dashed border-warning/60 bg-warning-soft p-3">
-          <p className="flex items-center gap-1.5 text-overline uppercase text-warning">
+          <p className="flex items-center gap-1.5 text-overline text-warning">
             <Lightbulb className="h-4 w-4" aria-hidden="true" />
             {t('proposal')}
           </p>
@@ -200,7 +200,7 @@ function Conversation({ brief }: { brief: RequirementBriefDetail }) {
       {brief.qa_history.map((turn, index) => (
         <li key={index} className="space-y-2">
           <p className={AI_BUBBLE}>
-            <span className="font-semibold">{t('ai')}: </span>{turn.question}
+            <span className="font-medium">{t('ai')}: </span>{turn.question}
           </p>
           {turn.answer && (
             <p className={USER_BUBBLE}>
@@ -251,7 +251,7 @@ function BriefView({ brief, onGenerated }: { brief: RequirementBriefDetail; onGe
       <Conversation brief={brief} />
       {brief.open_question && lastTurn?.question !== brief.open_question && (
         <p className={AI_BUBBLE}>
-          <span className="font-semibold">{t('ai')}: </span>{brief.open_question}
+          <span className="font-medium">{t('ai')}: </span>{brief.open_question}
         </p>
       )}
       {running && (
@@ -333,7 +333,7 @@ function BriefView({ brief, onGenerated }: { brief: RequirementBriefDetail; onGe
             {(brief.can_finalize || brief.status === 'ready') && (
               <Button type="button" fullWidth={false} className="w-full sm:w-auto" disabled={running}
                 isLoading={actions.generate.isPending} onClick={() => void generate('finalize')}>
-                {!actions.generate.isPending && <Sparkles className="h-4 w-4" aria-hidden="true" />} {t('createProject')}
+                {t('createProject')}
               </Button>
             )}
           </div>
@@ -373,7 +373,7 @@ function IdeaForm({ onCreated, onResume }: { onCreated: (id: number) => void; on
         </div>
         <div className="flex justify-end">
           <Button type="submit" fullWidth={false} className="w-full sm:w-auto" isLoading={actions.create.isPending}>
-            {!actions.create.isPending && <Sparkles className="h-4 w-4" aria-hidden="true" />} {t('start')}
+            {t('start')}
           </Button>
         </div>
       </form>
@@ -459,8 +459,7 @@ function GenerationStatus({ jobId, onViewProject, onRestart }: {
     // Khung xương mô phỏng kế hoạch dự án đang được AI soạn (giai đoạn + công việc).
     <div role="status" className="space-y-4 py-2">
       <p className="flex items-center gap-2 text-body-sm text-muted-foreground">
-        <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
-        {status === 'PROCESSING' ? t('generating') : status === 'PENDING' ? t('queued') : t('checkingStatus')}
+                {status === 'PROCESSING' ? t('generating') : status === 'PENDING' ? t('queued') : t('checkingStatus')}
       </p>
       {longWait && <p className="text-body-sm text-muted-foreground">{t('longWait')}</p>}
       {longWait && retry()}
