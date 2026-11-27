@@ -10,7 +10,6 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Skeleton, SkeletonRegion } from '@/components/ui/Skeleton'
 import { useAuthStore } from '@/store/authStore'
-import { FireworksToggle } from '@/components/background/FireworksToggle'
 
 /** Khung xương của cột form xác thực, hiển thị trong lúc store đăng nhập đang hydrate. */
 function AuthLoadingSkeleton() {
@@ -37,7 +36,6 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   const tAccount = useTranslations('accountUi')
   const router = useRouter()
   const t = useTranslations('authIntro')
-  const ts = useTranslations('shell')
   const pathname = usePathname()
   const [isClient, setIsClient] = useState(false)
   const hasHydrated = useAuthStore((s) => s.hasHydrated)
@@ -91,7 +89,6 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <main className="relative flex flex-col bg-card px-5 py-5 sm:px-10 lg:px-12 xl:px-16">
           <div className="flex flex-wrap items-center justify-end gap-3">
             <LanguageToggle />
-            <FireworksToggle label={ts('fireworks')} reducedMotionHint={ts('fireworksReducedMotion')} />
             <ThemeToggle />
           </div>
           <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">

@@ -8,7 +8,6 @@ import { Children, useEffect, useState } from 'react'
 import { Button } from '@/components/common/Button'
 import { FullPageSpinner } from '@/components/common/FullPageSpinner'
 import { BreadcrumbProvider, Breadcrumbs } from '@/components/layout/Breadcrumbs'
-import { FireworksToggle } from '@/components/background/FireworksToggle'
 import { cn } from '@/lib/utils'
 import { MainNav, MobileNav } from '@/components/layout/Navigation'
 import { LanguageToggle } from '@/components/layout/LanguageToggle'
@@ -117,7 +116,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className={cn("flex items-center border-t pt-4", sidebarCollapsed ? "flex-col gap-2 justify-center" : "justify-between")}>
               {!sidebarCollapsed && <span className="text-caption text-muted-foreground">{ts('appearance')}</span>}
               <div className={cn("flex items-center", sidebarCollapsed ? "flex-col gap-2" : "gap-2")}>
-                <FireworksToggle label={ts('fireworks')} reducedMotionHint={ts('fireworksReducedMotion')} />
                 <ThemeToggle />
               </div>
             </div>
