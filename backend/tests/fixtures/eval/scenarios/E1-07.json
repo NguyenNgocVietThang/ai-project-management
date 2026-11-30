@@ -1,0 +1,38 @@
+{
+  "id": "E1-07",
+  "category": "mobile",
+  "months": 6,
+  "manual_reference": false,
+  "idea": "Cần điều phối bảo trì hiện trường.",
+  "brief": {
+    "goals": "Triển khai điều phối bảo trì hiện trường cho kỹ thuật viên và điều phối viên.",
+    "stakeholders": "kỹ thuật viên và điều phối viên",
+    "in_scope": "nhận lệnh bảo trì",
+    "out_of_scope": "mua vật tư",
+    "key_features": "chụp ảnh nghiệm thu; ký bàn giao",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "50 ca có đủ ảnh và chữ ký để đóng lệnh"
+  },
+  "answers": {
+    "goals": "Triển khai điều phối bảo trì hiện trường cho kỹ thuật viên và điều phối viên.",
+    "stakeholders": "kỹ thuật viên và điều phối viên",
+    "in_scope": "nhận lệnh bảo trì",
+    "out_of_scope": "mua vật tư",
+    "key_features": "chụp ảnh nghiệm thu; ký bàn giao",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "50 ca có đủ ảnh và chữ ký để đóng lệnh"
+  },
+  "labels": {
+    "key_features": [
+      "chụp ảnh nghiệm thu",
+      "ký bàn giao"
+    ],
+    "in_scope": [
+      "nhận lệnh bảo trì"
+    ],
+    "out_of_scope": [
+      "mua vật tư"
+    ],
+    "skipped": []
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "E1-15",
+  "category": "migration",
+  "months": 6,
+  "manual_reference": true,
+  "idea": "Cần di trú sổ kho nhiều năm.",
+  "brief": {
+    "goals": "Triển khai di trú sổ kho nhiều năm cho kế toán kho và DBA.",
+    "stakeholders": "kế toán kho và DBA",
+    "in_scope": "chốt số dư",
+    "out_of_scope": "dự báo nhu cầu",
+    "key_features": "nạp theo đợt; hoàn tác đợt nạp",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "tổng tồn theo kho khớp nguồn ở cả ba mốc đối soát"
+  },
+  "answers": {
+    "goals": "Triển khai di trú sổ kho nhiều năm cho kế toán kho và DBA.",
+    "stakeholders": "kế toán kho và DBA",
+    "in_scope": "chốt số dư",
+    "out_of_scope": "dự báo nhu cầu",
+    "key_features": "nạp theo đợt; hoàn tác đợt nạp",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "tổng tồn theo kho khớp nguồn ở cả ba mốc đối soát"
+  },
+  "labels": {
+    "key_features": [
+      "nạp theo đợt",
+      "hoàn tác đợt nạp"
+    ],
+    "in_scope": [
+      "chốt số dư"
+    ],
+    "out_of_scope": [
+      "dự báo nhu cầu"
+    ],
+    "skipped": []
+  }
+}

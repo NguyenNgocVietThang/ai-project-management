@@ -1,0 +1,38 @@
+{
+  "id": "E1-20",
+  "category": "data",
+  "months": 12,
+  "manual_reference": true,
+  "idea": "Cần giám sát nhu cầu điện nhiều vùng.",
+  "brief": {
+    "goals": "Triển khai giám sát nhu cầu điện nhiều vùng cho điều độ viên và kỹ sư dữ liệu.",
+    "stakeholders": "điều độ viên và kỹ sư dữ liệu",
+    "in_scope": "chuẩn hóa chuỗi đo",
+    "out_of_scope": "điều khiển lưới",
+    "key_features": "huấn luyện theo vùng; giám sát trôi dữ liệu",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "bốn vùng đều có báo cáo sai số theo mùa và cảnh báo trôi"
+  },
+  "answers": {
+    "goals": "Triển khai giám sát nhu cầu điện nhiều vùng cho điều độ viên và kỹ sư dữ liệu.",
+    "stakeholders": "điều độ viên và kỹ sư dữ liệu",
+    "in_scope": "chuẩn hóa chuỗi đo",
+    "out_of_scope": "điều khiển lưới",
+    "key_features": "huấn luyện theo vùng; giám sát trôi dữ liệu",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "bốn vùng đều có báo cáo sai số theo mùa và cảnh báo trôi"
+  },
+  "labels": {
+    "key_features": [
+      "huấn luyện theo vùng",
+      "giám sát trôi dữ liệu"
+    ],
+    "in_scope": [
+      "chuẩn hóa chuỗi đo"
+    ],
+    "out_of_scope": [
+      "điều khiển lưới"
+    ],
+    "skipped": []
+  }
+}

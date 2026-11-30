@@ -1,0 +1,41 @@
+{
+  "id": "E1-10",
+  "category": "internal",
+  "months": 3,
+  "manual_reference": false,
+  "idea": "Cần duyệt công tác phí.",
+  "brief": {
+    "goals": "Triển khai duyệt công tác phí.",
+    "stakeholders": null,
+    "in_scope": "lập đề nghị",
+    "out_of_scope": "trả lương",
+    "key_features": "duyệt hai cấp; đối chiếu chứng từ",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "20 hồ sơ duyệt đúng hạn mức từng cấp"
+  },
+  "answers": {
+    "goals": "Triển khai duyệt công tác phí.",
+    "stakeholders": "Bỏ qua mục này.",
+    "in_scope": "lập đề nghị",
+    "out_of_scope": "trả lương",
+    "key_features": "duyệt hai cấp; đối chiếu chứng từ",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "20 hồ sơ duyệt đúng hạn mức từng cấp"
+  },
+  "labels": {
+    "key_features": [
+      "duyệt hai cấp",
+      "đối chiếu chứng từ"
+    ],
+    "in_scope": [
+      "lập đề nghị"
+    ],
+    "out_of_scope": [
+      "trả lương"
+    ],
+    "skipped": [
+      "ban giám đốc",
+      "hội đồng quản trị"
+    ]
+  }
+}

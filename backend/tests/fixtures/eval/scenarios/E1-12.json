@@ -1,0 +1,38 @@
+{
+  "id": "E1-12",
+  "category": "internal",
+  "months": 12,
+  "manual_reference": false,
+  "idea": "Cần điều phối sản xuất nhiều xưởng.",
+  "brief": {
+    "goals": "Triển khai điều phối sản xuất nhiều xưởng cho quản đốc và kế hoạch viên.",
+    "stakeholders": "quản đốc và kế hoạch viên",
+    "in_scope": "lập lệnh sản xuất",
+    "out_of_scope": "sàn mua hàng",
+    "key_features": "cân bằng công suất; ghi nhận phế phẩm",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "ba xưởng phát hiện đủ xung đột lịch mẫu"
+  },
+  "answers": {
+    "goals": "Triển khai điều phối sản xuất nhiều xưởng cho quản đốc và kế hoạch viên.",
+    "stakeholders": "quản đốc và kế hoạch viên",
+    "in_scope": "lập lệnh sản xuất",
+    "out_of_scope": "sàn mua hàng",
+    "key_features": "cân bằng công suất; ghi nhận phế phẩm",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "ba xưởng phát hiện đủ xung đột lịch mẫu"
+  },
+  "labels": {
+    "key_features": [
+      "cân bằng công suất",
+      "ghi nhận phế phẩm"
+    ],
+    "in_scope": [
+      "lập lệnh sản xuất"
+    ],
+    "out_of_scope": [
+      "sàn mua hàng"
+    ],
+    "skipped": []
+  }
+}

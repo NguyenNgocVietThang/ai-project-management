@@ -1,0 +1,38 @@
+{
+  "id": "E1-17",
+  "category": "data",
+  "months": 1,
+  "manual_reference": false,
+  "idea": "Cần phân loại phiếu hỗ trợ.",
+  "brief": {
+    "goals": "Triển khai phân loại phiếu hỗ trợ cho điều phối hỗ trợ.",
+    "stakeholders": "điều phối hỗ trợ",
+    "in_scope": "gắn nhãn yêu cầu",
+    "out_of_scope": "trả lời tự động",
+    "key_features": "đánh giá phân loại; chuyển chuyên viên",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "báo cáo macro F1 trên 200 phiếu giữ riêng"
+  },
+  "answers": {
+    "goals": "Triển khai phân loại phiếu hỗ trợ cho điều phối hỗ trợ.",
+    "stakeholders": "điều phối hỗ trợ",
+    "in_scope": "gắn nhãn yêu cầu",
+    "out_of_scope": "trả lời tự động",
+    "key_features": "đánh giá phân loại; chuyển chuyên viên",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "báo cáo macro F1 trên 200 phiếu giữ riêng"
+  },
+  "labels": {
+    "key_features": [
+      "đánh giá phân loại",
+      "chuyển chuyên viên"
+    ],
+    "in_scope": [
+      "gắn nhãn yêu cầu"
+    ],
+    "out_of_scope": [
+      "trả lời tự động"
+    ],
+    "skipped": []
+  }
+}

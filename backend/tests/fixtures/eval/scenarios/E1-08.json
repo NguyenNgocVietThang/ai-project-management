@@ -1,0 +1,38 @@
+{
+  "id": "E1-08",
+  "category": "mobile",
+  "months": 12,
+  "manual_reference": false,
+  "idea": "Cần ứng dụng vận tải tuyến tỉnh.",
+  "brief": {
+    "goals": "Triển khai ứng dụng vận tải tuyến tỉnh cho tài xế và trưởng bến.",
+    "stakeholders": "tài xế và trưởng bến",
+    "in_scope": "phân ca tài xế",
+    "out_of_scope": "đặt phòng",
+    "key_features": "xác minh vé; bàn giao chuyến",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "một vé đã dùng bị từ chối trên cùng chuyến"
+  },
+  "answers": {
+    "goals": "Triển khai ứng dụng vận tải tuyến tỉnh cho tài xế và trưởng bến.",
+    "stakeholders": "tài xế và trưởng bến",
+    "in_scope": "phân ca tài xế",
+    "out_of_scope": "đặt phòng",
+    "key_features": "xác minh vé; bàn giao chuyến",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "một vé đã dùng bị từ chối trên cùng chuyến"
+  },
+  "labels": {
+    "key_features": [
+      "xác minh vé",
+      "bàn giao chuyến"
+    ],
+    "in_scope": [
+      "phân ca tài xế"
+    ],
+    "out_of_scope": [
+      "đặt phòng"
+    ],
+    "skipped": []
+  }
+}

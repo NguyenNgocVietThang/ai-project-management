@@ -1,0 +1,38 @@
+{
+  "id": "E1-03",
+  "category": "web",
+  "months": 6,
+  "manual_reference": false,
+  "idea": "Cần sàn nông sản hợp tác xã.",
+  "brief": {
+    "goals": "Triển khai sàn nông sản hợp tác xã cho nông hộ và kế toán.",
+    "stakeholders": "nông hộ và kế toán",
+    "in_scope": "quản lý lô hàng",
+    "out_of_scope": "đấu giá",
+    "key_features": "truy xuất nguồn gốc; đối soát doanh thu",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "đối soát khớp 100 đơn thuộc ba hợp tác xã"
+  },
+  "answers": {
+    "goals": "Triển khai sàn nông sản hợp tác xã cho nông hộ và kế toán.",
+    "stakeholders": "nông hộ và kế toán",
+    "in_scope": "quản lý lô hàng",
+    "out_of_scope": "đấu giá",
+    "key_features": "truy xuất nguồn gốc; đối soát doanh thu",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "đối soát khớp 100 đơn thuộc ba hợp tác xã"
+  },
+  "labels": {
+    "key_features": [
+      "truy xuất nguồn gốc",
+      "đối soát doanh thu"
+    ],
+    "in_scope": [
+      "quản lý lô hàng"
+    ],
+    "out_of_scope": [
+      "đấu giá"
+    ],
+    "skipped": []
+  }
+}

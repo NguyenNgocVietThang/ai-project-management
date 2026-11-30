@@ -11,9 +11,9 @@
 | **B0** | Hồ sơ điều chỉnh: phản hồi góp ý, phạm vi, thiết kế kiểm soát thay đổi, kế hoạch đánh giá; sửa câu chữ BRD/SRS/lộ trình mobile | 1–4 | — | 0,5 tuần | **Xong (2026-11-01)** |
 | **B1** | Backend phân loại mức tác động CR + ràng buộc MAJOR + AI gợi ý mức (`change-control-design.md` §2); migration, service, schema, test | 3a | B0 | 1 tuần | **Xong (2026-11-01)**, xem [`b1-cr-impact-level-plan.md`](./b1-cr-impact-level-plan.md) §9 |
 | **B2** | Web: huy hiệu mức, PM chốt/hạ mức, xác nhận đã đọc, nhãn "Khuyến nghị" trên báo cáo AI; i18n vi/en; test | 3a | B1 | 0,5 tuần | **Xong (2026-11-01)** |
-| **B3** | Backend khôi phục có kiểm soát: `restore-preview`, `restore` + `preview_token`, giới hạn thay đổi, gỡ rollback V0; test §3.4 | 3b | B0 | 1 tuần | Chờ xác nhận |
-| **B4** | Web: trang phiên bản hiển thị xem trước → xác nhận; bỏ nút rollback cũ | 3b | B3 | 0,5 tuần | Chờ |
-| **B5** | Bộ công cụ đánh giá E1: 20 kịch bản, `run_plan_eval.py`, `plan_metrics.py` (M1–M7) + unit test, mẫu phiếu chấm chuyên gia | 4 | B0 | 1 tuần | Chờ xác nhận |
+| **B3** | Backend khôi phục có kiểm soát: `restore-preview`, `restore` + `preview_token`, giới hạn thay đổi, gỡ rollback V0; test §3.4 | 3b | B0 | 1 tuần | Đã triển khai backend, đã kiểm thử cạnh tranh trên PostgreSQL (2026-11-30) |
+| **B4** | Web: trang phiên bản hiển thị xem trước → xác nhận; bỏ nút rollback cũ | 3b | B3 | 0,5 tuần | Chờ. Lưu ý: web vẫn gọi `/rollback` đã gỡ ở B3, nên nút khôi phục cũ trả 404 cho tới khi B4 xong. |
+| **B5** | Bộ công cụ đánh giá E1: 20 kịch bản, `run_plan_eval.py`, `plan_metrics.py` (M1–M7) + unit test, mẫu phiếu chấm chuyên gia | 4 | B0 | 1 tuần | Đã chuẩn bị [bộ đánh giá và hướng dẫn chuyên gia](../docs/thesis/e1-expert-kit.md), đã gửi lời mời đầu tiên (2026-11-30). Chờ rà soát bộ kịch bản trước khi đóng băng. |
 | **B6** | Mobile M1 (Giai đoạn 1 lộ trình): khung Expo, client API, đăng nhập, thông báo, Việc của tôi, timer | 1 | B0 | 2 tuần | Chờ xác nhận |
 | **B7** | Mobile M2: FCM, deep link, duyệt CR có mức tác động + xác nhận đã đọc; nút duyệt nhanh chỉ cho MINOR/MODERATE | 1, 3a | B6, B1 | 1,5 tuần | Chờ |
 | **B8** | Mobile M3: chat dự án | 1 | B6 | 1 tuần | Chờ — *điểm cắt 2* |

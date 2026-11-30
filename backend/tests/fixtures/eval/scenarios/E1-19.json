@@ -1,0 +1,38 @@
+{
+  "id": "E1-19",
+  "category": "data",
+  "months": 6,
+  "manual_reference": false,
+  "idea": "Cần phát hiện lỗi sản phẩm từ ảnh.",
+  "brief": {
+    "goals": "Triển khai phát hiện lỗi sản phẩm từ ảnh cho kỹ sư chất lượng và tổ trưởng.",
+    "stakeholders": "kỹ sư chất lượng và tổ trưởng",
+    "in_scope": "gắn nhãn ảnh",
+    "out_of_scope": "điều khiển robot",
+    "key_features": "đánh giá theo dây chuyền; theo dõi cảnh báo sai",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "đo recall và báo động giả trên hai dây chuyền giữ riêng"
+  },
+  "answers": {
+    "goals": "Triển khai phát hiện lỗi sản phẩm từ ảnh cho kỹ sư chất lượng và tổ trưởng.",
+    "stakeholders": "kỹ sư chất lượng và tổ trưởng",
+    "in_scope": "gắn nhãn ảnh",
+    "out_of_scope": "điều khiển robot",
+    "key_features": "đánh giá theo dây chuyền; theo dõi cảnh báo sai",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "đo recall và báo động giả trên hai dây chuyền giữ riêng"
+  },
+  "labels": {
+    "key_features": [
+      "đánh giá theo dây chuyền",
+      "theo dõi cảnh báo sai"
+    ],
+    "in_scope": [
+      "gắn nhãn ảnh"
+    ],
+    "out_of_scope": [
+      "điều khiển robot"
+    ],
+    "skipped": []
+  }
+}

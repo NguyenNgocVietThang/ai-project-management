@@ -1,0 +1,38 @@
+{
+  "id": "E1-16",
+  "category": "migration",
+  "months": 12,
+  "manual_reference": false,
+  "idea": "Cần hợp nhất dữ liệu sau sáp nhập.",
+  "brief": {
+    "goals": "Triển khai hợp nhất dữ liệu sau sáp nhập cho chủ dữ liệu và quản lý vùng.",
+    "stakeholders": "chủ dữ liệu và quản lý vùng",
+    "in_scope": "danh mục dùng chung",
+    "out_of_scope": "xây CRM mới",
+    "key_features": "đồng bộ thay đổi; chuyển đổi theo vùng",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "hai vùng chuyển đổi đạt đối soát và diễn tập quay lui"
+  },
+  "answers": {
+    "goals": "Triển khai hợp nhất dữ liệu sau sáp nhập cho chủ dữ liệu và quản lý vùng.",
+    "stakeholders": "chủ dữ liệu và quản lý vùng",
+    "in_scope": "danh mục dùng chung",
+    "out_of_scope": "xây CRM mới",
+    "key_features": "đồng bộ thay đổi; chuyển đổi theo vùng",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "hai vùng chuyển đổi đạt đối soát và diễn tập quay lui"
+  },
+  "labels": {
+    "key_features": [
+      "đồng bộ thay đổi",
+      "chuyển đổi theo vùng"
+    ],
+    "in_scope": [
+      "danh mục dùng chung"
+    ],
+    "out_of_scope": [
+      "xây CRM mới"
+    ],
+    "skipped": []
+  }
+}

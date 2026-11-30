@@ -1,0 +1,38 @@
+{
+  "id": "E1-09",
+  "category": "internal",
+  "months": 1,
+  "manual_reference": false,
+  "idea": "Cần theo dõi mượn thiết bị.",
+  "brief": {
+    "goals": "Triển khai theo dõi mượn thiết bị cho nhân viên hành chính.",
+    "stakeholders": "nhân viên hành chính",
+    "in_scope": "danh mục thiết bị",
+    "out_of_scope": "tính khấu hao",
+    "key_features": "ghi nhận bàn giao; nhắc trả",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "10 mẫu quá hạn gửi nhắc đúng người"
+  },
+  "answers": {
+    "goals": "Triển khai theo dõi mượn thiết bị cho nhân viên hành chính.",
+    "stakeholders": "nhân viên hành chính",
+    "in_scope": "danh mục thiết bị",
+    "out_of_scope": "tính khấu hao",
+    "key_features": "ghi nhận bàn giao; nhắc trả",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "10 mẫu quá hạn gửi nhắc đúng người"
+  },
+  "labels": {
+    "key_features": [
+      "ghi nhận bàn giao",
+      "nhắc trả"
+    ],
+    "in_scope": [
+      "danh mục thiết bị"
+    ],
+    "out_of_scope": [
+      "tính khấu hao"
+    ],
+    "skipped": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "E1-14",
+  "category": "migration",
+  "months": 3,
+  "manual_reference": false,
+  "idea": "Cần tích hợp đơn giao vận.",
+  "brief": {
+    "goals": "Triển khai tích hợp đơn giao vận.",
+    "stakeholders": null,
+    "in_scope": "ánh xạ trạng thái",
+    "out_of_scope": "tối ưu tuyến đường",
+    "key_features": "chống gửi trùng; phát lại bản tin",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "100 bản tin lặp không tạo đơn mới"
+  },
+  "answers": {
+    "goals": "Triển khai tích hợp đơn giao vận.",
+    "stakeholders": "Bỏ qua mục này.",
+    "in_scope": "ánh xạ trạng thái",
+    "out_of_scope": "tối ưu tuyến đường",
+    "key_features": "chống gửi trùng; phát lại bản tin",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "100 bản tin lặp không tạo đơn mới"
+  },
+  "labels": {
+    "key_features": [
+      "chống gửi trùng",
+      "phát lại bản tin"
+    ],
+    "in_scope": [
+      "ánh xạ trạng thái"
+    ],
+    "out_of_scope": [
+      "tối ưu tuyến đường"
+    ],
+    "skipped": [
+      "ban giám đốc",
+      "hội đồng quản trị"
+    ]
+  }
+}

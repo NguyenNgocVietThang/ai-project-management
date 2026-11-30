@@ -1,0 +1,38 @@
+{
+  "id": "E1-01",
+  "category": "web",
+  "months": 1,
+  "manual_reference": true,
+  "idea": "Cần cửa hàng bánh đặt trước.",
+  "brief": {
+    "goals": "Triển khai cửa hàng bánh đặt trước cho chủ tiệm và thu ngân.",
+    "stakeholders": "chủ tiệm và thu ngân",
+    "in_scope": "chọn khung nhận bánh",
+    "out_of_scope": "giao hàng liên tỉnh",
+    "key_features": "giỏ hàng; xác nhận đơn",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "20 đơn thử có đúng ngày nhận"
+  },
+  "answers": {
+    "goals": "Triển khai cửa hàng bánh đặt trước cho chủ tiệm và thu ngân.",
+    "stakeholders": "chủ tiệm và thu ngân",
+    "in_scope": "chọn khung nhận bánh",
+    "out_of_scope": "giao hàng liên tỉnh",
+    "key_features": "giỏ hàng; xác nhận đơn",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "20 đơn thử có đúng ngày nhận"
+  },
+  "labels": {
+    "key_features": [
+      "giỏ hàng",
+      "xác nhận đơn"
+    ],
+    "in_scope": [
+      "chọn khung nhận bánh"
+    ],
+    "out_of_scope": [
+      "giao hàng liên tỉnh"
+    ],
+    "skipped": []
+  }
+}

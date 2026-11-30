@@ -1,0 +1,38 @@
+{
+  "id": "E1-02",
+  "category": "web",
+  "months": 3,
+  "manual_reference": false,
+  "idea": "Cần cửa hàng sách học kỳ.",
+  "brief": {
+    "goals": "Triển khai cửa hàng sách học kỳ cho thủ thư và sinh viên.",
+    "stakeholders": "thủ thư và sinh viên",
+    "in_scope": "danh mục giáo trình",
+    "out_of_scope": "sách điện tử",
+    "key_features": "tra cứu ISBN; giữ hàng tại quầy",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "tra đúng 50 ISBN mẫu"
+  },
+  "answers": {
+    "goals": "Triển khai cửa hàng sách học kỳ cho thủ thư và sinh viên.",
+    "stakeholders": "thủ thư và sinh viên",
+    "in_scope": "danh mục giáo trình",
+    "out_of_scope": "sách điện tử",
+    "key_features": "tra cứu ISBN; giữ hàng tại quầy",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "tra đúng 50 ISBN mẫu"
+  },
+  "labels": {
+    "key_features": [
+      "tra cứu ISBN",
+      "giữ hàng tại quầy"
+    ],
+    "in_scope": [
+      "danh mục giáo trình"
+    ],
+    "out_of_scope": [
+      "sách điện tử"
+    ],
+    "skipped": []
+  }
+}

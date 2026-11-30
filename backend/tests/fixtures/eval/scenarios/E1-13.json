@@ -1,0 +1,38 @@
+{
+  "id": "E1-13",
+  "category": "migration",
+  "months": 1,
+  "manual_reference": false,
+  "idea": "Cần chuyển danh bạ khách hàng.",
+  "brief": {
+    "goals": "Triển khai chuyển danh bạ khách hàng cho quản trị CRM.",
+    "stakeholders": "quản trị CRM",
+    "in_scope": "ánh xạ trường dữ liệu",
+    "out_of_scope": "đồng bộ hai chiều",
+    "key_features": "khử trùng lặp; đối soát bản ghi",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "1000 dòng đều chuyển thành công hoặc có lý do loại"
+  },
+  "answers": {
+    "goals": "Triển khai chuyển danh bạ khách hàng cho quản trị CRM.",
+    "stakeholders": "quản trị CRM",
+    "in_scope": "ánh xạ trường dữ liệu",
+    "out_of_scope": "đồng bộ hai chiều",
+    "key_features": "khử trùng lặp; đối soát bản ghi",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "1000 dòng đều chuyển thành công hoặc có lý do loại"
+  },
+  "labels": {
+    "key_features": [
+      "khử trùng lặp",
+      "đối soát bản ghi"
+    ],
+    "in_scope": [
+      "ánh xạ trường dữ liệu"
+    ],
+    "out_of_scope": [
+      "đồng bộ hai chiều"
+    ],
+    "skipped": []
+  }
+}

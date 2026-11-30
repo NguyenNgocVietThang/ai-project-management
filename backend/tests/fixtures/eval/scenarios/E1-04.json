@@ -1,0 +1,38 @@
+{
+  "id": "E1-04",
+  "category": "web",
+  "months": 12,
+  "manual_reference": true,
+  "idea": "Cần thương mại đa chi nhánh.",
+  "brief": {
+    "goals": "Triển khai thương mại đa chi nhánh cho quản lý vùng và nhân viên kho.",
+    "stakeholders": "quản lý vùng và nhân viên kho",
+    "in_scope": "đồng bộ tồn kho",
+    "out_of_scope": "bán xuyên biên giới",
+    "key_features": "phân bổ đơn hàng; đổi trả liên cửa hàng",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "100 đơn ở bốn kho không bán vượt tồn"
+  },
+  "answers": {
+    "goals": "Triển khai thương mại đa chi nhánh cho quản lý vùng và nhân viên kho.",
+    "stakeholders": "quản lý vùng và nhân viên kho",
+    "in_scope": "đồng bộ tồn kho",
+    "out_of_scope": "bán xuyên biên giới",
+    "key_features": "phân bổ đơn hàng; đổi trả liên cửa hàng",
+    "constraints": "Hoàn thành trong 12 tháng với nhóm 8 người.",
+    "success_criteria": "100 đơn ở bốn kho không bán vượt tồn"
+  },
+  "labels": {
+    "key_features": [
+      "phân bổ đơn hàng",
+      "đổi trả liên cửa hàng"
+    ],
+    "in_scope": [
+      "đồng bộ tồn kho"
+    ],
+    "out_of_scope": [
+      "bán xuyên biên giới"
+    ],
+    "skipped": []
+  }
+}

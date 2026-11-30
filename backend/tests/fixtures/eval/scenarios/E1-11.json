@@ -1,0 +1,38 @@
+{
+  "id": "E1-11",
+  "category": "internal",
+  "months": 6,
+  "manual_reference": true,
+  "idea": "Cần quản lý đào tạo nội bộ.",
+  "brief": {
+    "goals": "Triển khai quản lý đào tạo nội bộ cho phòng nhân sự và giảng viên.",
+    "stakeholders": "phòng nhân sự và giảng viên",
+    "in_scope": "lập lịch học",
+    "out_of_scope": "tuyển dụng",
+    "key_features": "ghi danh theo vai trò; theo dõi chứng chỉ",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "100 chứng chỉ có ngày hết hạn truy được theo người"
+  },
+  "answers": {
+    "goals": "Triển khai quản lý đào tạo nội bộ cho phòng nhân sự và giảng viên.",
+    "stakeholders": "phòng nhân sự và giảng viên",
+    "in_scope": "lập lịch học",
+    "out_of_scope": "tuyển dụng",
+    "key_features": "ghi danh theo vai trò; theo dõi chứng chỉ",
+    "constraints": "Hoàn thành trong 6 tháng với nhóm 6 người.",
+    "success_criteria": "100 chứng chỉ có ngày hết hạn truy được theo người"
+  },
+  "labels": {
+    "key_features": [
+      "ghi danh theo vai trò",
+      "theo dõi chứng chỉ"
+    ],
+    "in_scope": [
+      "lập lịch học"
+    ],
+    "out_of_scope": [
+      "tuyển dụng"
+    ],
+    "skipped": []
+  }
+}

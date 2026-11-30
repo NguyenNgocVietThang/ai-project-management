@@ -1,0 +1,38 @@
+{
+  "id": "E1-18",
+  "category": "data",
+  "months": 3,
+  "manual_reference": false,
+  "idea": "Cần dự báo lượng khách theo cửa hàng.",
+  "brief": {
+    "goals": "Triển khai dự báo lượng khách theo cửa hàng cho quản lý chuỗi và nhà phân tích.",
+    "stakeholders": "quản lý chuỗi và nhà phân tích",
+    "in_scope": "tạo đặc trưng lịch",
+    "out_of_scope": "định giá động",
+    "key_features": "dự báo theo tuần; so sánh đường cơ sở",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "báo cáo sai số tám tuần so với dự báo mùa vụ"
+  },
+  "answers": {
+    "goals": "Triển khai dự báo lượng khách theo cửa hàng cho quản lý chuỗi và nhà phân tích.",
+    "stakeholders": "quản lý chuỗi và nhà phân tích",
+    "in_scope": "tạo đặc trưng lịch",
+    "out_of_scope": "định giá động",
+    "key_features": "dự báo theo tuần; so sánh đường cơ sở",
+    "constraints": "Hoàn thành trong 3 tháng với nhóm 4 người.",
+    "success_criteria": "báo cáo sai số tám tuần so với dự báo mùa vụ"
+  },
+  "labels": {
+    "key_features": [
+      "dự báo theo tuần",
+      "so sánh đường cơ sở"
+    ],
+    "in_scope": [
+      "tạo đặc trưng lịch"
+    ],
+    "out_of_scope": [
+      "định giá động"
+    ],
+    "skipped": []
+  }
+}

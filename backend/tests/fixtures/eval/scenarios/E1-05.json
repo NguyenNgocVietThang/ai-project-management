@@ -1,0 +1,38 @@
+{
+  "id": "E1-05",
+  "category": "mobile",
+  "months": 1,
+  "manual_reference": false,
+  "idea": "Cần ứng dụng điểm danh lớp.",
+  "brief": {
+    "goals": "Triển khai ứng dụng điểm danh lớp cho giảng viên và sinh viên.",
+    "stakeholders": "giảng viên và sinh viên",
+    "in_scope": "quét mã lớp",
+    "out_of_scope": "nhận diện khuôn mặt",
+    "key_features": "xác nhận điểm danh; xuất danh sách",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "30 lượt quét trùng chỉ ghi một lần mỗi sinh viên"
+  },
+  "answers": {
+    "goals": "Triển khai ứng dụng điểm danh lớp cho giảng viên và sinh viên.",
+    "stakeholders": "giảng viên và sinh viên",
+    "in_scope": "quét mã lớp",
+    "out_of_scope": "nhận diện khuôn mặt",
+    "key_features": "xác nhận điểm danh; xuất danh sách",
+    "constraints": "Hoàn thành trong 1 tháng với nhóm 2 người.",
+    "success_criteria": "30 lượt quét trùng chỉ ghi một lần mỗi sinh viên"
+  },
+  "labels": {
+    "key_features": [
+      "xác nhận điểm danh",
+      "xuất danh sách"
+    ],
+    "in_scope": [
+      "quét mã lớp"
+    ],
+    "out_of_scope": [
+      "nhận diện khuôn mặt"
+    ],
+    "skipped": []
+  }
+}
