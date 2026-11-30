@@ -3,7 +3,7 @@
 
 **Version:** 2.4.1
 **Date:** 2026-10-16
-**Trạng thái:** Đối soát với mã nguồn thực tế — xem §6 (Phase 1–4 hoàn thành phần mã nguồn, đã gộp vào `main` cục bộ, chưa push; chờ người dùng duyệt quy tắc rollback V0, duyệt checkpoint, chạy thử provider AI thật và kịch bản demo trên Render. Phase 5 làm một phần: đã có thông báo đẩy WebSocket, avatar, polish giao diện; chưa có upload/parse tài liệu gốc; dashboard Investor đã hoàn thành 2026-10-16).
+**Trạng thái ngày 2026-11-30.** Phase 1–4 đã có mã trên `main`. B1/B2 về mức tác động CR đã triển khai. Khôi phục có kiểm soát chờ B3/B4. Phase 5 đã có Investor Dashboard, còn luồng upload/parse tài liệu gốc. Các mục nghiệm thu cloud được theo dõi trong [checklist](../../../tasks/todo.md).
 
 ---
 
@@ -190,7 +190,7 @@ Kèm theo kênh giao tiếp thời gian thực theo từng dự án (`/ws/chat/{
 
 | ID | SOP | Yêu cầu |
 |---|---|---|
-| AI-01 | SOP-AI-001 | **Project Generator**: PM nhập prompt tự nhiên → AI sinh cấu trúc JSON WBS (Phases, Sprints, Epics, Tasks, Dependencies) → Insert vào DB → Chạy CPM → Hiển thị Gantt. |
+| AI-01 | SOP-AI-001 | **Project Generator**: PM nhập ý tưởng và làm rõ hồ sơ, xác nhận Agile/Waterfall/Hybrid, rồi gửi yêu cầu sinh kế hoạch. Durable job lưu tiến độ theo chủ sở hữu, dùng methodology đã xác nhận khi tạo dự án và cho phép khôi phục trạng thái sau tải lại. WBS và CPM dùng dữ liệu dự án đã lưu. |
 | AI-02 | SOP-AI-002 | **Impact Analysis**: Chạy theo yêu cầu trên trang Change Request (job `ai.impact_analysis`) → AI đánh giá tác động Scope, Timeline, Budget, Resource. Báo cáo **chỉ mang tính tư vấn**: không đưa ra quyết định duyệt/từ chối, không ghi vào `approvals`, không tự áp dụng thay đổi. Trả thêm `suggested_impact_level` + `impact_level_rationale` (AI không trả mức hợp lệ thì dùng quy tắc dự phòng `derive_impact_level`); hệ thống không bao giờ tự đổi mức của CR (đã triển khai 2026-11-01). |
 | AI-03 | SOP-AI-003 | **Schedule Optimization**: AI tính toán lại chuỗi phụ thuộc và đề xuất lịch trình tối ưu sau khi CR được phê duyệt. |
 | AI-04 | SOP-RM-001 | **Resource Recommendation**: Gợi ý nhân sự phù hợp cho Task dựa trên Skill match, Chi phí, Tải công việc và Lịch nghỉ phép. |
@@ -247,7 +247,7 @@ Kèm theo kênh giao tiếp thời gian thực theo từng dự án (`/ws/chat/{
 
 ---
 
-## 4. Cơ sở dữ liệu (Lược đồ cơ sở dữ liệu — 10 Domains, 39 Tables)
+## 4. Cơ sở dữ liệu (Lược đồ cơ sở dữ liệu — 41 bảng ứng dụng)
 
 | Domain | Số bảng | Danh sách bảng |
 |---|---|---|
@@ -261,8 +261,9 @@ Kèm theo kênh giao tiếp thời gian thực theo từng dự án (`/ws/chat/{
 | **8. Real-Time Chat** | 2 | `chat_messages`, `chat_read_states` |
 | **9. Requirement & Generated Artifacts** | 3 | `requirement_briefs`, `generated_documents`, `process_models` |
 | **10. Hạ tầng** | 2 | `jobs` (durable jobs), `security_states` |
+| **11. Investor & Mobile** | 2 | `portfolio_investors`, `device_tokens` |
 
-Ghi chú thay đổi Phase 4: thêm cột `tasks.archived_at`; bảng `approvals` thêm `required_role`, `approver_id` cho phép null, trạng thái `CANCELLED`, ràng buộc unique (change_request_id, step_order); enum `airequesttype` thêm `REQUIREMENT_CLARIFY`, `DOCUMENT_GENERATE`, `BPMN_GENERATE`. Head migration: `20261013_process_models`.
+Ghi chú thay đổi Phase 4: thêm cột `tasks.archived_at`; bảng `approvals` thêm `required_role`, `approver_id` cho phép null, trạng thái `CANCELLED`, ràng buộc unique (change_request_id, step_order); enum `airequesttype` thêm `REQUIREMENT_CLARIFY`, `DOCUMENT_GENERATE`, `BPMN_GENERATE`. Sau Phase 4, bổ sung `portfolio_investors` và `device_tokens`. Head Alembic là `20261101_cr_impact_level`.
 
 ---
 
@@ -293,7 +294,7 @@ Cả hai dùng vé một lần (single-use ticket, TTL 60 giây, cấp qua `POST
 
 ## 6. Trạng thái Triển khai (Trạng thái triển khai)
 
-> Đối soát với mã nguồn ngày 2026-10-16. API thực tế: **33 REST router + 2 WebSocket router** được mount. Kiểm thử backend: 697 passed / 28 skipped (SQLite). Frontend: 146 test trên 32 tệp (`vitest`) đạt; type-check, lint, build đạt.
+> Đối soát mã ngày 2026-11-30 ghi nhận **35 REST router + 2 WebSocket router**. Mốc kiểm thử ngày 2026-10-16 ghi nhận backend: 697 passed / 28 skipped (SQLite). Frontend: 146 test trên 32 tệp (`vitest`) đạt; type-check, lint, build đạt.
 
 - [x] **Core Auth & User Onboarding (Phase 1)**: Hoàn thành 100%.
 - [x] **Portfolio, Project Core & CPM Engine (Phase 2)**: Hoàn thành 100%. CPM chạy nội bộ (`utils/cpm.py` + `scheduling_service.py`); endpoint `/cpm` đã mount (chỉ đọc); stub `/gantt` đã xóa, Gantt chỉ đọc hoàn thành ở Phase 4.

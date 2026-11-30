@@ -1,8 +1,8 @@
 # Design system cho AI Project Planning và Portfolio Management
 
-> Thiết kế hiện tại lấy cảm hứng từ [Hallmark Dusk](https://www.usehallmark.com/themes/dusk/). Các SVG minh họa bên dưới thuộc phiên bản teal cũ; chỉ tham khảo cấu trúc, không dùng làm nguồn màu hoặc typography.
+> Thiết kế Dusk ban đầu lấy cảm hứng từ [Hallmark Dusk](https://www.usehallmark.com/themes/dusk/). Các SVG minh họa bên dưới thuộc phiên bản teal cũ; chỉ tham khảo cấu trúc, không dùng làm nguồn màu hoặc typography.
 
-**Cập nhật:** 02/11/2026 · **Trạng thái:** Tài liệu hóa mã nguồn hiện tại · **Phạm vi:** Giao diện web quản lý dự án và danh mục.
+**Cập nhật:** 30/11/2026 · **Trạng thái:** Tài liệu hóa mã nguồn hiện tại · **Phạm vi:** Giao diện web quản lý dự án và danh mục.
 
 Tài liệu này giúp thiết kế và phát triển các màn hình nhất quán với giao diện đang có. Quy tắc được đối chiếu từ CSS, cấu hình Tailwind và component trong repository. Các tiêu chí nghiệm thu bên dưới là yêu cầu kiểm tra khi thay đổi giao diện, không phải chứng nhận toàn bộ ứng dụng đã đạt chuẩn.
 
@@ -25,9 +25,9 @@ Tài liệu này giúp thiết kế và phát triển các màn hình nhất qu�
 
 ## 1 Tóm tắt
 
-Giao diện dùng **xám lạnh và than cho nền/chữ, lavender cho hành động chính**, cùng các màu ngữ nghĩa cho thành công, cảnh báo, thông tin và thao tác nguy hiểm. Theme sáng và tối dùng chung tên token; component không cần tự chọn bảng màu theo từng chế độ.
+Giao diện dùng **nền trung tính và xanh lam cho hành động chính**, cùng các màu ngữ nghĩa cho thành công, cảnh báo, thông tin và thao tác nguy hiểm. Theme sáng và tối dùng chung tên token; component không cần tự chọn bảng màu theo từng chế độ.
 
-Nền tảng gồm Be Vietnam Pro hỗ trợ tiếng Việt, thang chữ riêng trong Tailwind, lưới khoảng cách 4px, card bo 16px, input bo 10px và nút dạng pill và chuyển động ngắn. Ưu tiên đọc dữ liệu, nhận biết hành động và sử dụng bằng bàn phím trên cả máy tính lẫn điện thoại.
+Nền tảng gồm Be Vietnam Pro hỗ trợ tiếng Việt, thang chữ riêng trong Tailwind, lưới khoảng cách 4px, card bo 12px, input và nút bo 8px, cùng chuyển động ngắn. Ưu tiên đọc dữ liệu, nhận biết hành động và sử dụng bằng bàn phím trên cả máy tính lẫn điện thoại.
 
 ## 2 Mục tiêu và giới hạn
 
@@ -83,28 +83,28 @@ Giá trị bên dưới là **bộ ba HSL**, giữ nguyên như mã nguồn. Dù
 
 | Token | Sáng | Tối | Cách dùng |
 |---|---|---|---|
-| `background` | `240 14% 96%` | `230 18% 9%` | Nền trang |
-| `foreground` | `235 20% 15%` | `240 16% 94%` | Chữ chính |
-| `card` | `240 20% 99%` | `232 16% 13%` | Mặt nội dung |
-| `primary` | `242 43% 46%` | `238 70% 79%` | Hành động chính |
-| `primary-foreground` | `240 25% 98%` | `235 28% 14%` | Chữ trên primary |
-| `secondary` | `240 15% 92%` | `233 15% 20%` | Hành động phụ |
-| `muted` | `240 13% 93%` | `233 13% 19%` | Vùng thông tin phụ |
-| `muted-foreground` | `235 10% 39%` | `235 12% 71%` | Chữ phụ |
-| `accent` | `242 36% 92%` | `238 25% 24%` | Nền hover hoặc nhấn nhẹ |
-| `destructive` | `0 67% 42%` | `0 80% 75%` | Xóa, thao tác nguy hiểm |
-| `success` | `158 62% 27%` | `158 46% 66%` | Thành công |
-| `warning` | `28 80% 33%` | `34 80% 73%` | Cảnh báo |
-| `info` | `209 65% 35%` | `207 70% 76%` | Thông tin |
-| `border` | `240 12% 84%` | `234 12% 27%` | Viền mặt nội dung |
-| `input` | `240 10% 72%` | `234 12% 43%` | Viền trường nhập |
-| `ring` | `242 43% 46%` | `238 70% 79%` | Focus ring |
+| `background` | `0 0% 98%` | `240 2% 8%` | Nền trang |
+| `foreground` | `0 0% 9%` | `0 0% 93%` | Chữ chính |
+| `card` | `0 0% 100%` | `240 4% 10%` | Mặt nội dung |
+| `primary` | `212 52% 39%` | `213 55% 71%` | Hành động chính |
+| `primary-foreground` | `0 0% 100%` | `218 39% 10%` | Chữ trên primary |
+| `secondary` | `240 5% 96%` | `240 3% 14%` | Hành động phụ |
+| `muted` | `240 5% 96%` | `240 3% 14%` | Vùng thông tin phụ |
+| `muted-foreground` | `0 0% 32%` | `240 2% 64%` | Chữ phụ |
+| `accent` | `240 5% 94%` | `240 3% 15%` | Nền hover hoặc nhấn nhẹ |
+| `destructive` | `0 72% 45%` | `358 75% 62%` | Xóa, thao tác nguy hiểm |
+| `success` | `152 62% 27%` | `151 48% 55%` | Thành công |
+| `warning` | `30 80% 33%` | `36 70% 64%` | Cảnh báo |
+| `info` | `210 55% 36%` | `210 50% 70%` | Thông tin |
+| `border` | `240 6% 90%` | `240 2% 17%` | Viền mặt nội dung |
+| `input` | `240 5% 80%` | `240 3% 24%` | Viền trường nhập |
+| `ring` | `212 52% 39%` | `213 55% 71%` | Focus ring |
 
 Các cặp `*-foreground`, `*-soft`, `popover` và `shadow-color` còn lại lấy trực tiếp từ [nguồn CSS](../frontend/src/app/globals.css). Không thay thế chúng bằng màu Tailwind cố định trong component dùng chung.
 
 ### 6.2 Typography
 
-[Root layout](../frontend/src/app/layout.tsx) tải Be Vietnam Pro qua `next/font/google` và cung cấp biến `--font-sans`. Font mono dùng hệ thống cho mã hoặc dữ liệu kỹ thuật.
+[Root layout](../frontend/src/app/layout.tsx) tải Be Vietnam Pro qua `next/font/google` và cung cấp biến `--font-sans`. JetBrains Mono cung cấp `--font-mono` cho mã hoặc dữ liệu kỹ thuật.
 
 | Utility chữ | Cỡ chữ | Line height | Vai trò |
 |---|---|---|---|
@@ -117,22 +117,22 @@ Các cặp `*-foreground`, `*-soft`, `popover` và `shadow-color` còn lại l�
 | `text-body` | 16px | 24px | Nội dung chính |
 | `text-body-sm` | 14px | 20px | Dữ liệu gọn, mô tả |
 | `text-caption` | 12px | 16px | Chú thích |
-| `text-overline` | 11px | 16px | Nhãn phụ ngắn |
+| `text-overline` | 12px | 16px | Nhãn phụ ngắn |
 
-Quy đổi px giả định cỡ chữ gốc 16px; mã nguồn dùng rem. Display và các cấp h1–h4 khai báo font weight 600. Dùng `max-w-prose-ui` (68ch) cho nội dung dài, không dùng overline cho đoạn văn quan trọng. Ô dữ liệu bảng có `tabular-nums` để số thẳng cột.
+Quy đổi px giả định cỡ chữ gốc 16px; mã nguồn dùng rem. Display và các cấp h1–h4 khai báo font weight 500. Dùng `max-w-prose-ui` (68ch) cho nội dung dài, không dùng overline cho đoạn văn quan trọng. Ô dữ liệu bảng có `tabular-nums` để số thẳng cột.
 
 ### 6.3 Khoảng cách và hình khối
 
 | Thuộc tính | Hiện trạng |
 |---|---|
 | Nhịp khoảng cách | Theo lưới 4px; thường dùng gap 8, 12, 16, 24px |
-| Card | `rounded-2xl`, padding `p-4 sm:p-6` tương ứng 16/24px |
-| Radius token | `--radius: 0.625rem`; `lg` 10px, `md` 8px, `sm` 6px tại root 16px |
-| Modal | `rounded-2xl`, tối đa `max-w-2xl`; body cuộn riêng |
+| Card | `rounded-xl`, padding `p-4 sm:p-6` tương ứng 16/24px |
+| Radius token | `--radius: 0.5rem`, `lg` 8px, `md` 6px, `sm` 4px tại root 16px |
+| Modal | `rounded-xl`, tối đa `max-w-2xl`; body cuộn riêng |
 | Bóng | `shadow-xs`, `shadow-soft`, `shadow-soft-md`, `shadow-soft-lg` |
 | Focus toàn cục | Outline 2px, offset 3px; component có thể dùng ring riêng |
 
-Card dùng `rounded-2xl` (16px); input dùng `rounded-lg` (10px); Button dùng `rounded-full`. Khung nội dung dùng 20px trên desktop và 16px trên mobile.
+Card dùng `rounded-xl` (12px). Input và Button dùng `rounded-lg` (8px).
 
 ### 6.4 Component
 
@@ -260,9 +260,9 @@ Tái sử dụng token và component trước khi thêm biến thể. Khi cần 
 | 3 | Kiểm tra giao diện | Có bằng chứng desktop/mobile, theme và bàn phím |
 | 4 | Cập nhật tài liệu và hình | Giá trị khớp nguồn, liên kết đúng, reduced motion hoạt động |
 
-**Lịch sử:** 02/11/2026 — Tạo tài liệu design system riêng từ mã nguồn hiện tại, theo cấu trúc nội dung mẫu System Design; thêm ba SVG minh họa động. Tài liệu kiến trúc hệ thống hiện có được giữ nguyên.
+**Lịch sử:** 30/11/2026 — Tạo tài liệu design system riêng từ mã nguồn hiện tại, theo cấu trúc nội dung mẫu System Design; thêm ba SVG minh họa động. Tài liệu kiến trúc hệ thống hiện có được giữ nguyên.
 
-02/11/2026 — Hợp nhất hướng dẫn UI nội bộ vào tài liệu này và xóa bản trùng cũ trong thư mục tài liệu frontend. Bổ sung các component hỗ trợ, mẫu bố cục trang và sửa mô tả mặc định của PageHeader theo mã hiện tại.
+30/11/2026 — Hợp nhất hướng dẫn UI nội bộ vào tài liệu này và xóa bản trùng cũ trong thư mục tài liệu frontend. Bổ sung các component hỗ trợ, mẫu bố cục trang và sửa mô tả mặc định của PageHeader theo mã hiện tại.
 
 
 ## Dusk: ảnh nền sáng và tối

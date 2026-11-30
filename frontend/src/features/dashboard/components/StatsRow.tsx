@@ -19,9 +19,9 @@ export function StatsRow({ stats }: { stats: UserDashboardStats }) {
       {metrics.map(({ label, value, unit, danger }) => (
         <div key={label} className="border-border p-4 odd:border-r sm:p-6 xl:border-r xl:last:border-r-0 [&:nth-child(-n+2)]:border-b xl:[&:nth-child(-n+2)]:border-b-0">
           <dt className="text-body-sm text-muted-foreground">{label}</dt>
-          <dd className={cn('mt-2 font-mono text-[2rem] font-medium leading-10 tabular-nums', danger && 'text-destructive')}>
+          <dd className={cn('mt-2 text-[2rem] font-medium leading-10 tabular-nums', danger && 'text-destructive')}>
             {f.number(value, { maximumFractionDigits: 1 })}
-            {unit && <span className="ml-1.5 font-sans text-body-sm font-normal text-muted-foreground">{unit}</span>}
+            {unit && <span className="ml-1.5 text-body-sm font-normal text-muted-foreground">{unit}</span>}
           </dd>
         </div>
       ))}

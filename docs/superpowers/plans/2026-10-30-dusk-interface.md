@@ -21,3 +21,7 @@ User approved either Hallmark Hedgerow or Dusk and a matched light/dark landscap
 ## Image prompts
 
 Built-in imagegen created a quiet photographic dawn valley with low mist, a winding lake, evergreen trees and restrained apricot sky; no text, UI or buildings. A second edit retained the landscape geometry and changed illumination to charcoal-blue night and silver-lavender fog. These are generated assets, not photographs of a claimed real location.
+
+## Các thay đổi sau triển khai
+
+Đợt làm mới giao diện `c4ea28c` cập nhật bố cục, màu và typography. Tùy chọn pháo hoa trong kế hoạch ban đầu đã được bỏ ở `fb63e6d`. Xem [design system hiện hành](../../design-system.md).

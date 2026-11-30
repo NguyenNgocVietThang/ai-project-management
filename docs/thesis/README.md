@@ -28,3 +28,7 @@
 2. **AI chỉ đề xuất, con người quyết định.** AI không có quyền ghi vào chuỗi duyệt, không tự áp dụng thay đổi. Thay đổi càng lớn thì kiểm soát của con người càng chặt.
 3. Chất lượng đầu ra AI được **đo bằng số liệu**: bộ kịch bản chuẩn, chỉ số tự động và chuyên gia chấm mù, chứ không chỉ dựa vào khẳng định.
 4. Phạm vi được **thu hẹp có chủ đích**. Các tính năng phụ trợ đã có (BPMN, DOCX, EVA, Investor…) không phải đóng góp chính và không nằm trong phần đánh giá.
+
+## Tiến độ ngày 2026-11-30
+
+Backend và web đã hoàn thành phân loại mức tác động CR (B1/B2). Khôi phục có kiểm soát (B3/B4), ứng dụng Android và thu thập số liệu đánh giá vẫn còn mở. Repo hiện có OpenAPI và phần chuẩn bị backend cho mobile. Xem [kế hoạch triển khai](../../tasks/thesis-revision-plan.md) và [ghi chú họp ngày 27/11](brief-hop-gvhd-2026-11-27.docx).

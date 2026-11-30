@@ -25,7 +25,7 @@ Không thuộc phạm vi app: Gantt, AI Project Generator, BPMN, Admin Portal, V
 
 | Hạng mục | Hiện trạng | Tham chiếu |
 |---|---|---|
-| API | 33 REST router `/api/v1` + 2 WebSocket (`/ws/chat/{id}`, `/ws/notifications`) | `backend/app/api/v1/router.py` |
+| API | 35 REST router `/api/v1` + 2 WebSocket (`/ws/chat/{id}`, `/ws/notifications`) | `backend/app/api/v1/router.py` |
 | Đăng nhập | `POST /auth/login` chỉ trả `access_token` trong body; refresh token chỉ đi qua cookie httpOnly | `backend/app/api/v1/endpoints/auth.py:55-71` |
 | Refresh | `POST /auth/refresh` chấp nhận refresh token từ cookie **hoặc body** (dành cho client không phải trình duyệt) | `backend/app/core/auth_cookies.py:79` |
 | WebSocket | Dùng vé dùng-một-lần từ `POST /auth/ws-ticket`, kiểm tra lại quyền mỗi 60 giây | `backend/app/api/ws/deps.py` |

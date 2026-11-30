@@ -2,7 +2,7 @@
 
 Phạm vi: Tasks1–4 của kế hoạch 2026-10-26, repository C:/BA/AI Project Planning & Portfolio Management system, main local. Người dùng đã bổ sung quyền commit và push sau kiểm chứng; đã hủy yêu cầu tắt máy. Không sửa dữ liệu production.
 
-Trạng thái hiện tại: phần chức năng và methodology đã qua review từng task, browser Waterfall đạt4/4. Review tổng thể phát hiện thêm P2 concurrent cookie bootstrap; đang sửa và phải qua re-review, kiểm tra frontend/build cuối và warm-console recheck trước công bố hoàn tất/push.
+Các thay đổi khôi phục job, xác nhận methodology và gộp bootstrap/refresh đã vào `main`. [Log sau bản sửa cuối](final-fix-green.txt) ghi nhận 67 test đạt trên 9 tệp ở `39edfd8`. Trạng thái deploy và warm-console chưa được xác minh trong lần đối soát 2026-11-30.
 
 ## Nguyên nhân và thay đổi
 
@@ -27,7 +27,7 @@ SQLite cô lập không chứng minh locking/concurrency PostgreSQL;28test condi
 
 ## Triển khai, phục hồi và rollback
 
-Sau final gates, push main bình thường theo quyền mới, kiểm tra SHA remote và workflow. Hai checkpoint backend5e6bc1d và frontend846a30e tách riêng để hỗ trợ backend tương thích trước frontend. Render health công khai đã trả database/redisok; production tắt OpenAPI và không công khai revision, nên health riêng lẻ không chứng minh đúng SHA triển khai. Cần báo đúng giới hạn xác minh release.
+Các checkpoint đã có trong lịch sử `main`. SHA chạy trên Render và workflow cần được đối chiếu khi nghiệm thu. Hai checkpoint backend5e6bc1d và frontend846a30e tách riêng để hỗ trợ backend tương thích trước frontend. Render health công khai đã trả database/redisok; production tắt OpenAPI và không công khai revision, nên health riêng lẻ không chứng minh đúng SHA triển khai. Cần báo đúng giới hạn xác minh release.
 
 Phục hồi dữ liệu dự án production vẫn cần duyệt riêng: xác định đúng owner/job/project và giá trị trước/sau; xem methodology, phases/tasks/dependencies/lịch/Gantt/WBS; sửa đúng dự án qua luồng bảo vệ, không SQL hàng loạt, tăng quyền hoặc tạo project/providercall trùng. SupabasePGRST002 nếu còn là điều tra hạ tầng riêng. Khi regression, rollback ứng dụng về revision trước deploy đã ghi; giữ dữ liệu đã tạo thành công và không tự gọi lại provider.
 

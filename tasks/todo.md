@@ -1,6 +1,6 @@
 # Công việc: Render Free + Supabase Free
 
-Checklist phân biệt mã/cấu hình đã kiểm thử cục bộ và nghiệm thu cloud còn mở. Bằng chứng tổng hợp tại docs/backend-final-verification.md và các tài liệu verification liên quan. Không có tài khoản cloud/provider để hoàn tất nghiệm thu. *Đối soát: 2026-10-19.*
+Checklist phân biệt mã/cấu hình đã kiểm thử cục bộ và nghiệm thu cloud còn mở. Bằng chứng tổng hợp tại docs/backend-final-verification.md và các tài liệu verification liên quan. Xem [nhật ký cloud](progress.md#nghiệm-thu-cloud-2026-10-12) để biết các luồng từng được kiểm tra trên demo. *Đối soát ngày 2026-11-30.*
 
 | Bước | Công việc / nghiệm thu | Xác minh | Phụ thuộc | Tệp dự kiến / phạm vi |
 |---|---|---|---|---|
@@ -34,9 +34,9 @@ Checklist phân biệt mã/cấu hình đã kiểm thử cục bộ và nghiệm
 - [x] Bước 8b — Supabase Cron thật: trong 3 ngày có 2 job cron.reminders và 2 job cron.risk đều succeeded; dù mỗi lịch có 3 lần gọi (+0/+2/+5 phút) vẫn chỉ 1 job/ngày, khóa theo ngày chống trùng hoạt động (2026-10-12).
 - [x] Checkpoint: lịch hoạt động thực tế, không trùng; email hoãn có chủ đích
 - [x] Bước 9 — 52 test, type-check/lint, production build với proxy Render và Chrome kiểm tra reload, 503, đổi owner, EN/VI, mobile; docs/frontend-job-verification.md.
-- [ ] Bước 10a — Supabase REST private adapter đã kiểm thử giả lập; project Supabase thực chưa có.
+- [ ] Bước 10a — Demo từng tải avatar thành công. Còn xác nhận object nằm trong bucket private và tải lại sau restart.
 - [x] Bước 10b — avatar đi qua adapter/private proxy, size/access/cache được kiểm thử; tài liệu dự án vẫn TODO, không mount.
 - [x] Bước 11 — auth hiện tại giữ nguyên; revoke/OAuth/ticket/throttle bền vững trong Postgres, Redis mất không khôi phục token; kiểm thử đồng thời và pool bảo mật riêng.
 - [x] Bước 12a — Free profile fail-fast, DB TLS/pool, env mẫu và Render Blueprint đạt JSON Schema chính thức; cả ba tài nguyên ghi plan free. Migration cục bộ đã kiểm thử, TLS/URLs cloud cần account thật.
-- [ ] Bước 12b — hướng dẫn resume/backup/quota đã chuẩn bị; nghiệm thu cloud còn bị chặn vì chưa có account, sender/API key và URL triển khai.
+- [ ] Bước 12b — hướng dẫn resume/backup/quota đã chuẩn bị; đã có kiểm tra từng phần trên demo. Nghiệm thu đầy đủ với AI thật và kiểm tra lại bản triển khai hiện tại còn mở.
 - [ ] Checkpoint: nghiệm thu bản demo Free và rà soát trước khi dùng thực tế

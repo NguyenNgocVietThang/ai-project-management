@@ -93,3 +93,7 @@ Module **AI Features (Phase 3)** tích hợp trí tuệ nhân tạo vào toàn b
 ---
 
 *Cập nhật lần cuối: 2026-10-19 — đồng bộ ghi chú lịch sử sau Phase 4: durable jobs thay Celery; Generator có bước hỏi làm rõ và sinh từ hồ sơ; workflow duyệt CR BA → PO → PM được bổ sung ở Phase 4. Phase 3 hoàn thành ban đầu ngày 2026-09-17. Xem `docs/archive/phase3-ai-features/plan.md` cho phạm vi tại thời điểm đó.*
+
+## Cập nhật luồng tạo dự án
+
+Người dùng xác nhận phương pháp Agile, Waterfall hoặc Hybrid trước khi gửi yêu cầu tạo dự án từ hồ sơ. Backend giữ lựa chọn đó qua job và lưu vào dự án. Web khôi phục trạng thái job theo chủ sở hữu khi tải lại. Xem [báo cáo và kiểm thử cục bộ](../ai-generation-recovery-2026-10-26/README.md).

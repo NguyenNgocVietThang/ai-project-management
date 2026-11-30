@@ -15,7 +15,6 @@ Demo được thiết kế cho Render Free + Supabase Free, dùng Next.js Node s
 [![Jobs](https://img.shields.io/badge/Background-Durable_Jobs_(PostgreSQL)-336791?logo=postgresql)](./docs/deploy-render-supabase.md)
 [![WebSocket](https://img.shields.io/badge/Real--time-WebSocket_%2B_Redis_PubSub-010101)](https://fastapi.tiangolo.com/advanced/websockets/)
 [![xKiro AI](https://img.shields.io/badge/AI-xKiro_(DeepSeek_%7C_Qwen_%7C_Mistral)-412991)](https://api.xkiro.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
 
@@ -25,28 +24,30 @@ Demo được thiết kế cho Render Free + Supabase Free, dùng Next.js Node s
 
 1. [Tổng quan dự án](#1-tổng-quan-dự-án)
 2. [Kiến trúc hệ thống](#2-kiến-trúc-hệ-thống)
-3. [Ngăn xếp công nghệ](#3-technology-stack)
+3. [Ngăn xếp công nghệ](#3-ngăn-xếp-công-nghệ)
 4. [Phân cấp cấu trúc dự án (WBS)](#4-phân-cấp-cấu-trúc-dự-án-wbs)
 5. [Cấu trúc thư mục dự án](#5-cấu-trúc-thư-mục-dự-án)
-6. [Lược đồ cơ sở dữ liệu (39 bảng, 9 domain nghiệp vụ)](#6-database-schema-39-bảng-9-domain-nghiệp-vụ)
+6. [Lược đồ cơ sở dữ liệu (41 bảng)](#6-lược-đồ-cơ-sở-dữ-liệu-41-bảng)
 7. [Hệ thống phân quyền (RBAC) & Quản trị Admin](#7-hệ-thống-phân-quyền-rbac--quản-trị-admin)
 8. [Quy trình vận hành chuẩn (SOP)](#8-quy-trình-vận-hành-chuẩn-sop)
 9. [Thuật toán cốt lõi & Hạ tầng Real-time](#9-thuật-toán-cốt-lõi--hạ-tầng-real-time)
-10. [Đặc tả API và các điểm cuối WebSocket](#10-api-specification--websocket-endpoints)
+10. [Đặc tả API và các điểm cuối WebSocket](#10-đặc-tả-api-và-các-điểm-cuối-websocket)
 11. [Cài đặt và Chạy hệ thống](#11-cài-đặt-và-chạy-hệ-thống)
 12. [Cấu hình & Biến môi trường](#12-cấu-hình--biến-môi-trường)
 13. [Quy tắc phát triển](#13-quy-tắc-phát-triển)
-14. [Lộ trình phát triển](#14-roadmap-phát-triển)
+14. [Lộ trình phát triển](#14-lộ-trình-phát-triển)
 15. [Tài liệu tham khảo & Thuật ngữ](#15-tài-liệu-tham-khảo--thuật-ngữ)
-16. [Giấy phép và người đóng góp](#16-license--contributors)
+16. [Giấy phép và người đóng góp](#16-giấy-phép-và-người-đóng-góp)
 
 ---
 
 ## 1. Tổng quan dự án
 
+Dashboard web hiện có timeline dự án và giao diện cập nhật từ `c4ea28c`. Luồng lập kế hoạch AI yêu cầu người dùng xác nhận Agile, Waterfall hoặc Hybrid và hỗ trợ khôi phục trạng thái job theo tài khoản. Xem [design system](docs/design-system.md) và [tiến độ](tasks/progress.md).
+
 Xây dựng một **web application quản lý dự án và danh mục đầu tư thông minh** tích hợp AI, tương đương MS Project nhưng được trang bị lớp AI tự động phân tích, sinh kế hoạch, đề xuất nhân sự, phát hiện rủi ro và đánh giá tác động thay đổi. Hệ thống hỗ trợ đa người dùng (multi-role), giao tiếp thời gian thực (Real-time Project Chat & WebSocket Notification Push) và quét lịch trình tự động qua durable jobs (cron endpoint `POST /api/v1/internal/jobs/schedules`).
 
-### Mục tiêu cốt lõi (tầm nhìn sản phẩm — không phải toàn bộ đã hoàn thành, xem [§14 Lộ trình](#14-roadmap-phát-triển)):
+### Mục tiêu cốt lõi (tầm nhìn sản phẩm — không phải toàn bộ đã hoàn thành, xem [§14 Lộ trình](#14-lộ-trình-phát-triển)):
 - **Quản lý danh mục & dự án (Portfolio & Project Management)** theo chuẩn kết hợp Waterfall & Agile.
 - **Sinh kế hoạch dự án tự động (AI Project Generator)** từ mô tả ngôn ngữ tự nhiên (Prompt) thông qua xKiro (DeepSeek, Qwen, Mistral, ...).
 - **Tính toán đường găng (Critical Path Method - CPM)**, sắp xếp tô-pô (Topological Sort) và cân bằng tải nhân sự (Resource Leveling).
@@ -76,7 +77,7 @@ Xây dựng một **web application quản lý dự án và danh mục đầu t�
 | Mobile Responsive & UI Polish | Hoàn thành cơ bản | Menu mobile modal với focus trap, chuyển theme light/dark/system, thẻ KPI responsive |
 | Investor Read-only Dashboard | Chạy thật | router `/investor`, trang `/investor`; quyền theo từng portfolio (`portfolio_investors`). Chưa có UI cho `GET /investor/projects/{id}` và `risk_distribution` |
 
-> **API thực tế đang phục vụ:** 33 REST router (`/api/v1/...`) + 2 WebSocket router (`/ws/...`). 3 router còn lại (`leaves, skills, system`) vẫn là stub `TODO: Implement`, bị comment trong [`router.py`](./backend/app/api/v1/router.py) và **không** được mount.
+> **API thực tế đang phục vụ:** 35 REST router (`/api/v1/...`) + 2 WebSocket router (`/ws/...`). 3 router còn lại (`leaves, skills, system`) vẫn là stub `TODO: Implement`, bị comment trong [`router.py`](./backend/app/api/v1/router.py) và **không** được mount.
 
 ---
 
@@ -225,8 +226,8 @@ AI Project Planning & Portfolio Management system/
 │   │   │   ├── __init__.py
 │   │   │   ├── v1/
 │   │   │   │   ├── __init__.py
-│   │   │   │   ├── router.py                 # Aggregator: 33 REST routers được mount (+3 stub bị comment)
-│   │   │   │   └── endpoints/                # 36 file handler (33 đã hiện thực & mount, 3 còn là stub TODO)
+│   │   │   │   ├── router.py                 # Aggregator: 35 REST routers được mount (+3 stub bị comment)
+│   │   │   │   └── endpoints/                # 38 file handler (35 đã hiện thực & mount, 3 còn là stub TODO)
 │   │   │   └── ws/
 │   │   │       ├── __init__.py
 │   │   │       ├── deps.py                   # authenticate_ws (đổi vé dùng-một-lần lấy qua POST /auth/ws-ticket, không phải JWT trên query string)
@@ -339,9 +340,9 @@ AI Project Planning & Portfolio Management system/
 
 ---
 
-## 6. Lược đồ cơ sở dữ liệu (39 bảng)
+## 6. Lược đồ cơ sở dữ liệu (41 bảng)
 
-Cơ sở dữ liệu gồm **39 bảng** (head migration `20261013_process_models`): 34 bảng theo 8 domain gốc, cộng `jobs`, `security_states` (hạ tầng) và 3 bảng Phase 4 `requirement_briefs`, `generated_documents`, `process_models` (domain 9). Phase 4 cũng thêm cột `tasks.archived_at`; `approvals` có thêm `required_role`, `approver_id` nullable và trạng thái `CANCELLED`:
+Cơ sở dữ liệu gồm **41 bảng** ứng dụng. Head Alembic là `20261101_cr_impact_level`. Phase 4 cũng thêm cột `tasks.archived_at`; `approvals` có thêm `required_role`, `approver_id` nullable và trạng thái `CANCELLED`:
 
 | Domain | Số bảng | Danh sách bảng | Mô tả chức năng |
 |---|---|---|---|
@@ -354,6 +355,7 @@ Cơ sở dữ liệu gồm **39 bảng** (head migration `20261013_process_model
 | **7. Document & Notification** | 3 | `documents`, `notifications`, `email_logs` | Quản lý tệp MinIO, thông báo in-app và nhật ký gửi email |
 | **8. Real-Time Chat** | 2 | `chat_messages`, `chat_read_states` | Tin nhắn trò chuyện theo dự án, trạng thái đã đọc theo người dùng |
 | **9. Workflow & Hạ tầng (bổ sung)** | 5 | `requirement_briefs`, `generated_documents`, `process_models`, `jobs`, `security_states` | Hồ sơ yêu cầu, tài liệu SRS/BRD sinh ra, mô hình quy trình BPMN, hàng đợi durable jobs, trạng thái bảo mật |
+| **10. Investor & Mobile** | 2 | `portfolio_investors`, `device_tokens` | Quyền đọc theo danh mục và đăng ký thiết bị nhận push |
 
 ### Bảng `tasks` với các trường CPM và cờ thông báo định kỳ
 
@@ -785,7 +787,7 @@ NEXT_PUBLIC_WS_URL=ws://localhost:8000
   - [x] Dashboard endpoints (`/dashboards`: KPI, EVA, Burndown).
   - [x] AI hỏi làm rõ theo hồ sơ yêu cầu (7 mục, giả định, bỏ qua) rồi sinh dự án từ hồ sơ đã chốt.
   - [x] Change Request duyệt BA -> PO -> PM, snapshot tự động khi PM duyệt cuối.
-  - [x] Project Versioning: baseline, so sánh hai phiên bản, rollback theo quy tắc V0 (chờ người dùng duyệt quy tắc).
+  - [x] Project Versioning: baseline, so sánh hai phiên bản, rollback V0 còn trong mã. Đồ án dự kiến thay bằng khôi phục có kiểm soát.
   - [x] Gantt chỉ đọc (SVG, đường găng có nhãn); kéo thả ngoài phạm vi.
   - [x] Xuất SRS/BRD (DOCX, có sơ đồ BPMN hoặc bảng bước) và XLSX qua durable jobs, tải qua proxy kiểm tra quyền.
   - [x] BPMN: AI sinh quy trình, xem swimlane SVG, PNG phía server chèn DOCX.
@@ -819,7 +821,7 @@ NEXT_PUBLIC_WS_URL=ws://localhost:8000
 ## 16. Giấy phép và người đóng góp
 
 - **Lead Architect & Developer:** Nguyễn Ngọc Việt Thắng
-- **Giấy phép:** [MIT License](./LICENSE)
+- **Giấy phép:** Repo hiện chưa có tệp `LICENSE`.
 
 ---
-*Đối soát tài liệu hiện trạng: 2026-10-19. Có 33 REST router đang mount và 2 WebSocket router; Phase 1–4 hoàn thành phần mã nguồn, nghiệm thu cloud/provider vẫn còn mở. Phase 5 đã có Investor Dashboard; upload/parse tài liệu gốc chưa bắt đầu. Kết quả kiểm thử theo từng thời điểm được lưu trong các tài liệu verification.*
+*Đối soát mã nguồn ngày 2026-11-30 tại `fb63e6d`. Xem [nhật ký tiến độ](tasks/progress.md) để biết trạng thái mã, kiểm thử và nghiệm thu.*

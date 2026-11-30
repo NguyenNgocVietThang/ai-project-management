@@ -43,8 +43,8 @@ export function SkeletonStatGrid({ count = 4 }: { count?: number }) {
     <div className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="rounded-xl border border-border/80 bg-card p-4 sm:p-6">
-          <div className="flex justify-between"><Skeleton className="h-4 w-20" /><Skeleton className="h-8 w-8 rounded-lg" /></div>
-          <Skeleton className="mt-6 h-9 w-16" />
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="mt-3 h-10 w-16" />
         </div>
       ))}
     </div>

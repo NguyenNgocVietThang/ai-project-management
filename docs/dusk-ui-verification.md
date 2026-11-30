@@ -24,3 +24,7 @@ Production-build screenshots with synthetic demo data:
 - `C:/Users/VIET THANG/.codex/visualizations/2026/10/30/01a18d09-5045-7df0-b48d-8424fff2cafa/dusk-dashboard-dark-production.jpg`
 
 This verifies frontend presentation and the listed interactions against a local fixture, not real-backend integration or a deployed website. No Lighthouse score was measured. Design-system documentation and Graphify output were refreshed during this verification pass.
+
+## Giao diện sau đợt thay đổi tháng 11
+
+Commit `c4ea28c` đổi bảng màu, typography và bố cục dashboard, đồng thời thêm timeline dự án. Commit `fb63e6d` bỏ hiệu ứng pháo hoa khi nhấp chuột. Xem [design system](design-system.md) để tra token hiện hành. Kết quả kiểm thử ở trên áp dụng cho bản Dusk ngày 2026-11-02.

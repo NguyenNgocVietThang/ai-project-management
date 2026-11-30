@@ -76,6 +76,7 @@ Quy tắc duyệt CR: mỗi bước chỉ do thành viên dự án có đúng va
 
 ### 4.1 Quy trình làm rõ yêu cầu và khởi tạo dự án bằng AI (SOP-AI-001)
 - PM nhập ý tưởng dự án bằng ngôn ngữ tự nhiên.
+- Người dùng xác nhận Agile, Waterfall hoặc Hybrid trước khi sinh kế hoạch. Hệ thống lưu phương pháp đã xác nhận vào dự án và phục hồi tiến độ job theo tài khoản khi tải lại.
 - AI dựng hồ sơ yêu cầu gồm 7 mục: mục tiêu, bên liên quan, trong phạm vi, ngoài phạm vi, tính năng chính, ràng buộc, tiêu chí thành công. Mỗi mục có trạng thái: rõ (clear), còn thiếu (missing), giả định (assumed), bỏ qua (skipped).
 - AI hỏi đúng một câu mỗi lượt và có thể đề xuất giả định, tối đa 12 lượt. AI không ghi đè mục người dùng đã xác nhận. Người dùng có thể chọn "Bỏ qua, tạo luôn" để kết thúc sớm.
 - Khi hồ sơ đã chốt, AI sinh cấu trúc WBS (Phases, Sprints, Epics, Tasks, Dependencies) cùng thời lượng ước tính, chỉ dùng các mục rõ hoặc giả định; mục bị bỏ qua không được tự bịa nội dung.

@@ -101,3 +101,12 @@
 - Môi trường: Python 3.13 mặc định không build được asyncpg 0.29; dùng venv Python 3.11 (như CI). Không chạy được `graphify` (lệnh không có trong môi trường).
 - Chưa hoàn thành/nghiệm thu: gửi FCM thật tới thiết bị (chưa có Firebase project/service account); OAuth Google cho mobile (chỉ khảo sát).
 - Ngoài phạm vi, ghi nhận: rate limit `/auth/refresh` theo IP có thể gộp nhiều thiết bị cùng NAT; chế độ bảo trì chưa chặn API; thu hồi device token khi đổi mật khẩu/tăng `auth_version` nên làm ở Giai đoạn 2.
+
+## Đối soát ngày 2026-11-30
+
+- `main` và bản tham chiếu cục bộ `origin/main` cùng ở `fb63e6d`. `c4ea28c` làm mới giao diện quản lý dự án và dashboard, thêm timeline. `fb63e6d` bỏ hiệu ứng pháo hoa khi nhấp chuột. Font KPI và skeleton thống kê vẫn có thay đổi cục bộ.
+- Backend đăng ký 35 REST router, gồm `/devices` và `/app` cho mobile, cùng 2 WebSocket router. Mô hình khai báo 41 bảng ứng dụng. Head Alembic là `20261101_cr_impact_level`.
+- Phase 4 đã có mã, gồm phân loại mức tác động CR và ràng buộc MAJOR ở backend và web. Rollback V0 vẫn có trong mã. Phương án khôi phục thay thế chờ B3/B4.
+- Phase 5 có Investor Dashboard. Giao diện chi tiết dự án và phân bố rủi ro của nhà đầu tư cùng luồng upload/parse tài liệu gốc vẫn còn mở. Android chưa có mã ứng dụng.
+- Khôi phục job AI theo owner, xác nhận Agile/Waterfall/Hybrid và gộp bootstrap/refresh đã vào `main`. Xem [bằng chứng kiểm thử cục bộ](../docs/ai-generation-recovery-2026-10-26/README.md).
+- Đợt đối soát này dựa trên Git và cấu hình trong repo. CI, SHA triển khai, AI thật, FCM trên thiết bị và nghiệm thu cloud đầy đủ chưa được xác minh.

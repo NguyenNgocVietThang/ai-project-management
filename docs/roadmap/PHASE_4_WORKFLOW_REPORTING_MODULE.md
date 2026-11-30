@@ -1,7 +1,7 @@
 # Lộ trình: Mô-đun quy trình và báo cáo (Phase 4)
 
 > **Phiên bản:** 2.3 | **Cập nhật:** 2026-10-19
-> **Trạng thái:** Hoàn thành phần mã nguồn; nhánh `feature/phase4-workflow-reporting` đã merge vào `main` và xóa. Còn chờ người dùng: duyệt quy tắc rollback V0 và các checkpoint, chạy thử provider AI thật, kịch bản demo trên Render sau cold start.  
+> **Trạng thái:** Hoàn thành phần mã nguồn; nhánh `feature/phase4-workflow-reporting` đã merge vào `main` và xóa. Còn chờ người dùng: chạy thử provider AI thật, kịch bản demo trên Render sau cold start.
 > **Mức độ ưu tiên:** Critical – kiểm soát thay đổi, truy vết phiên bản, báo cáo cho hội đồng chấm  
 > **Điều kiện tiên quyết:** Phase 1 (Auth và RBAC), Phase 2 (Project Core, CPM, chat) đã hoàn thành  
 > **Kế hoạch chi tiết:** `tasks/phase4/plan.md` (ý định, kiến trúc, V0), `tasks/phase4/todo.md` (task và bằng chứng), `tasks/phase4/progress.md` (nhật ký)
@@ -31,9 +31,9 @@ Phase 4 bổ sung kịch bản demo trọn vẹn: nhập ý tưởng, AI hỏi l
 
 ---
 
-## Quyết định mặc định đang chờ người dùng duyệt
+## Quy tắc trong mã và hướng thay thế
 
-- V0 (quy tắc snapshot/rollback): snapshot gồm phase, sprint, epic, milestone, task, dependency; task mới có worklog/comment/subtask/assignment được lưu trữ (`archived_at`) thay vì xóa; task không có dữ liệu phụ thuộc bị xóa cứng; task đã xóa được tạo lại với ID mới và ghi `id_map`; worklog không bao giờ bị rollback xóa. Chi tiết trong `tasks/phase4/plan.md`.
+- V0 (quy tắc snapshot/rollback): snapshot gồm phase, sprint, epic, milestone, task, dependency; task mới có worklog/comment/subtask/assignment được lưu trữ (`archived_at`) thay vì xóa; task không có dữ liệu phụ thuộc bị xóa cứng; task đã xóa được tạo lại với ID mới và ghi `id_map`; worklog không bao giờ bị rollback xóa. Chi tiết trong `tasks/phase4/plan.md`. V0 vẫn còn trong mã. Đồ án đã chọn thay V0 bằng [khôi phục có kiểm soát](../thesis/change-control-design.md), hiện chờ B3/B4.
 - Người tạo CR được duyệt bước của vai trò mình (phục vụ demo ít tài khoản). Admin hệ thống chỉ xem chuỗi duyệt, không quyết định bước.
 - Tài liệu sinh bằng tiếng Việt mặc định, tham số `language` nhận `vi` hoặc `en`.
 - Mục hồ sơ `skipped` không chặn sinh tài liệu (hiện ở mục "Giả định và vấn đề mở"); mục `missing` đưa hồ sơ về vòng hỏi làm rõ.
@@ -50,4 +50,4 @@ Phase 4 bổ sung kịch bản demo trọn vẹn: nhập ý tưởng, AI hỏi l
 
 ---
 
-*Cập nhật lần cuối: 2026-10-19 — Phase 4 hoàn thành phần mã nguồn; nghiệm thu cloud và chạy thử provider AI thật vẫn còn mở. Thông tin nhánh merge là nhật ký ngày 2026-10-18.*
+*Cập nhật lần cuối: 2026-11-30 — Phase 4 hoàn thành phần mã nguồn; nghiệm thu cloud và chạy thử provider AI thật vẫn còn mở. Thông tin nhánh merge là nhật ký ngày 2026-10-18.*

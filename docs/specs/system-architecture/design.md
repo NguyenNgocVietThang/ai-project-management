@@ -3,7 +3,7 @@
 
 **Version:** 2.5.0
 **Date:** 2026-10-19
-**Current baseline:** 33 REST routers, 39 database tables, 9 business domains; latest recorded test snapshot is 2026-10-16 (backend 697 passed / 28 skipped; frontend 32 files / 146 tests). Historical counts remain in Change History.
+**Đối soát ngày 2026-11-30.** Mã nguồn có 35 REST router, 2 WebSocket router và 41 bảng ứng dụng. Số liệu kiểm thử theo từng đợt nằm trong [nhật ký tiến độ](../../../tasks/progress.md).
 
 ---
 
@@ -60,7 +60,7 @@ Hệ thống **AI Project Planning & Portfolio Management** được thiết k�
 | HTTP Client | Axios | ^1.5.0 |
 | Real-time Client | lib/ws-client.ts (Native WebSocket) | — |
 | Styling | Tailwind CSS v3 | ^3.3.0 |
-| Forms | React Hook Form + Zod + @hookform/resolvers | ^7.47.0 / ^3.22.0 |
+| Forms | React Hook Form + Zod + @hookform/resolvers | ^7.47.0 / ^4.6.7 / ^5.9.2 |
 | i18n | next-intl (vi mặc định / en, locale lưu trong cookie, không dùng `[locale]` URL segment) | ^4.14.2 |
 | Theme | ThemeProvider tự viết (class-based dark mode: light/dark/system) | — |
 | Charts | Recharts | ^2.15.4 |
@@ -95,7 +95,7 @@ HTTP / WS Request
      ▼
 ┌────────────────────────────────────────────────────────┐
 │ 1. ENDPOINTS & WS LAYER (app/api/v1/ & app/api/ws/)    │
-│    - 33 REST Routers mounted + 2 WebSocket Routers     │
+│    - 35 REST Routers mounted + 2 WebSocket Routers     │
 │    - Kiểm tra RBAC (require_roles, require_permissions)│
 │    - Xác thực WS handshake via vé một lần (ticket)     │
 │    - Trả về Pydantic DTO schemas                       │
@@ -120,7 +120,7 @@ HTTP / WS Request
                            ▼
 ┌────────────────────────────────────────────────────────┐
 │ 4. MODELS LAYER  (app/models/)                         │
-│    - SQLAlchemy Declarative Base (39 bảng)             │
+│    - SQLAlchemy Declarative Base (41 bảng)             │
 │    - 9 domain nghiệp vụ, cộng bảng hạ tầng             │
 └────────────────────────────────────────────────────────┘
 ```
@@ -133,7 +133,7 @@ backend/
 │   ├── main.py                 # FastAPI entrypoint + lifespan + CORS + WS Router mount
 │   ├── api/
 │   │   ├── v1/
-│   │   │   ├── router.py       # Mount 33 REST routers (3 stub chưa mount: leaves, skills, system) → api_router
+│   │   │   ├── router.py       # Mount 35 REST routers (3 stub chưa mount: leaves, skills, system) → api_router
 │   │   │   └── endpoints/
 │   │   │       ├── auth.py, oauth.py, users.py, roles.py, permissions.py
 │   │   │       ├── portfolios.py, projects.py, phases.py, sprints.py, epics.py, milestones.py
@@ -159,7 +159,7 @@ backend/
 │   │   ├── redis_client.py     # Async Redis singleton (get_redis)
 │   │   ├── ws_manager.py       # ConnectionManager + publish() + redis_listener()
 │   │   └── exceptions.py       # Custom HTTP exceptions
-│   ├── models/                 # 39 bảng — 8 Domains + jobs/security_states
+│   ├── models/                 # 41 bảng ứng dụng
 │   │   ├── base.py             # DeclarativeBase + id, created_at, updated_at
 │   │   ├── associations.py     # user_roles, role_permissions, user_skills, project_members
 │   │   ├── user.py, role.py, permission.py, skill.py, leave.py (User & RBAC)
@@ -265,7 +265,7 @@ frontend/src/
 
 ---
 
-## Lược đồ cơ sở dữ liệu (SQLAlchemy — 8 Domains, 39 bảng)
+## Lược đồ cơ sở dữ liệu (SQLAlchemy — 41 bảng ứng dụng)
 
 ### ERD tổng quan
 
@@ -315,7 +315,7 @@ Domain 8: Real-Time Chat
   chat_messages ──── chat_read_states ──── users
 
 Hạ tầng: jobs (durable jobs), security_states
-Head migration: 20261013_process_models
+Bảng bổ sung sau Phase 4 gồm `portfolio_investors` và `device_tokens`. Head Alembic là `20261101_cr_impact_level`.
 ```
 
 ---

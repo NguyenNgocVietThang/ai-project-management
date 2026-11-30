@@ -1,7 +1,7 @@
 # Lộ trình: Mô-đun AI tài liệu và hoàn thiện (Phase 5)
 
-> **Phiên bản:** 1.8 | **Cập nhật:** 2026-10-19
-> **Trạng thái:** Khoảng 65% theo ước lượng cũ (chưa tính lại). Investor Dashboard (giai đoạn 5.3) hoàn thành 2026-10-16: backend `InvestorService` + `/api/v1/investor/*`, frontend `/investor`. Real-time Notification Push (`/ws/notifications` qua vé dùng một lần), quét nhắc việc hằng ngày (cron + durable jobs, thay Celery Beat), Profile/Avatar và Mobile Responsive menu/theme polish đã có trong mã. Document AI Parser (upload/parse tài liệu gốc) chưa làm. Adapter Storage đã kiểm thử cục bộ với HTTP giả lập; chưa nghiệm thu trên Supabase cloud. Lưu ý: `/projects/{id}/documents` hiện có là tài liệu SRS/BRD do hệ thống sinh (Phase 4), không phải upload/parser.
+> **Phiên bản:** 1.8 | **Cập nhật:** 2026-11-30
+> **Trạng thái:** Investor Dashboard, thông báo WebSocket, nhắc việc hằng ngày, hồ sơ và avatar đã có trong mã. Luồng tải lên và bóc tách tài liệu gốc còn mở. Các tài liệu SRS/BRD trong Phase 4 được hệ thống sinh từ hồ sơ yêu cầu.
 > **Mức độ ưu tiên:** High – Tự động hóa tài liệu, Cổng nhà đầu tư, Thông báo WebSocket & Tối ưu hóa hiệu năng  
 > **Điều kiện tiên quyết:** [x] Phase 1 (Auth & RBAC), Phase 2 (Project Core, CPM & Real-time Chat) đã hoàn thành
 
@@ -80,4 +80,4 @@ Module **Document AI & Polish (Phase 5)** hoàn thiện hệ sinh thái quản l
 
 ---
 
-*Cập nhật lần cuối: 2026-10-19 — Phase 5 (Document AI & Polish) — sửa trạng thái Storage: mới kiểm thử adapter cục bộ, nghiệm thu cloud còn mở. Investor Dashboard hoàn thành 2026-10-16 (giai đoạn 5.3); Document AI Parser vẫn chưa bắt đầu.*
+*Đối soát ngày 2026-11-30. Demo từng tải avatar thành công. Xác nhận bucket private và kiểm tra lại sau restart còn mở theo [checklist cloud](../../tasks/todo.md).*
