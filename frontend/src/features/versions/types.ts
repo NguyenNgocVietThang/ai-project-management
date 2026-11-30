@@ -64,24 +64,39 @@ export interface VersionDiff {
 /** `current` = so với hiện trạng dự án. */
 export type DiffTarget = number | 'current'
 
-/** Cảnh báo khi rollback, ví dụ assignee không còn là thành viên dự án. */
-export interface RollbackWarning {
-  code: string
-  task_id?: number
-  task_name?: string | null
-  assignee_id?: number
+/** Lý do backend bỏ qua một mục khi khôi phục có kiểm soát (B3). */
+export type RestoreSkipReason =
+  | 'task_done' | 'task_started' | 'task_new' | 'task_deleted'
+  | 'entity_new' | 'entity_deleted' | 'would_create_cycle'
+
+/** Id của dependency là cặp [task trước, task sau]; các thực thể khác dùng id số. */
+export type RestoreEntityId = number | [number, number]
+
+/** Một trường kế hoạch sẽ đổi; dependency dùng field `edge` (thêm/xóa cạnh) hoặc `lag_days`. */
+export interface RestoreChange {
+  entity: string
+  id: RestoreEntityId
+  field: string
+  current: unknown
+  restored: unknown
 }
 
-/** Kết quả rollback (V3): phiên bản mới và tóm tắt thay đổi. */
-export interface RollbackResult {
-  version: ProjectVersion
-  summary: {
-    pre_rollback_version_id: number
-    target_version_id: number
-    target_version_number: number
-    changes: Record<string, number>
-    total_changes: number
-    id_map: Record<string, Record<string, number>>
-    warnings: RollbackWarning[]
-  }
+export interface RestoreSkip {
+  entity: string
+  id: RestoreEntityId
+  reason: RestoreSkipReason | string
+}
+
+/** Kết quả xem trước: không ghi dữ liệu, kèm token để xác nhận đúng tập thay đổi này. */
+export interface RestorePreview {
+  changes: RestoreChange[]
+  skipped: RestoreSkip[]
+  preview_token: string
+}
+
+/** Kết quả khôi phục: đã áp dụng đúng tập thay đổi và lưu phiên bản "Trước khi khôi phục". */
+export interface RestoreResult {
+  changes: RestoreChange[]
+  skipped: RestoreSkip[]
+  pre_restore_version_id: number
 }

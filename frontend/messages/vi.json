@@ -671,8 +671,9 @@
     "kinds": {
       "manual_baseline": "Baseline thủ công",
       "change_request_approved": "Yêu cầu thay đổi được duyệt",
-      "pre_rollback": "Trước khi khôi phục",
-      "rollback": "Khôi phục",
+      "pre_restore": "Trước khi khôi phục",
+      "pre_rollback": "Trước khi rollback (cũ)",
+      "rollback": "Rollback (cũ)",
       "unknown": "Bản chụp"
     },
     "entities": {
@@ -683,18 +684,62 @@
       "tasks": "Công việc",
       "dependencies": "Phụ thuộc"
     },
-    "rollback": "Khôi phục về phiên bản này",
-    "rollbackFor": "Khôi phục về v{number}",
-    "rollbackTitle": "Khôi phục về phiên bản v{number}?",
-    "rollbackDescription": "Kế hoạch hiện tại được lưu thành một phiên bản trước, nên có thể hoàn tác lần khôi phục này",
-    "rollbackChangesHeading": "Các thay đổi kể từ v{number} sẽ bị hoàn tác:",
-    "rollbackConfirm": "Khôi phục về v{number}",
-    "rollbackCancel": "Hủy",
-    "rollbackClose": "Đóng",
-    "rollbackDone": "Đã khôi phục. Đã tạo phiên bản mới v{number} ({changes} thay đổi).",
-    "rollbackWarnings": "{count} cảnh báo",
-    "warningAssigneeNotMember": "Task {task}: người được giao trước đây không còn là thành viên dự án, đã bỏ giao",
-    "rollbackError": "Không thể khôi phục phiên bản này"
+    "restoreButton": "Khôi phục",
+    "restoreFor": "Khôi phục về v{number}",
+    "restore": {
+      "title": "Khôi phục kế hoạch về v{number}?",
+      "description": "Chỉ khôi phục các trường kế hoạch: ngày, giờ ước tính và phụ thuộc. Trạng thái, tiến độ và nhật ký công việc giữ nguyên",
+      "loadingPreview": "Đang chuẩn bị bản xem trước…",
+      "previewError": "Không chuẩn bị được bản xem trước khôi phục",
+      "unsupportedSnapshot": "Phiên bản này được lưu theo định dạng cũ nên không thể khôi phục",
+      "changesHeading": "{count, plural, =0 {Không có thay đổi nào} other {# thay đổi sẽ được áp dụng}}",
+      "noChanges": "Các trường kế hoạch đã khớp với v{number}. Không có gì để khôi phục",
+      "columns": {
+        "entity": "Mục",
+        "field": "Trường",
+        "values": "Hiện tại → Khôi phục"
+      },
+      "valueChange": "{current} → {restored}",
+      "hours": "{hours} giờ",
+      "noEdge": "Không có phụ thuộc",
+      "fields": {
+        "start_date": "Ngày bắt đầu",
+        "due_date": "Hạn hoàn thành",
+        "end_date": "Ngày kết thúc",
+        "estimated_hours": "Giờ ước tính",
+        "lag_days": "Độ trễ",
+        "edge": "Phụ thuộc"
+      },
+      "entityTypes": {
+        "tasks": "Công việc",
+        "phases": "Giai đoạn",
+        "sprints": "Sprint",
+        "epics": "Epic",
+        "milestones": "Mốc",
+        "dependencies": "Phụ thuộc"
+      },
+      "skippedHeading": "{count} mục được giữ nguyên",
+      "skipReasons": {
+        "task_done": "công việc đã hoàn thành nên giữ nguyên kế hoạch",
+        "task_started": "công việc đã bắt đầu nên giữ nguyên kế hoạch",
+        "task_new": "công việc được thêm sau phiên bản này nên được giữ lại",
+        "task_deleted": "công việc đã bị xóa sau phiên bản này và sẽ không được tạo lại",
+        "entity_new": "được thêm sau phiên bản này nên được giữ lại",
+        "entity_deleted": "đã bị xóa sau phiên bản này và sẽ không được tạo lại",
+        "dependency_task_deleted": "một trong hai công việc liên quan không còn tồn tại",
+        "would_create_cycle": "khôi phục phụ thuộc này sẽ tạo vòng lặp"
+      },
+      "outdated": "Dữ liệu dự án đã thay đổi sau khi xem trước, hoặc bản xem trước đã hết hạn. Hãy xem trước lại trước khi khôi phục",
+      "previewAgain": "Xem trước lại",
+      "limitExceeded": "Số thay đổi vượt giới hạn cho một lần khôi phục. Hãy khôi phục từ phiên bản gần hơn hoặc chỉnh kế hoạch thủ công",
+      "error": "Không thể khôi phục phiên bản này",
+      "confirm": "Xác nhận khôi phục",
+      "cancel": "Hủy",
+      "close": "Đóng",
+      "done": "Đã khôi phục {count} thay đổi từ v{number}.",
+      "preRestoreSaved": "Kế hoạch trước đó đã được lưu thành phiên bản \"Trước khi khôi phục\", có thể dùng để hoàn tác",
+      "doneSkipped": "{count} mục được giữ nguyên"
+    }
   },
   "documents": {
     "title": "Tài liệu",

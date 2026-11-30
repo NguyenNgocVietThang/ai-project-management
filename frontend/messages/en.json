@@ -671,8 +671,9 @@
     "kinds": {
       "manual_baseline": "Manual baseline",
       "change_request_approved": "Approved change request",
-      "pre_rollback": "Before rollback",
-      "rollback": "Rollback",
+      "pre_restore": "Before restore",
+      "pre_rollback": "Before rollback (legacy)",
+      "rollback": "Rollback (legacy)",
       "unknown": "Snapshot"
     },
     "entities": {
@@ -683,18 +684,62 @@
       "tasks": "Tasks",
       "dependencies": "Dependencies"
     },
-    "rollback": "Restore",
-    "rollbackFor": "Restore v{number}",
-    "rollbackTitle": "Restore version v{number}?",
-    "rollbackDescription": "Current plan is saved as a version first, so you can undo this restore",
-    "rollbackChangesHeading": "Changes since v{number} that will be undone:",
-    "rollbackConfirm": "Restore to v{number}",
-    "rollbackCancel": "Cancel",
-    "rollbackClose": "Close",
-    "rollbackDone": "Restored. New version v{number} created ({changes} changes).",
-    "rollbackWarnings": "{count, plural, one {# warning} other {# warnings}}",
-    "warningAssigneeNotMember": "Task {task}: previous assignee is no longer a project member, left unassigned",
-    "rollbackError": "Could not restore this version"
+    "restoreButton": "Restore",
+    "restoreFor": "Restore v{number}",
+    "restore": {
+      "title": "Restore plan to v{number}?",
+      "description": "Only planning fields are restored: dates, estimated hours and dependencies. Status, progress and work logs stay as they are",
+      "loadingPreview": "Preparing preview…",
+      "previewError": "Could not prepare the restore preview",
+      "unsupportedSnapshot": "This version was saved in an older format and cannot be restored",
+      "changesHeading": "{count, plural, =0 {No changes to apply} one {# change will be applied} other {# changes will be applied}}",
+      "noChanges": "The planning fields already match v{number}. Nothing to restore",
+      "columns": {
+        "entity": "Item",
+        "field": "Field",
+        "values": "Current → Restored"
+      },
+      "valueChange": "{current} → {restored}",
+      "hours": "{hours} h",
+      "noEdge": "No dependency",
+      "fields": {
+        "start_date": "Start date",
+        "due_date": "Due date",
+        "end_date": "End date",
+        "estimated_hours": "Estimated hours",
+        "lag_days": "Lag",
+        "edge": "Dependency"
+      },
+      "entityTypes": {
+        "tasks": "Task",
+        "phases": "Phase",
+        "sprints": "Sprint",
+        "epics": "Epic",
+        "milestones": "Milestone",
+        "dependencies": "Dependency"
+      },
+      "skippedHeading": "{count, plural, one {# item kept as is} other {# items kept as is}}",
+      "skipReasons": {
+        "task_done": "task is already done, so its plan is kept",
+        "task_started": "task has already started, so its plan is kept",
+        "task_new": "task was added after this version, so it is kept",
+        "task_deleted": "task was deleted after this version and will not be recreated",
+        "entity_new": "added after this version, so it is kept",
+        "entity_deleted": "deleted after this version and will not be recreated",
+        "dependency_task_deleted": "one of the linked tasks no longer exists",
+        "would_create_cycle": "restoring this dependency would create a cycle"
+      },
+      "outdated": "The project data changed after this preview, or the preview expired. Review the changes again before restoring",
+      "previewAgain": "Preview again",
+      "limitExceeded": "Too many changes to restore at once. Restore from a closer version or adjust the plan manually",
+      "error": "Could not restore this version",
+      "confirm": "Confirm restore",
+      "cancel": "Cancel",
+      "close": "Close",
+      "done": "{count, plural, one {Restored # change} other {Restored # changes}} from v{number}.",
+      "preRestoreSaved": "The previous plan was saved as a \"Before restore\" version, so you can undo this restore",
+      "doneSkipped": "{count, plural, one {# item was kept as is} other {# items were kept as is}}"
+    }
   },
   "documents": {
     "title": "Documents",

@@ -1,89 +1,22 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ProjectVersion, VersionDiff } from '@/features/versions/types'
+import en from '../../../../../../messages/en.json'
 import VersionsPage from './page'
 
-// Bản sao khóa i18n `versions` (EN) để test không phụ thuộc messages/*.json.
-const messages = {
-  "versions": {
-    "title": "Versions",
-    "subtitle": "Snapshots of the project plan. Pick two versions to see what changed.",
-    "loading": "Loading versions…",
-    "loadError": "Could not load versions.",
-    "baselineLabel": "Baseline name",
-    "baselinePlaceholder": "e.g. Approved plan Q4",
-    "createBaseline": "Create baseline",
-    "createError": "Could not create baseline.",
-    "emptyTitle": "No versions yet",
-    "emptyDescription": "Versions are created when a baseline is saved or a change request is approved.",
-    "listTitle": "Version history",
-    "selectHint": "Choose a base version and a version to compare with.",
-    "versionNumber": "v{number}",
-    "baseline": "Baseline",
-    "relatedCr": "CR #{id}",
-    "setBase": "Base",
-    "setTarget": "Compare",
-    "setBaseFor": "Use v{number} as base",
-    "setTargetFor": "Compare with v{number}",
-    "compareCurrent": "Compare with current plan",
-    "compareTitle": "Comparison",
-    "pickTwo": "Select a base version and a version (or the current plan) to compare.",
-    "pickDifferent": "Choose two different versions.",
-    "comparing": "Comparing…",
-    "compareError": "Could not compare versions.",
-    "comparingLabel": "Changes from v{base} to {target}",
-    "current": "current plan",
-    "summary": "{added} added, {removed} removed, {changed} changed",
-    "noDifferences": "No differences.",
-    "truncatedNotice": "The comparison is large. Only the first 500 items of each group are shown; counts include everything.",
-    "groupTruncated": "More items not shown.",
-    "emptyValue": "(empty)",
-    "changeValue": "{old} -> {new}",
-    "dependencyLabel": "{predecessor} -> {successor}",
-    "lagDays": "lag {days} d",
-    "rollback": "Restore",
-    "rollbackFor": "Restore v{number}",
-    "rollbackTitle": "Restore version v{number}?",
-    "rollbackDescription": "Current plan is saved as a version first, so you can undo this restore.",
-    "rollbackChangesHeading": "Changes since v{number} that will be undone:",
-    "rollbackConfirm": "Restore to v{number}",
-    "rollbackCancel": "Cancel",
-    "rollbackClose": "Close",
-    "rollbackDone": "Restored. New version v{number} created ({changes} changes).",
-    "rollbackWarnings": "{count, plural, one {# warning} other {# warnings}}",
-    "warningAssigneeNotMember": "Task {task}: previous assignee is no longer a project member, left unassigned.",
-    "rollbackError": "Could not restore this version.",
-    "kind": {
-      "added": "Added",
-      "removed": "Removed",
-      "changed": "Changed"
-    },
-    "kinds": {
-      "manual_baseline": "Manual baseline",
-      "change_request_approved": "Approved change request",
-      "pre_rollback": "Before rollback",
-      "rollback": "Rollback",
-      "unknown": "Snapshot"
-    },
-    "entities": {
-      "phases": "Phases",
-      "sprints": "Sprints",
-      "epics": "Epics",
-      "milestones": "Milestones",
-      "tasks": "Tasks",
-      "dependencies": "Dependencies"
-    }
-  }
-}
+// Dùng catalog EN thật để test bám đúng chuỗi đang hiển thị.
+const messages = en
 
 const mocks = vi.hoisted(() => ({
   useProjectDetail: vi.fn(),
   useProjectVersions: vi.fn(),
   useVersionDiff: vi.fn(),
   useCreateBaseline: vi.fn(),
-  useRollbackVersion: vi.fn(),
+  useRestorePreview: vi.fn(),
+  useRestoreVersion: vi.fn(),
+  useVersionSnapshot: vi.fn(),
 }))
 vi.mock('next/navigation', () => ({ useParams: () => ({ id: '7' }), notFound: vi.fn() }))
 vi.mock('@/features/projects/hooks/useProjects', () => ({ useProjectDetail: mocks.useProjectDetail }))
@@ -91,7 +24,9 @@ vi.mock('@/features/versions/hooks/useVersions', () => ({
   useProjectVersions: mocks.useProjectVersions,
   useVersionDiff: mocks.useVersionDiff,
   useCreateBaseline: mocks.useCreateBaseline,
-  useRollbackVersion: mocks.useRollbackVersion,
+  useRestorePreview: mocks.useRestorePreview,
+  useRestoreVersion: mocks.useRestoreVersion,
+  useVersionSnapshot: mocks.useVersionSnapshot,
 }))
 
 function version(id: number, over: Partial<ProjectVersion> = {}): ProjectVersion {
@@ -126,12 +61,16 @@ const diff: VersionDiff = {
   },
 }
 
-function setup({ canUpdate = false, diffData = undefined as VersionDiff | undefined } = {}) {
-  mocks.useProjectDetail.mockReturnValue({ data: { capabilities: { can_update: canUpdate } } })
-  mocks.useProjectVersions.mockReturnValue({ isLoading: false, isError: false, data: [version(2, { is_baseline: true, change_request_id: 4, kind: 'change_request_approved' }), version(1)] })
+const defaultVersions = () => [version(2, { is_baseline: true, change_request_id: 4, kind: 'change_request_approved' }), version(1)]
+
+function setup({ canUpdate = false, role = null as string | null, diffData = undefined as VersionDiff | undefined, versions = defaultVersions() } = {}) {
+  mocks.useProjectDetail.mockReturnValue({ data: { current_user_role: role, capabilities: { can_update: canUpdate } } })
+  mocks.useProjectVersions.mockReturnValue({ isLoading: false, isError: false, data: versions })
   mocks.useVersionDiff.mockReturnValue({ isLoading: false, isError: false, data: diffData })
   mocks.useCreateBaseline.mockReturnValue({ mutateAsync: vi.fn(), isPending: false, isError: false })
-  mocks.useRollbackVersion.mockReturnValue({ mutate: vi.fn(), isPending: false, isError: false, data: undefined })
+  mocks.useRestorePreview.mockReturnValue({ isFetching: false, isError: false, data: { changes: [], skipped: [], preview_token: 't' }, refetch: vi.fn() })
+  mocks.useVersionSnapshot.mockReturnValue({ data: undefined })
+  mocks.useRestoreVersion.mockReturnValue({ mutate: vi.fn(), reset: vi.fn(), isPending: false, isError: false, data: undefined })
   return render(<NextIntlClientProvider locale="en" messages={messages}><VersionsPage /></NextIntlClientProvider>)
 }
 
@@ -186,15 +125,27 @@ describe('trang phiên bản', () => {
     expect(screen.getByText('1 added, 1 removed, 2 changed')).toBeInTheDocument()
   })
 
-  it('nút khôi phục chỉ hiện với PM', () => {
-    setup()
+  it('ẩn nút khôi phục với người không phải PM của dự án, kể cả admin có quyền sửa', () => {
+    setup({ role: 'DEV' })
+    expect(screen.queryByRole('button', { name: 'Restore v1' })).not.toBeInTheDocument()
+    cleanup()
+    // Admin có can_update nhưng backend chỉ cho PM khôi phục.
+    setup({ canUpdate: true, role: null })
+    expect(screen.getByRole('button', { name: 'Create baseline' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Restore v1' })).not.toBeInTheDocument()
   })
 
-  it('PM mở dialog khôi phục với diff phiên bản so với hiện trạng', async () => {
-    setup({ canUpdate: true, diffData: diff })
+  it('PM thấy nút khôi phục và mở hộp thoại xem trước cho đúng phiên bản', async () => {
+    setup({ canUpdate: true, role: 'PM', diffData: diff })
     await userEvent.click(screen.getByRole('button', { name: 'Restore v1' }))
-    expect(screen.getByRole('dialog', { name: 'Restore version v1?' })).toBeInTheDocument()
-    expect(mocks.useVersionDiff).toHaveBeenCalledWith(7, 1, 'current')
+    expect(screen.getByRole('dialog', { name: 'Restore plan to v1?' })).toBeInTheDocument()
+    expect(mocks.useRestorePreview).toHaveBeenCalledWith(7, 1)
+  })
+
+  it('hiển thị nhãn loại cho phiên bản trước khi khôi phục và rollback cũ', () => {
+    setup({ versions: [version(3, { kind: 'pre_restore' }), version(2, { kind: 'rollback' }), version(1, { kind: 'pre_rollback' })] })
+    expect(screen.getByText(/Before restore/)).toBeInTheDocument()
+    expect(screen.getByText(/Rollback \(legacy\)/)).toBeInTheDocument()
+    expect(screen.getByText(/Before rollback \(legacy\)/)).toBeInTheDocument()
   })
 })

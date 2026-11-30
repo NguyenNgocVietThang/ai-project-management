@@ -14,13 +14,14 @@ import { Skeleton, SkeletonRegion } from '@/components/ui/Skeleton'
 import { useNumericParam } from '@/hooks/useNumericParam'
 import { cn } from '@/lib/utils'
 import { useProjectDetail } from '@/features/projects/hooks/useProjects'
-import { RollbackDialog } from '@/features/versions/components/RollbackDialog'
+import { RestoreDialog } from '@/features/versions/components/RestoreDialog'
 import { VersionDiffView } from '@/features/versions/components/VersionDiffView'
 import { useCreateBaseline, useProjectVersions, useVersionDiff } from '@/features/versions/hooks/useVersions'
 import type { DiffTarget, ProjectVersion } from '@/features/versions/types'
 import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 
-const KNOWN_KINDS = ['manual_baseline', 'change_request_approved', 'pre_rollback', 'rollback'] as const
+// Giữ pre_rollback/rollback để hiển thị đúng các phiên bản tạo bởi luồng rollback cũ.
+const KNOWN_KINDS = ['manual_baseline', 'change_request_approved', 'pre_restore', 'pre_rollback', 'rollback'] as const
 
 // Nút chọn base/so sánh: trạng thái đang chọn tô nền nhấn nhẹ, không dùng nền primary
 // để giữ đúng một CTA chính trên trang.
@@ -43,10 +44,12 @@ export default function VersionsPage() {
   const [baseId, setBaseId] = useState<number | null>(null)
   const [target, setTarget] = useState<DiffTarget | null>(null)
   const [label, setLabel] = useState('')
-  const [rollbackTarget, setRollbackTarget] = useState<ProjectVersion | null>(null)
+  const [restoreTarget, setRestoreTarget] = useState<ProjectVersion | null>(null)
   const diff = useVersionDiff(projectId, baseId, target)
-  // Backend chỉ cho PM của dự án (hoặc admin) tạo baseline và khôi phục; can_update cùng ngữ nghĩa PM/admin.
+  // Backend cho PM của dự án (hoặc admin) tạo baseline; can_update cùng ngữ nghĩa PM/admin.
   const canCreateBaseline = Boolean(project.data?.capabilities.can_update)
+  // Khôi phục có kiểm soát chỉ dành cho PM của dự án, admin không được ghi đè (B3).
+  const canRestore = project.data?.current_user_role === 'PM'
 
   const header = <SectionHeader title={t('title')} description={t('subtitle')} />
 
@@ -149,10 +152,10 @@ export default function VersionsPage() {
                     <div className="mt-3 flex flex-wrap gap-2">
                       <Button type="button" variant="outline" size="sm" fullWidth={false} className={cn(isBase && TOGGLE_ON)} aria-pressed={isBase} aria-label={t('setBaseFor', { number: version.version_number })} onClick={() => setBaseId(version.id)}>{t('setBase')}</Button>
                       <Button type="button" variant="outline" size="sm" fullWidth={false} className={cn(isTarget && TOGGLE_ON)} aria-pressed={isTarget} aria-label={t('setTargetFor', { number: version.version_number })} onClick={() => setTarget(version.id)}>{t('setTarget')}</Button>
-                      {canCreateBaseline && (
-                        <Button type="button" variant="ghost" size="sm" fullWidth={false} className="ml-auto" aria-label={t('rollbackFor', { number: version.version_number })} onClick={() => setRollbackTarget(version)}>
+                      {canRestore && (
+                        <Button type="button" variant="ghost" size="sm" fullWidth={false} className="ml-auto" aria-label={t('restoreFor', { number: version.version_number })} onClick={() => setRestoreTarget(version)}>
                           <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                          {t('rollback')}
+                          {t('restoreButton')}
                         </Button>
                       )}
                     </div>
@@ -196,8 +199,8 @@ export default function VersionsPage() {
         </div>
       )}
 
-      {rollbackTarget && (
-        <RollbackDialog projectId={projectId} version={rollbackTarget} onClose={() => setRollbackTarget(null)} />
+      {restoreTarget && (
+        <RestoreDialog projectId={projectId} version={restoreTarget} onClose={() => setRestoreTarget(null)} />
       )}
     </div>
   )
