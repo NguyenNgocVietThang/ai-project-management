@@ -120,7 +120,6 @@
           "result": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -159,7 +158,6 @@
           "constraints": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1088,7 +1086,6 @@
           "new_values": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1100,7 +1097,6 @@
           "old_values": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1177,7 +1173,6 @@
           "new_values": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1189,7 +1184,6 @@
           "old_values": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1278,13 +1272,12 @@
                 "type": "null"
               }
             ],
-            "format": "password",
             "title": "Client Secret"
           },
           "grant_type": {
             "anyOf": [
               {
-                "pattern": "^password$",
+                "pattern": "password",
                 "type": "string"
               },
               {
@@ -1294,7 +1287,6 @@
             "title": "Grant Type"
           },
           "password": {
-            "format": "password",
             "title": "Password",
             "type": "string"
           },
@@ -1335,7 +1327,7 @@
       "Body_upload_avatar_api_v1_users_me_avatar_post": {
         "properties": {
           "file": {
-            "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
           }
@@ -2101,7 +2093,31 @@
         "title": "DocumentGenerateRequest",
         "type": "object"
       },
-      "DocumentGenerateResponse": {
+      "DocumentGenerateResponse-Input": {
+        "properties": {
+          "document": {
+            "$ref": "#/components/schemas/GeneratedDocumentResponse"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          }
+        },
+        "required": [
+          "document",
+          "job_id"
+        ],
+        "title": "DocumentGenerateResponse",
+        "type": "object"
+      },
+      "DocumentGenerateResponse-Output": {
         "properties": {
           "document": {
             "$ref": "#/components/schemas/GeneratedDocumentResponse"
@@ -2147,7 +2163,6 @@
         "properties": {
           "added": {
             "items": {
-              "additionalProperties": true,
               "type": "object"
             },
             "title": "Added",
@@ -2155,7 +2170,6 @@
           },
           "changed": {
             "items": {
-              "additionalProperties": true,
               "type": "object"
             },
             "title": "Changed",
@@ -2163,7 +2177,6 @@
           },
           "removed": {
             "items": {
-              "additionalProperties": true,
               "type": "object"
             },
             "title": "Removed",
@@ -2551,6 +2564,9 @@
           "advisory": {
             "const": true,
             "default": true,
+            "enum": [
+              true
+            ],
             "title": "Advisory",
             "type": "boolean"
           },
@@ -3210,7 +3226,6 @@
           "result": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -5439,7 +5454,6 @@
             "type": "string"
           },
           "model": {
-            "additionalProperties": true,
             "title": "Model",
             "type": "object"
           },
@@ -6512,7 +6526,6 @@
           "snapshot": {
             "anyOf": [
               {
-                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -7175,6 +7188,167 @@
         "title": "ResourceWarning",
         "type": "object"
       },
+      "RestoreChange": {
+        "properties": {
+          "current": {
+            "title": "Current"
+          },
+          "entity": {
+            "title": "Entity",
+            "type": "string"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "title": "Id"
+          },
+          "restored": {
+            "title": "Restored"
+          }
+        },
+        "required": [
+          "entity",
+          "id",
+          "field",
+          "current",
+          "restored"
+        ],
+        "title": "RestoreChange",
+        "type": "object"
+      },
+      "RestorePreview": {
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/RestoreChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "preview_token": {
+            "title": "Preview Token",
+            "type": "string"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/RestoreSkip"
+            },
+            "title": "Skipped",
+            "type": "array"
+          }
+        },
+        "required": [
+          "changes",
+          "skipped",
+          "preview_token"
+        ],
+        "title": "RestorePreview",
+        "type": "object"
+      },
+      "RestoreRequest": {
+        "properties": {
+          "preview_token": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Preview Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "preview_token"
+        ],
+        "title": "RestoreRequest",
+        "type": "object"
+      },
+      "RestoreResponse": {
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/RestoreChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "pre_restore_version_id": {
+            "title": "Pre Restore Version Id",
+            "type": "integer"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/RestoreSkip"
+            },
+            "title": "Skipped",
+            "type": "array"
+          }
+        },
+        "required": [
+          "changes",
+          "skipped",
+          "pre_restore_version_id"
+        ],
+        "title": "RestoreResponse",
+        "type": "object"
+      },
+      "RestoreSkip": {
+        "properties": {
+          "entity": {
+            "title": "Entity",
+            "type": "string"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "title": "Id"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity",
+          "id",
+          "reason"
+        ],
+        "title": "RestoreSkip",
+        "type": "object"
+      },
       "RiskLevel": {
         "enum": [
           "LOW",
@@ -7363,78 +7537,6 @@
           }
         },
         "title": "RoleUpdate",
-        "type": "object"
-      },
-      "RollbackResponse": {
-        "properties": {
-          "summary": {
-            "$ref": "#/components/schemas/RollbackSummary"
-          },
-          "version": {
-            "$ref": "#/components/schemas/ProjectVersionResponse"
-          }
-        },
-        "required": [
-          "version",
-          "summary"
-        ],
-        "title": "RollbackResponse",
-        "type": "object"
-      },
-      "RollbackSummary": {
-        "properties": {
-          "changes": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "title": "Changes",
-            "type": "object"
-          },
-          "id_map": {
-            "additionalProperties": {
-              "additionalProperties": {
-                "type": "integer"
-              },
-              "type": "object"
-            },
-            "title": "Id Map",
-            "type": "object"
-          },
-          "pre_rollback_version_id": {
-            "title": "Pre Rollback Version Id",
-            "type": "integer"
-          },
-          "target_version_id": {
-            "title": "Target Version Id",
-            "type": "integer"
-          },
-          "target_version_number": {
-            "title": "Target Version Number",
-            "type": "integer"
-          },
-          "total_changes": {
-            "title": "Total Changes",
-            "type": "integer"
-          },
-          "warnings": {
-            "items": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "title": "Warnings",
-            "type": "array"
-          }
-        },
-        "required": [
-          "pre_rollback_version_id",
-          "target_version_id",
-          "target_version_number",
-          "changes",
-          "total_changes",
-          "id_map",
-          "warnings"
-        ],
-        "title": "RollbackSummary",
         "type": "object"
       },
       "SprintCreate": {
@@ -9393,13 +9495,6 @@
       },
       "ValidationError": {
         "properties": {
-          "ctx": {
-            "title": "Context",
-            "type": "object"
-          },
-          "input": {
-            "title": "Input"
-          },
           "loc": {
             "items": {
               "anyOf": [
@@ -9448,7 +9543,6 @@
             "type": "integer"
           },
           "summary": {
-            "additionalProperties": true,
             "title": "Summary",
             "type": "object"
           },
@@ -12655,7 +12749,6 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
                   "title": "Response Get Oauth Providers Api V1 Oauth Providers Get",
                   "type": "object"
                 }
@@ -14148,7 +14241,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DocumentGenerateResponse"
+                  "$ref": "#/components/schemas/DocumentGenerateResponse-Input"
                 }
               }
             },
@@ -14158,7 +14251,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DocumentGenerateResponse"
+                  "$ref": "#/components/schemas/DocumentGenerateResponse-Output"
                 }
               }
             },
@@ -15897,10 +15990,77 @@
         ]
       }
     },
-    "/api/v1/projects/{project_id}/versions/{version_id}/rollback": {
+    "/api/v1/projects/{project_id}/versions/{version_id}/restore": {
       "post": {
-        "description": "Khôi phục dự án về phiên bản `version_id` (chỉ PM/admin), trả phiên bản mới và tóm tắt.",
-        "operationId": "rollback_version_api_v1_projects__project_id__versions__version_id__rollback_post",
+        "description": "Áp dụng đúng bản xem trước; trả 409 `preview_outdated` nếu dữ liệu đã đổi hoặc token hết hạn.",
+        "operationId": "restore_api_v1_projects__project_id__versions__version_id__restore_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "title": "Version Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestoreResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Restore",
+        "tags": [
+          "Project Versions"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/versions/{version_id}/restore-preview": {
+      "post": {
+        "description": "Xem trước các thay đổi khi khôi phục về `version_id` (chỉ PM), kèm `preview_token`.",
+        "operationId": "preview_restore_api_v1_projects__project_id__versions__version_id__restore_preview_post",
         "parameters": [
           {
             "in": "path",
@@ -15926,7 +16086,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RollbackResponse"
+                  "$ref": "#/components/schemas/RestorePreview"
                 }
               }
             },
@@ -15948,7 +16108,7 @@
             "OAuth2PasswordBearer": []
           }
         ],
-        "summary": "Rollback Version",
+        "summary": "Preview Restore",
         "tags": [
           "Project Versions"
         ]
@@ -18297,6 +18457,9 @@
             "required": true,
             "schema": {
               "const": "google",
+              "enum": [
+                "google"
+              ],
               "title": "Provider",
               "type": "string"
             }
@@ -18345,6 +18508,9 @@
             "required": true,
             "schema": {
               "const": "google",
+              "enum": [
+                "google"
+              ],
               "title": "Provider",
               "type": "string"
             }

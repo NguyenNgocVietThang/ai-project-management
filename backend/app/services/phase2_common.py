@@ -30,7 +30,7 @@ def is_admin(user: User) -> bool:
 
 
 async def get_project_context(
-    db: AsyncSession, project_id: int, user: User
+    db: AsyncSession, project_id: int, user: User, *, allow_admin_override: bool = True
 ) -> ProjectContext:
     project = await db.get(Project, project_id)
     if project is None or project.deleted_at is not None:
@@ -40,7 +40,7 @@ async def get_project_context(
     # không ghi audit.
     set_current_project_id(project_id)
     admin = is_admin(user)
-    if admin:
+    if admin and allow_admin_override:
         return ProjectContext(project=project, role="Admin", is_admin=True)
     role = await db.scalar(
         select(Role.name)

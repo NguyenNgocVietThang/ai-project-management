@@ -107,26 +107,48 @@ async def diff_versions(
     return await service.diff_versions(project_id, base_id, target_id, current_user)
 
 
-class RollbackSummary(BaseModel):
-    pre_rollback_version_id: int
-    target_version_id: int
-    target_version_number: int
-    changes: dict[str, int]
-    total_changes: int
-    id_map: dict[str, dict[str, int]]
-    warnings: list[dict[str, Any]]
+class RestoreChange(BaseModel):
+    entity: str
+    id: int | tuple[int, int]
+    field: str
+    current: Any
+    restored: Any
 
 
-class RollbackResponse(BaseModel):
-    version: ProjectVersionResponse
-    summary: RollbackSummary
+class RestoreSkip(BaseModel):
+    entity: str
+    id: int | tuple[int, int]
+    reason: str
 
 
-@router.post(
-    "/projects/{project_id}/versions/{version_id}/rollback", response_model=RollbackResponse
-)
-async def rollback_version(
+class RestorePreview(BaseModel):
+    changes: list[RestoreChange]
+    skipped: list[RestoreSkip]
+    preview_token: str
+
+
+class RestoreRequest(BaseModel):
+    preview_token: str = Field(min_length=1, max_length=128)
+
+
+class RestoreResponse(BaseModel):
+    changes: list[RestoreChange]
+    skipped: list[RestoreSkip]
+    pre_restore_version_id: int
+
+
+@router.post("/projects/{project_id}/versions/{version_id}/restore-preview", response_model=RestorePreview)
+async def preview_restore(
     project_id: int, version_id: int, service: VersioningServiceDep, current_user: CurrentVerifiedUser
 ):
-    """Khôi phục dự án về phiên bản `version_id` (chỉ PM/admin), trả phiên bản mới và tóm tắt."""
-    return await service.rollback(project_id, version_id, current_user)
+    """Xem trước các thay đổi khi khôi phục về `version_id` (chỉ PM), kèm `preview_token`."""
+    return await service.controlled_restore(project_id, version_id, current_user)
+
+
+@router.post("/projects/{project_id}/versions/{version_id}/restore", response_model=RestoreResponse)
+async def restore(
+    project_id: int, version_id: int, body: RestoreRequest,
+    service: VersioningServiceDep, current_user: CurrentVerifiedUser
+):
+    """Áp dụng đúng bản xem trước; trả 409 `preview_outdated` nếu dữ liệu đã đổi hoặc token hết hạn."""
+    return await service.controlled_restore(project_id, version_id, current_user, token=body.preview_token)

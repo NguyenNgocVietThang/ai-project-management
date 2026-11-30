@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     # Dùng chung cho Cron, catch-up và ngày nghiệp vụ.
     APP_TIMEZONE: str = "Asia/Ho_Chi_Minh"
     MAX_DAILY_WORK_HOURS: float = 8.0
+    # Trần số thay đổi một lần khôi phục phiên bản được áp dụng, giữ transaction ngắn.
+    RESTORE_MAX_CHANGES: int = Field(default=500, ge=1)
     # Trên ngưỡng này, tính lại đường găng được đẩy sang Postgres jobs vì chi phí tăng theo kích
     # thước dự án; dưới ngưỡng chạy đồng bộ để UI nhất quán ngay.
     CPM_SYNC_TASK_THRESHOLD: int = 300

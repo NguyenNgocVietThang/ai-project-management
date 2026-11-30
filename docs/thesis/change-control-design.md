@@ -1,6 +1,6 @@
 # Thiết kế kiểm soát thay đổi (KH-CR, KH-VER)
 
-> Ngày: 2026-11-01. Trạng thái: **§2 đã triển khai (B1 backend + B2 web, 2026-11-01)**, chi tiết tại [`tasks/b1-cr-impact-level-plan.md`](../../tasks/b1-cr-impact-level-plan.md). **§3 chưa triển khai** (B3, B4).
+> Ngày: 2026-11-01. Trạng thái: **§2 đã triển khai (B1 backend + B2 web, 2026-11-01)**, chi tiết tại [`tasks/b1-cr-impact-level-plan.md`](../../tasks/b1-cr-impact-level-plan.md). **§3 đã triển khai ở backend (B3, 2026-11-30)**. Giao diện xem trước và xác nhận thuộc B4.
 >
 > Điều chỉnh so với bản nháp khi triển khai: (1) CR không sửa được sau khi tạo nên không dùng revision của CR; thay bằng `impact_reports.revision`, tăng mỗi lần báo cáo bị ghi đè, và người duyệt xác nhận theo revision này. (2) Thêm `GET /change-requests/{id}/impact-report`, vì trước đó báo cáo chỉ hiển thị từ kết quả job nên tải lại trang là mất. (3) Mã lỗi `impact_report_stale` được thay bằng `impact_report_changed`.
 
@@ -93,7 +93,7 @@ Hiện trạng: P1–P4 đã có trong mã (P3 từ 2026-11-01). P5 chờ B3.
    - băm lại trạng thái hiện tại; nếu khác thì trả **409 `preview_outdated`** và yêu cầu xem trước lại;
    - nếu số thay đổi vượt `RESTORE_MAX_CHANGES` (đề xuất 500) thì trả 422 để transaction luôn ngắn;
    - áp dụng đúng tập `changes` đã xem trước trong **một transaction ngắn** (chỉ UPDATE và INSERT/DELETE dependency), ghi audit.
-3. Endpoint `/{id}/rollback` (V0) bị gỡ hoặc trả 410. Quyết định chọn cách nào được chốt ở B3.
+3. B3 đã gỡ endpoint rollback V0. Client gọi đường dẫn cũ nhận HTTP 404. Epic hiện chưa có trường ngày để khôi phục.
 
 ### 3.3 Vì sao rủi ro thấp hơn
 
