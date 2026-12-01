@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Portfolio",
+    "slug": "portfolio-android",
+    "version": "1.0.0",
+    "scheme": "portfolio-android",
+    "platforms": ["android"],
+    "userInterfaceStyle": "automatic",
+    "android": { "package": "vn.portfolio.planning" },
+    "plugins": ["expo-router", "expo-secure-store"]
+  }
+}

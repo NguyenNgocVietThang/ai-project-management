@@ -1,6 +1,6 @@
 # Lộ trình phát triển ứng dụng Android
 
-> Trạng thái: **Giai đoạn 0 đã làm xong mã** (xem mục 9). Giả định G3 và G6 đã được chủ dự án xác nhận ngày 2026-10-24; G1, G2, G4, G5 vẫn chờ xác nhận. Thay đổi giả định thì cập nhật tài liệu này trước khi code.
+> G3 và G6 được xác nhận ngày 2026-10-24. Ngày 2026-12-02, chủ dự án chốt G1 (Expo), G2 (ưu tiên Member) và G4 (APK nội bộ cho nghiệm thu). G5 còn mở. Tiến độ triển khai và nghiệm thu ở mục 9.
 > Prompt giao việc cho từng giai đoạn: [`PHASE_PROMPTS.md`](./PHASE_PROMPTS.md).
 > **Điều chỉnh 2026-11-01 (ĐATN):** app mobile là **mô-đun trọng tâm** của đồ án, không còn là app phụ. Phạm vi đồ án gồm Giai đoạn 1, 2 và 3.1, 3.2, 3.4 (một phần), 3.5 (chỉ APK/Internal Testing). Không gồm 3.3, các giai đoạn 4–9 và iOS. Màn hình duyệt CR (2.4) phải hiển thị mức tác động và bắt buộc xác nhận đã đọc báo cáo với CR MAJOR. Nút duyệt nhanh trên thông báo (2.5) chỉ dùng cho CR MINOR/MODERATE. Xem [`docs/thesis/scope.md`](../thesis/scope.md) §3 và [`tasks/thesis-revision-plan.md`](../../tasks/thesis-revision-plan.md) (B6–B9).
 
@@ -10,7 +10,7 @@ Xây dựng **app đồng hành (companion app)** cho hệ thống quản lý d�
 
 Không thuộc phạm vi app: Gantt, AI Project Generator, BPMN, Admin Portal, Versioning/Rollback (giữ trên web vì màn hình nhỏ không phù hợp).
 
-## 2. Giả định (chờ xác nhận)
+## 2. Giả định dự án
 
 | # | Giả định | Phương án thay thế |
 |---|---|---|
@@ -220,7 +220,7 @@ Kích hoạt khi cold start hoặc quota Free tier trở thành điểm nghẽn 
 | Giai đoạn | Trạng thái | PR | Ghi chú |
 |---|---|---|---|
 | 0 — Chuẩn bị backend | Hoàn thành mã + test (2026-10-24); chờ nghiệm thu FCM thật | commit thẳng `main` (không PR theo yêu cầu chủ dự án) | 0.1–0.5, 0.7 xong; 0.6 chỉ khảo sát (`OAUTH_MOBILE.md`, đề xuất C rồi B). Backend 811 passed/2 skipped, frontend 248 passed. Chưa gọi FCM thật (chưa có Firebase project) |
-| 1 — Khung app | Chưa bắt đầu | — | — |
+| 1 — Khung app | Đã triển khai 1.1–1.7, chờ nghiệm thu Android | Trực tiếp trên `main` | Chờ demo trên Android Studio, đối chiếu timer với web và cài APK preview. Xem `mobile/README.md`. |
 | 2 — Push, chat, duyệt CR | Chưa bắt đầu | — | — |
 | 3 — Mở rộng, phát hành | Chưa bắt đầu | — | — |
 | 4 — Tùy chọn | Chưa bắt đầu | — | — |
