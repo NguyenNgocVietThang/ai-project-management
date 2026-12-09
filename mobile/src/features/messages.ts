@@ -1,4 +1,5 @@
 export const vi = {
+  refreshWorklogs: 'Cập nhật bộ đếm và nhật ký',
   logHistory: 'Lịch sử ghi giờ của công việc', emptyHistory: 'Chưa có bản ghi.',
   historyEntry: '{{date}} · {{hours}} giờ', uncertainLog: 'Chưa xác định được máy chủ đã lưu hay chưa. Hãy kiểm tra lịch sử ghi giờ trước khi gửi lại.',
   inboxTitle: 'Thông báo', jobsTitle: 'Việc của tôi', logsTitle: 'Nhật ký công việc',
@@ -16,6 +17,7 @@ export const vi = {
   invalidLog: 'Nhập ngày hợp lệ và số giờ lớn hơn 0, tối đa 24.',
 };
 export const en: Record<keyof typeof vi, string> = {
+  refreshWorklogs: 'Refresh timer and worklogs',
   logHistory: 'Worklog history for this task', emptyHistory: 'No entries yet.',
   historyEntry: '{{date}} · {{hours}} hours', uncertainLog: 'The save could not be confirmed. Check the worklog history before submitting again.',
   inboxTitle: 'Notifications', jobsTitle: 'My tasks', logsTitle: 'Worklog',

@@ -6,6 +6,7 @@
 
 ```powershell
 npm ci
+npm run generate:api
 Copy-Item .env.example .env.local
 npm run start
 ```

@@ -124,6 +124,70 @@ test("lỗi mạng giữ token để thử lại, token bị từ chối đượ
   expect(saved).toBeNull();
 });
 
+test("vẫn xóa token và thu hồi access token khi SecureStore không đọc được", async () => {
+  await client.login("a", "b");
+  jest.mocked(SecureStore.getItemAsync).mockRejectedValueOnce(new Error("không đọc được"));
+  await expect(client.logout()).rejects.toThrow("Không thể hoàn tất đăng xuất");
+  const [request] = adapter.mock.calls[1];
+  expect(request.headers.get("Authorization")).toBe("Bearer access-1");
+  expect(JSON.parse(request.data)).toEqual({ refresh_token: null });
+  expect(saved).toBeNull();
+  await expect(client.restore()).resolves.toBe(false);
+});
+
+test("vẫn thu hồi cả hai token khi SecureStore không xóa được; lần thử lại xóa token", async () => {
+  await client.login("a", "b");
+  jest.mocked(SecureStore.deleteItemAsync).mockRejectedValueOnce(new Error("không xóa được"));
+  await expect(client.logout()).rejects.toThrow("Không thể hoàn tất đăng xuất");
+  const [request] = adapter.mock.calls[1];
+  expect(request.headers.get("Authorization")).toBe("Bearer access-1");
+  expect(JSON.parse(request.data)).toEqual({ refresh_token: first.refresh_token });
+  expect(saved).toBe(first.refresh_token);
+  await expect(client.logout()).resolves.toBeUndefined();
+  expect(saved).toBeNull();
+});
+
+test("lỗi thu hồi trên máy chủ không phục hồi phiên đã xóa tại máy", async () => {
+  await client.login("a", "b");
+  adapter.mockRejectedValueOnce(new Error("offline"));
+  await expect(client.logout()).rejects.toThrow("Không thể hoàn tất đăng xuất");
+  expect(saved).toBeNull();
+  await expect(client.restore()).resolves.toBe(false);
+});
+
+test("chặn yêu cầu ứng dụng mới trong lúc đăng xuất nhưng vẫn gọi API thu hồi", async () => {
+  await client.login("a", "b");
+  const started = signal();
+  const finish = signal();
+  jest.mocked(SecureStore.getItemAsync).mockImplementationOnce(async () => {
+    started.done();
+    await finish.promise;
+    return saved;
+  });
+  const pending = client.logout();
+  expect(client.logout()).toBe(pending);
+  await started.promise;
+  try {
+    await expect(client.api.get("/users/me")).rejects.toThrow("Đang đăng xuất");
+    expect(adapter).toHaveBeenCalledTimes(1);
+  } finally {
+    finish.done();
+    await pending;
+  }
+  expect(adapter.mock.calls[1][0].url).toBe("/auth/logout");
+});
+
+test("lỗi xóa cục bộ và lỗi mạng không giả báo đăng xuất thành công", async () => {
+  await client.login("a", "b");
+  jest.mocked(SecureStore.deleteItemAsync).mockRejectedValueOnce(new Error("không xóa được"));
+  adapter.mockRejectedValueOnce(new Error("offline"));
+  await expect(client.logout()).rejects.toThrow("Không thể hoàn tất đăng xuất");
+  expect(adapter.mock.calls[1][0].url).toBe("/auth/logout");
+  expect(saved).toBe(first.refresh_token);
+  await expect(client.logout()).resolves.toBeUndefined();
+  expect(saved).toBeNull();
+});
+
 test("cold start lấy cấu hình công khai bằng GET với timeout dài", async () => {
   await client.fetchConfig();
   const [request] = adapter.mock.calls[0];

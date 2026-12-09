@@ -5,7 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Action, Field, Label, Screen } from '../../src/ui';
 import { Feedback } from '../../src/features/feedback';
-import { useActiveTimer, useTask, useWorkAction, useWorklogHistory } from '../../src/features/hooks';
+import { useActiveTimer, useRefreshWorklogs, useTask, useWorkAction, useWorklogHistory } from '../../src/features/hooks';
 
 function elapsed(start: string, now: number) {
   // Một số DB trả giờ UTC không có hậu tố múi giờ.
@@ -36,6 +36,7 @@ export default function Worklogs() {
   const selected = Number.isSafeInteger(id) && id > 0;
   const task = useTask(id);
   const timer = useActiveTimer();
+  const refreshWorklogs = useRefreshWorklogs();
   const change = useWorkAction();
   const canRead = !!task.data?.capabilities?.can_read_worklogs;
   const history = useWorklogHistory(id, canRead);
@@ -62,6 +63,8 @@ export default function Worklogs() {
   }
   return <Screen>
     <Label>{t('logsTitle')}</Label>
+    <Action title={t('refreshWorklogs')} disabled={timer.isFetching || task.isFetching || history.isFetching || change.isPending}
+      onPress={() => void refreshWorklogs(id, canRead)} />
     <Feedback loading={timer.isPending} failed={timer.isError} retry={() => void timer.refetch()} />
     {active ? <>
       <Label>{t('activeLog', { id: active.task_id })}</Label>

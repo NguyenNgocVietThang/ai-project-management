@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query';
 import { api } from '../api/client';
-import { useActiveTimer, useAssignments, useChangeStatus, useNotificationAction, useNotifications, useUnreadCount, useWorkAction, useWorklogHistory } from './hooks';
+import { availableTransitions, useActiveTimer, useAssignments, useChangeStatus, useNotificationAction, useNotifications, useRefreshWorklogs, useUnreadCount, useWorkAction, useWorklogHistory } from './hooks';
 
 jest.mock('../api/client', () => ({ api: { get: jest.fn(), post: jest.fn(), patch: jest.fn(), delete: jest.fn() } }));
 const mockInvalidate = jest.fn();
@@ -53,6 +53,12 @@ test('notification mutations refresh both inbox filters', async () => {
   expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ['notifications'] });
 });
 
+test('only known server statuses expose typed status changes', () => {
+  expect(availableTransitions('TODO')).toEqual(['IN_PROGRESS', 'BLOCKED']);
+  expect(availableTransitions('UNKNOWN')).toEqual([]);
+  expect(availableTransitions('constructor')).toEqual([]);
+});
+
 test('status change refetches detail', async () => {
   useChangeStatus(3);
   const config = options(useMutation);
@@ -78,6 +84,20 @@ test('timer reads server state and sends stop by worklog ID', async () => {
   expect(api.post).toHaveBeenCalledWith('/worklogs/42/stop');
   expect(api.post).toHaveBeenCalledWith('/tasks/3/worklogs', body);
   expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ['activeTimer'] });
+});
+
+test('explicit refresh reconciles the timer, task and allowed history', async () => {
+  const refresh = useRefreshWorklogs();
+  await refresh(3, true);
+  expect(mockInvalidate.mock.calls.map(([options]) => options.queryKey))
+    .toEqual([['activeTimer'], ['task', 3], ['worklogs', 3]]);
+  mockInvalidate.mockClear();
+  await refresh(3, false);
+  expect(mockInvalidate.mock.calls.map(([options]) => options.queryKey))
+    .toEqual([['activeTimer'], ['task', 3]]);
+  mockInvalidate.mockClear();
+  await refresh(NaN, true);
+  expect(mockInvalidate.mock.calls.map(([options]) => options.queryKey)).toEqual([['activeTimer']]);
 });
 
 test('manual writes reconcile history after an ambiguous failure without replaying the POST', async () => {

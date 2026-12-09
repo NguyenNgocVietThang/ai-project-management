@@ -57,7 +57,8 @@ export function useTask(id: number) {
   });
 }
 
-export const transitions: Record<string, readonly string[]> = {
+type TaskStatus = Schema['TaskStatusUpdate']['status'];
+const transitions: Record<TaskStatus, readonly TaskStatus[]> = {
   TODO: ['IN_PROGRESS', 'BLOCKED'],
   IN_PROGRESS: ['TODO', 'IN_REVIEW', 'BLOCKED'],
   IN_REVIEW: ['IN_PROGRESS', 'DONE', 'BLOCKED'],
@@ -65,10 +66,14 @@ export const transitions: Record<string, readonly string[]> = {
   BLOCKED: ['TODO', 'IN_PROGRESS'],
 };
 
+export function availableTransitions(status: string): readonly TaskStatus[] {
+  return Object.hasOwn(transitions, status) ? transitions[status as TaskStatus] : [];
+}
+
 export function useChangeStatus(id: number) {
   const cache = useQueryClient();
   return useMutation({
-    mutationFn: async (status: string) => api.post(`/tasks/${id}/status`, { status } satisfies Schema['TaskStatusUpdate']),
+    mutationFn: async (status: TaskStatus) => api.post(`/tasks/${id}/status`, { status } satisfies Schema['TaskStatusUpdate']),
     onSettled: () => cache.invalidateQueries({ queryKey: taskKey(id) }),
   });
 }
@@ -78,6 +83,19 @@ export function useActiveTimer() {
     queryKey: ['activeTimer'],
     queryFn: async ({ signal }) => (await api.get<Schema['WorklogResponse'] | null>('/users/me/worklogs/active', { signal })).data,
   });
+}
+
+// Đọc lại trạng thái sau khi bộ đếm được bật hoặc dừng trên web.
+export function useRefreshWorklogs() {
+  const cache = useQueryClient();
+  return async (taskId: number, canRead: boolean) => {
+    const queries = [cache.invalidateQueries({ queryKey: ['activeTimer'] })];
+    if (Number.isSafeInteger(taskId) && taskId > 0) {
+      queries.push(cache.invalidateQueries({ queryKey: taskKey(taskId) }));
+      if (canRead) queries.push(cache.invalidateQueries({ queryKey: historyKey(taskId) }));
+    }
+    await Promise.all(queries);
+  };
 }
 
 type WorkAction = { action: 'start'; taskId: number } | { action: 'stop'; taskId: number; logId: number }

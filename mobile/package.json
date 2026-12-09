@@ -4,13 +4,13 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "bundle:android": "expo export --platform android",
-    "generate:api": "openapi-typescript openapi/openapi.json -o src/api/generated.ts",
-    "lint": "eslint app src --max-warnings=0",
-    "type-check": "tsc --noEmit",
-    "test": "jest --runInBand"
+    "start": "node node_modules/expo/bin/cli start",
+    "android": "node node_modules/expo/bin/cli start --android",
+    "bundle:android": "node node_modules/expo/bin/cli export --platform android",
+    "generate:api": "node node_modules/openapi-typescript/bin/cli.js openapi/openapi.json -o src/api/generated.ts",
+    "lint": "node node_modules/eslint/bin/eslint.js app src --max-warnings=0",
+    "type-check": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node node_modules/jest/bin/jest.js --runInBand"
   },
   "dependencies": {
     "expo": "~56.0.24",

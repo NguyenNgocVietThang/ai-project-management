@@ -1,4 +1,4 @@
-import axios from "axios";
+import { isAxiosError } from "axios";
 import type { components } from "../api/generated";
 
 export type ThemeChoice = "system" | "light" | "dark";
@@ -11,7 +11,7 @@ export async function readStartupConfig<T>(read: () => Promise<T>, active: () =>
   try {
     return await read();
   } catch (error) {
-    if (!active() || !axios.isAxiosError(error)) throw error;
+    if (!active() || !isAxiosError(error)) throw error;
     const transient = error.response
       ? [502, 503, 504].includes(error.response.status)
       : ["ERR_NETWORK", "ECONNABORTED", "ETIMEDOUT"].includes(error.code ?? "");

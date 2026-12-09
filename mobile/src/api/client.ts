@@ -1,4 +1,4 @@
-import axios, { type InternalAxiosRequestConfig } from "axios";
+import { create, isAxiosError, type InternalAxiosRequestConfig } from "axios";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
@@ -16,8 +16,8 @@ const options = {
   timeout: 20_000,
   headers: { "X-Client": "android" },
 };
-const auth = axios.create(options);
-export const api = axios.create(options);
+const auth = create(options);
+export const api = create(options);
 const apiUrl = z.string().url().pipe(z.string().refine(value => {
   const url = new URL(value);
   return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password
@@ -48,6 +48,7 @@ let access: string | null = null;
 let sessionId = 0;
 let version = 0;
 let pending: { id: number; promise: Promise<boolean> } | undefined;
+let logoutPending: Promise<void> | undefined;
 let storageQueue: Promise<void> = Promise.resolve();
 
 // Tuần tự hóa thao tác với SecureStore để lần ghi cũ không ghi đè phiên mới.
@@ -112,16 +113,38 @@ export async function login(email: string, password: string) {
   await accept(id, data);
 }
 
-export async function logout() {
+export function logout(): Promise<void> {
+  if (logoutPending) return logoutPending;
   const bearer = access;
-  sessionId++;
-  publish(null);
-  const refresh = await inStorage(async () => {
-    const token = await SecureStore.getItemAsync(key);
-    await SecureStore.deleteItemAsync(key);
-    return token;
-  });
-  await revoke(refresh, bearer);
+  const id = ++sessionId;
+  logoutPending = (async () => {
+    let refreshToken: string | null = null;
+    let cleared = false;
+    const errors: unknown[] = [];
+    await inStorage(async () => {
+      try {
+        refreshToken = await SecureStore.getItemAsync(key);
+      } catch (error) {
+        errors.push(error);
+      }
+      // Xóa token cục bộ ngay cả khi không đọc được để gửi thu hồi.
+      try {
+        await SecureStore.deleteItemAsync(key);
+        cleared = true;
+      } catch (error) {
+        errors.push(error);
+      }
+    });
+    // Vẫn thử thu hồi trên máy chủ nếu thao tác SecureStore thất bại.
+    try {
+      await revoke(refreshToken, bearer);
+    } catch (error) {
+      errors.push(error);
+    }
+    if (cleared && id === sessionId) publish(null);
+    if (errors.length) throw new Error("Không thể hoàn tất đăng xuất", { cause: errors[0] });
+  })().finally(() => { logoutPending = undefined; });
+  return logoutPending;
 }
 
 async function rotate(id: number) {
@@ -134,7 +157,7 @@ async function rotate(id: number) {
     return true;
   } catch (error) {
     assertSession(id);
-    if (!axios.isAxiosError(error) || ![401, 403].includes(error.response?.status ?? 0)) throw error;
+    if (!isAxiosError(error) || ![401, 403].includes(error.response?.status ?? 0)) throw error;
     sessionId++;
     publish(null);
     await inStorage(() => SecureStore.deleteItemAsync(key));
@@ -153,10 +176,12 @@ function refresh() {
 }
 
 export async function restore() {
+  if (logoutPending) return false;
   return access !== null || await refresh();
 }
 
 api.interceptors.request.use((config: Request) => {
+  if (logoutPending) throw new Error("Đang đăng xuất");
   if (config.sessionId !== undefined) assertSession(config.sessionId);
   config.sessionId = sessionId;
   config.tokenVersion = version;
@@ -168,9 +193,9 @@ api.interceptors.response.use(response => {
   assertSession((response.config as Request).sessionId!);
   return response;
 }, async (error: unknown) => {
-  if (!axios.isAxiosError(error) || error.response?.status !== 401) throw error;
+  if (!isAxiosError(error) || error.response?.status !== 401) throw error;
   const config = error.config as Request | undefined;
-  if (!config || config.retried || config.sessionId !== sessionId || !access) throw error;
+  if (!config || config.retried || config.sessionId !== sessionId || !access || logoutPending) throw error;
   config.retried = true;
   // Một phản hồi 401 cũ có thể đến sau khi yêu cầu khác đã xoay token.
   if (config.tokenVersion === version && !await refresh()) throw error;
