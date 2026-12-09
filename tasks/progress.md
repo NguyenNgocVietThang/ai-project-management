@@ -110,3 +110,10 @@
 - Phase 5 có Investor Dashboard. Giao diện chi tiết dự án và phân bố rủi ro của nhà đầu tư cùng luồng upload/parse tài liệu gốc vẫn còn mở. Android chưa có mã ứng dụng.
 - Khôi phục job AI theo owner, xác nhận Agile/Waterfall/Hybrid và gộp bootstrap/refresh đã vào `main`. Xem [bằng chứng kiểm thử cục bộ](../docs/ai-generation-recovery-2026-10-26/README.md).
 - Đợt đối soát này dựa trên Git và cấu hình trong repo. CI, SHA triển khai, AI thật, FCM trên thiết bị và nghiệm thu cloud đầy đủ chưa được xác minh.
+
+## Android - Giai đoạn 1 (B6)
+
+- Tiếp nối khung Expo ở `54393f0`; bản hoàn thiện luồng B6 ở `666f549` trên `main`. Điều chỉnh lệnh npm để chạy trong đường dẫn Windows có dấu `&`, đồng bộ kiểu trạng thái công việc từ OpenAPI và làm rõ luồng đăng xuất khi lưu trữ hoặc mạng gặp lỗi.
+- Màn hình Nhật ký công việc có nút **Cập nhật bộ đếm và nhật ký** để đọc lại bộ đếm đang chạy, công việc đã chọn và lịch sử mà thành viên có quyền xem. Có kiểm thử cho nút đồng bộ và các trường hợp lỗi đăng xuất.
+- Trên Windows: `npm run generate:api`, `npm run lint`, `npm run type-check`, `npm test -- --no-cache` (46 test đạt trong 3 bộ) và `git diff --check` đều đạt. `npm run bundle:android` xuất được bundle JavaScript Hermes ở chế độ ngoại tuyến; kết quả này chưa xác nhận APK hay kết nối backend trên Android.
+- Chờ nghiệm thu: `adb devices -l` chạy được nhưng không thấy thiết bị, chưa có emulator. Cần đăng nhập với backend dev trên thiết bị/emulator, đối chiếu bộ đếm và bản ghi với web, rồi cài và chạy APK `preview`. Chưa chạy EAS Build; FCM/B7 chưa triển khai. Xem [hướng dẫn demo Android](../mobile/README.md).

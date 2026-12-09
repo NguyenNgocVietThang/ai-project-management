@@ -220,7 +220,7 @@ Kích hoạt khi cold start hoặc quota Free tier trở thành điểm nghẽn 
 | Giai đoạn | Trạng thái | PR | Ghi chú |
 |---|---|---|---|
 | 0 — Chuẩn bị backend | Hoàn thành mã + test (2026-10-24); chờ nghiệm thu FCM thật | commit thẳng `main` (không PR theo yêu cầu chủ dự án) | 0.1–0.5, 0.7 xong; 0.6 chỉ khảo sát (`OAUTH_MOBILE.md`, đề xuất C rồi B). Backend 811 passed/2 skipped, frontend 248 passed. Chưa gọi FCM thật (chưa có Firebase project) |
-| 1 — Khung app | Đã triển khai 1.1–1.7, chờ nghiệm thu Android | Trực tiếp trên `main` | Chờ demo trên Android Studio, đối chiếu timer với web và cài APK preview. Xem `mobile/README.md`. |
+| 1 - Khung app | Đã triển khai 1.1-1.7; chờ nghiệm thu Android | Commit `666f549` trên `main` | Sinh kiểu OpenAPI, lint, TypeScript, 46 test Jest (3 bộ) và xuất bundle Hermes Android ngoại tuyến đều đạt. Chưa có thiết bị/emulator để xác nhận đăng nhập với backend, đối soát bộ đếm với web và cài/chạy APK `preview`. Xem [hướng dẫn demo](../../mobile/README.md). |
 | 2 — Push, chat, duyệt CR | Chưa bắt đầu | — | — |
 | 3 — Mở rộng, phát hành | Chưa bắt đầu | — | — |
 | 4 — Tùy chọn | Chưa bắt đầu | — | — |
