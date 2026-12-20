@@ -61,3 +61,10 @@ graphify-out/20*/
 tasks/.postgres-test/
 tasks/.validation-libs/
 tasks/.render-validation.json
+
+# Claude Code local + Word temp
+.claude/settings.local.json
+~$*
+
+# Graphify: do thi lon, sinh lai bang graphify update
+graphify-out/graph.json
