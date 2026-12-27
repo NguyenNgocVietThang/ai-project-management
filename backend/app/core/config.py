@@ -26,6 +26,9 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=True,
         hide_input_in_errors=True,
+        # .env còn chứa biến không thuộc Settings (SEED_ADMIN_* của script seed):
+        # bỏ qua chúng, giống cách biến môi trường thừa được bỏ qua.
+        extra="ignore",
     )
 
     # Ứng dụng

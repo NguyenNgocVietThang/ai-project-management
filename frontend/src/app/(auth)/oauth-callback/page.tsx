@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Alert } from '@/components/common/Alert'
 import { ButtonLink } from '@/components/common/Button'
@@ -36,6 +36,7 @@ function OAuthCallbackContent() {
 
   const [errorMessage, setErrorMessage] = useState<unknown>(null)
   const [isProcessing, setIsProcessing] = useState(true)
+  const exchangedCode = useRef<string | null>(null)
 
   useEffect(() => {
     async function processCallback() {
@@ -53,6 +54,11 @@ function OAuthCallbackContent() {
         setIsProcessing(false)
         return
       }
+
+      // Code chỉ đổi được một lần, mà Strict Mode chạy effect hai lần khi phát triển:
+      // lượt gọi thứ hai sẽ nhận 401 và có thể hiện nhầm màn đăng nhập thất bại.
+      if (exchangedCode.current === code) return
+      exchangedCode.current = code
 
       try {
         // URL callback mang theo một code dùng một lần, không phải bản thân các token,

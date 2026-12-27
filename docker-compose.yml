@@ -39,8 +39,13 @@ services:
       retries: 5
 
   minio:
-    image: minio/minio:latest
+    # minio/minio trên Docker Hub không còn tải được (pull access denied), dùng bản
+    # của Chainguard và ghim theo digest.
+    image: cgr.dev/chainguard/minio@sha256:3c60a2a8c4d33409a9bc7a623a7fcbfb4605adc3d89422d2f53b3f673a6e5597
     container_name: ai-project-minio
+    # Image này mặc định chạy bằng user 65532, không ghi được vào volume; chạy root
+    # như image cũ để giữ được dữ liệu đã có trong minio_data.
+    user: '0'
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin
@@ -51,7 +56,8 @@ services:
       - minio_data:/data
     command: server /data --console-address ":9001"
     healthcheck:
-      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      # Image không có curl; mc có sẵn alias `local` trỏ tới cổng 9000.
+      test: ['CMD', 'mc', 'ready', 'local']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -77,8 +83,10 @@ services:
       - MINIO_ACCESS_KEY=minioadmin
       - MINIO_SECRET_KEY=minioadmin
       - MINIO_USE_SSL=false
+    # Chỉ mở IPv4: nếu mở cả IPv6 thì trên Windows, WSL giữ cổng ::1 nhưng không chuyển
+    # tiếp, khiến `localhost` nhận kết nối rồi treo. Không có ::1, trình duyệt dùng IPv4.
     ports:
-      - '8000:8000'
+      - '0.0.0.0:8000:8000'
     depends_on:
       postgres:
         condition: service_healthy
@@ -88,6 +96,9 @@ services:
         condition: service_healthy
     volumes:
       - ./backend:/app
+      # .pytest_cache của máy host có thể không đọc được trong container, làm hot reload
+      # sập (uvicorn luôn theo dõi cả /app): che nó bằng một volume riêng.
+      - /app/.pytest_cache
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   # ─── Celery Worker ────────────────────────────────────────────
@@ -149,13 +160,13 @@ services:
     container_name: ai-project-frontend
     environment:
       - NODE_ENV=development
-      # Dùng 127.0.0.1 thay vì localhost: trên máy Windows này `localhost` phân giải
-      # sang IPv6 ::1 mà Docker Desktop không forward, nên trình duyệt gọi API/WS
-      # qua localhost sẽ hỏng. Truy cập UI tại http://127.0.0.1:3000
-      - NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1
-      - NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000
+      # Mở ứng dụng tại http://localhost:3000. Trang, API, FRONTEND_URL và callback OAuth
+      # phải cùng hostname, nếu không cookie đăng nhập không được gửi.
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+      - NEXT_PUBLIC_WS_URL=ws://localhost:8000
+    # Chỉ mở IPv4, cùng lý do như service backend.
     ports:
-      - '3000:3000'
+      - '0.0.0.0:3000:3000'
     depends_on:
       - backend
     volumes:

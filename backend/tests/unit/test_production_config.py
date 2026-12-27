@@ -68,6 +68,17 @@ def test_development_is_never_blocked():
     Settings(APP_ENV="development")
 
 
+def test_env_file_may_carry_keys_that_are_not_settings(tmp_path):
+    """backend/.env còn chứa biến của công cụ khác (SEED_ADMIN_* cho script seed).
+
+    Biến môi trường thừa vốn được bỏ qua; khoá thừa trong tệp .env cũng phải vậy,
+    nếu không ứng dụng sập ngay lúc import.
+    """
+    env_file = tmp_path / ".env"
+    env_file.write_text("SEED_ADMIN_PASSWORD=not-a-setting\n", encoding="utf-8")
+    Settings(_env_file=env_file, APP_ENV="development")
+
+
 @pytest.mark.parametrize(
     "override, expected",
     [
