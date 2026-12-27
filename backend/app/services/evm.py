@@ -2,7 +2,7 @@
 
 Hàm thuần, không truy cập DB: nhận số liệu của dự án và trả về chỉ số. Chỉ số nào
 thiếu dữ liệu thì là None, thay vì chia cho 0 hoặc trả một con số vô nghĩa.
-Công thức và ngưỡng: docs/superpowers/specs/2026-10-16-investor-dashboard-design.md §5.
+Công thức và ngưỡng: docs/specs/system-architecture/srs.md §11 (INV-05 đến INV-07).
 """
 from dataclasses import dataclass
 from datetime import date

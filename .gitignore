@@ -62,8 +62,9 @@ tasks/.postgres-test/
 tasks/.validation-libs/
 tasks/.render-validation.json
 
-# Claude Code local + Word temp
-.claude/settings.local.json
+# Claude Code / Codex local config + Word temp
+.claude/
+.codex/
 ~$*
 
 # Graphify: do thi lon, sinh lai bang graphify update

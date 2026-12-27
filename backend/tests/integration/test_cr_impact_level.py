@@ -1,6 +1,6 @@
 """Mức tác động CR và cổng duyệt G1–G4 (KH-CR, bước B1) trên SQLite thật.
 
-Kịch bản theo tasks/b1-cr-impact-level-plan.md §6. Nguyên tắc được kiểm chứng: AI chỉ gợi ý,
+Kịch bản theo docs/thesis/change-control-design.md §2. Nguyên tắc được kiểm chứng: AI chỉ gợi ý,
 PM chốt mức, con người quyết định từng bước; CR MAJOR cần báo cáo, xác nhận đã đọc và nhận xét.
 """
 

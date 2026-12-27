@@ -28,7 +28,7 @@ BPMN, sinh SRS/BRD DOCX, xuất XLSX/EVA/Burndown, Investor dashboard, Gantt ch�
 
 ### Ngoài phạm vi đồ án
 
-iOS; phát hành công khai Google Play (chỉ APK/Internal Testing); giai đoạn 4–9 của [`ANDROID_ROADMAP.md`](../mobile/ANDROID_ROADMAP.md); upload và bóc tách tài liệu bằng AI; chụp/tải tài liệu trên mobile (mục 3.3 của lộ trình); đăng nhập Google trên mobile; kéo thả Gantt; gửi email thật trên demo.
+iOS; phát hành công khai Google Play (chỉ APK/Internal Testing); mục "Sau đồ án" của [`ANDROID_ROADMAP.md`](../mobile/ANDROID_ROADMAP.md); upload và bóc tách tài liệu bằng AI; chụp/tải tài liệu trên mobile (mục 3.3 của lộ trình); đăng nhập Google trên mobile; kéo thả Gantt; gửi email thật trên demo.
 
 ## 3. Phạm vi app mobile (A1)
 
@@ -36,7 +36,7 @@ iOS; phát hành công khai Google Play (chỉ APK/Internal Testing); giai đo�
 
 | Nhóm | Chức năng | Mục lộ trình | Thứ tự ưu tiên |
 |---|---|---|---|
-| M1. Lõi | Khung app, client API sinh từ OpenAPI, đăng nhập email/mật khẩu, khôi phục phiên, thông báo trong app, Việc của tôi, đổi trạng thái task, timer worklog, i18n vi/en, theme | 1.1–1.7 | 1 |
+| M1. Lõi | Khung app, client API sinh từ OpenAPI, đăng nhập email/mật khẩu, khôi phục phiên, thông báo trong app, Việc của tôi, đổi trạng thái task, timer worklog, i18n vi/en, theme | Giai đoạn 1 | 1 |
 | M2. Push + Duyệt CR | FCM, deep link, danh sách CR chờ tôi duyệt, xem **mức tác động** + báo cáo AI, **xác nhận đã đọc** (CR MAJOR), duyệt/từ chối có lý do | 2.1, 2.2, 2.4, 2.5 (có điều kiện) | 2 |
 | M3. Chat dự án | Lịch sử, gửi tin, chưa đọc, WebSocket khi foreground, kết nối lại có backoff | 2.3 | 3 |
 | M4. Dashboard + Offline | KPI tóm tắt; ghi worklog khi mất mạng bằng SQLite + hàng đợi đồng bộ, xử lý xung đột | 3.1, 3.2 | 4 |
