@@ -1,12 +1,7 @@
 'use client'
 
-/**
- * MiniProgressBar – thanh tiến độ inline đơn giản
- * Dùng trong thẻ dự án và các hàng tình trạng danh mục đầu tư.
- * - Độ rộng chạy từ 0 khi mount (500ms, ease-out-soft); giảm chuyển động đã xử lý toàn cục bằng CSS.
- * - Có role progressbar + title phần trăm để thông tin không chỉ dựa vào hình.
- * - Hover thì thanh dày lên một chút (scale-y nên không xô lệch bố cục).
- */
+/** MiniProgressBar – thanh tiến độ inline đơn giản Dùng trong thẻ dự án và các hàng tình trạng
+ * danh mục đầu tư. */
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 

@@ -24,7 +24,7 @@ interface ScheduleListProps {
   locale: string
 }
 
-/** A readable schedule on narrow screens, using the same calculated CPM dates. */
+/** Lịch trình dễ đọc trên màn hình hẹp, dùng cùng ngày CPM đã tính. */
 export function ScheduleList({ data, labels, locale }: ScheduleListProps) {
   const [grouping, setGrouping] = useState<'day' | 'week'>('day')
   const id = useId()

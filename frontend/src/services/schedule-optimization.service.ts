@@ -1,4 +1,3 @@
-// SOP-AI-003: service gọi API tối ưu lịch trình bằng AI.
 import { api } from '@/services/api'
 import type {
   ScheduleOptimizationJobResponse,

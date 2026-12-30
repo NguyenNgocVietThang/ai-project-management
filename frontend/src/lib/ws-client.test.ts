@@ -1,11 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { connectWebSocket } from './ws-client'
 
-/**
- * Client WebSocket từng thử lại vô hạn với một URL được tính đúng một lần lúc
- * mount. Khi access token hết hạn, mọi lần thử đều bị từ chối và vòng lặp chạy
- * mãi mãi — 4 request mỗi phút, vĩnh viễn, cho mỗi tab đang mở.
- */
+/** Client WebSocket từng thử lại vô hạn với một URL được tính đúng một lần lúc mount. */
 
 class FakeSocket {
   static instances: FakeSocket[] = []

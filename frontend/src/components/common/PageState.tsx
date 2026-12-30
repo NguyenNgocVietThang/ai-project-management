@@ -8,10 +8,8 @@ import { cn } from '@/lib/utils'
 
 type LoadingVariant = 'inline' | 'cards' | 'table' | 'page'
 
-/**
- * Trạng thái đang tải bằng khung xương thay cho spinner: giữ chỗ đúng bố cục
- * nên nội dung thật xuất hiện không làm nhảy trang. Giữ nguyên API cũ (`label`).
- */
+/** Trạng thái đang tải bằng khung xương thay cho spinner: giữ chỗ đúng bố cục nên nội dung thật
+ * xuất hiện không làm nhảy trang. */
 export function LoadingState({ label, variant = 'inline', className }: { label?: string; variant?: LoadingVariant; className?: string }) {
   const t = useTranslations('common')
   return (
@@ -37,7 +35,6 @@ export function LoadingState({ label, variant = 'inline', className }: { label?:
   )
 }
 
-/** Lỗi tải dữ liệu; có nút thử lại khi truyền `onRetry`. */
 export function ErrorState({ message, onRetry, retryLabel }: { message: string; onRetry?: () => void; retryLabel?: string }) {
   const t = useTranslations('common')
   return (

@@ -1,4 +1,4 @@
-"""SOP-AI-004: goi y nhan su phai loc bo user_id AI bia ra va chuan hoa fit_score/rank."""
+"""SOP-AI-004: gợi ý nhân sự phải loại user_id do AI bịa ra và chuẩn hóa fit_score/rank."""
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -118,7 +118,7 @@ async def test_ranks_are_renumbered_contiguously_after_filtering():
 
     ranks = [item["rank"] for item in result["recommendations"]]
     assert ranks == [1, 2, 3]
-    # Sap giam dan theo fit_score: user 2 (70) > user 3 (55) > user 1 (40)
+    # Sắp giảm dần theo fit_score: user 2 (70) > user 3 (55) > user 1 (40)
     assert [item["user_id"] for item in result["recommendations"]] == [2, 3, 1]
 
 

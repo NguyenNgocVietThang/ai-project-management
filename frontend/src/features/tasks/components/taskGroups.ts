@@ -9,7 +9,7 @@ export interface TaskGroup {
   tasks: Task[]
 }
 
-/** Keep every loaded task, including references absent from the current WBS. */
+/** Giữ mọi task đã tải, kể cả tham chiếu không còn trong WBS hiện tại. */
 function groupTasks(tasks: Task[], records: Array<{ id: number; name: string; status?: string }>, field: 'phase_id' | 'sprint_id'): TaskGroup[] {
   const groups: TaskGroup[] = records.map(record => ({ ...record, key: `${field}:${record.id}`, kind: 'known', tasks: [] }))
   const byId = new Map(groups.map(group => [group.id, group]))

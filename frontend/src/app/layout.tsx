@@ -37,8 +37,8 @@ export const viewport: Viewport = {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // `lang` phải khớp ngôn ngữ thật của nội dung: nó điều khiển cách screen reader
-  // phát âm và cách trình duyệt gợi ý dịch. Trước đây nó bị gán cứng là "en".
+  // `lang` phải khớp ngôn ngữ thật của nội dung: nó điều khiển cách screen reader phát âm và cách
+  // trình duyệt gợi ý dịch.
   const locale = await getLocale()
   const messages = await getMessages()
 

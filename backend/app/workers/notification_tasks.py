@@ -1,8 +1,5 @@
-"""Celery Beat task: quét các task có start_date/due_date vượt qua một
-ngưỡng liên quan đến thông báo trong hôm nay, và phát tán một thông báo tới
-toàn bộ đội dự án (xem notify_project_team). Chạy một lần mỗi ngày (xem
-mục beat_schedule trong celery_app.py).
-"""
+"""Celery Beat task: quét các task có start_date/due_date vượt qua một ngưỡng liên quan đến thông
+báo trong hôm nay, và phát tán một thông báo tới toàn bộ đội dự án (xem notify_project_team)."""
 import asyncio
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -33,15 +30,8 @@ DUE_SOON_DAYS_AHEAD = 1
     retry_kwargs={"max_retries": 3},
 )
 def sweep_task_dates_task(self) -> dict:
-    """Diem vao Celery dong bo - chay sweep bat dong bo den khi hoan tat.
-
-    Co retry: `task_acks_late` bao ve khi worker chet, nhung khong bao ve khi loi
-    ung dung (DB gian doan, SMTP timeout). Khong co retry thi ban quet cua ngay
-    hom do mat trang va khong ai biet - lan chay ke tiep la 24 gio sau.
-
-    Idempotent qua `last_start_notified_at` / `last_due_soon_notified_at`, nen
-    chay lai an toan.
-    """
+    """Điểm vào Celery: chạy sweep bất đồng bộ. Có retry khi lỗi ứng dụng; chạy lại an toàn vì
+    idempotent theo ngày."""
     return asyncio.run(_sweep_with_own_session())
 
 
@@ -58,13 +48,8 @@ async def _sweep_with_own_session() -> dict:
 
 
 async def sweep_task_dates(db: AsyncSession, *, commit_every: int | None = None) -> dict:
-    """Bắn thông báo cho đội về 'task bắt đầu hôm nay' và 'task sắp đến hạn'.
-    Idempotent theo từng ngày qua Task.last_start_notified_at / last_due_soon_notified_at.
-    `db` có thể inject để dễ test — không commit; bên gọi chịu trách nhiệm việc đó.
-
-    `commit_every` chot tien do theo tung lo. Bo trong (mac dinh, cho test) thi
-    khong co commit trung gian nao.
-    """
+    """Thông báo cho đội về task bắt đầu hôm nay và task sắp đến hạn, idempotent theo ngày. Không
+    commit, trừ khi truyền `commit_every` để chốt theo lô."""
     processed = 0
 
     async def checkpoint() -> None:
@@ -72,8 +57,8 @@ async def sweep_task_dates(db: AsyncSession, *, commit_every: int | None = None)
         processed += 1
         if commit_every and processed % commit_every == 0:
             await db.commit()
-    # Gio he thong cua container thuong la UTC; ban quet phai chay theo mui gio
-    # cua ung dung, nếu không 'hom nay' se lech mot ngay voi nguoi dung.
+    # Giờ container thường là UTC; phải quét theo múi giờ ứng dụng, nếu không 'hôm nay' sẽ lệch
+    # một ngày.
     today = datetime.now(ZoneInfo(settings.APP_TIMEZONE)).date()
     now = datetime.now(UTC)
     started = 0
@@ -81,8 +66,7 @@ async def sweep_task_dates(db: AsyncSession, *, commit_every: int | None = None)
 
     starting_tasks = (
         await db.scalars(
-            # Join sang Project: neu khong, cron 08:00 hang ngay van gui thong bao
-            # cho task cua nhung du an da bi xoa mem.
+            # Join sang Project để không gửi thông báo cho task của dự án đã xóa mềm.
             select(Task)
             .join(Project, Project.id == Task.project_id)
             .where(

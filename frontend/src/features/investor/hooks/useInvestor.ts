@@ -7,12 +7,10 @@ export const INVESTOR_KEYS = {
   grants: (portfolioId: number) => ['investor', 'grants', portfolioId] as const,
 }
 
-/** Danh sách portfolio người dùng được xem qua cổng nhà đầu tư */
 export function useInvestorPortfolios() {
   return useQuery({ queryKey: INVESTOR_KEYS.portfolios, queryFn: investorService.listPortfolios, staleTime: 30_000 })
 }
 
-/** Tổng quan một portfolio: KPI, phân bố sức khỏe/rủi ro, bảng dự án */
 export function useInvestorPortfolio(id: number) {
   return useQuery({
     queryKey: INVESTOR_KEYS.portfolio(id),
@@ -24,7 +22,6 @@ export function useInvestorPortfolio(id: number) {
   })
 }
 
-/** Danh sách investor của một portfolio (chỉ chủ hoặc admin gọi được) */
 export function usePortfolioInvestors(portfolioId: number, enabled: boolean) {
   return useQuery({
     queryKey: INVESTOR_KEYS.grants(portfolioId),

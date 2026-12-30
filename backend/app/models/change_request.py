@@ -19,7 +19,7 @@ class CRStatus(str, enum.Enum):
 
 
 class ImpactLevel(str, enum.Enum):
-    """Mức tác động của CR. Người tạo đề xuất, AI chỉ gợi ý, PM là người chốt."""
+    """Mức tác động của CR."""
 
     MINOR = "MINOR"
     MODERATE = "MODERATE"

@@ -1,10 +1,4 @@
-"""Feed hoạt động trên dashboard phải bị giới hạn trong các dự án người xem thấy được.
-
-Trước đây `_recent_activity` nhận `project_ids` nhưng chỉ dùng nó cho câu lệnh
-thoát sớm — mệnh đề WHERE không hề lọc theo dự án, nên bất kỳ ai đã đăng nhập gọi
-GET /dashboards/summary đều nhận 15 dòng audit mới nhất của TOÀN hệ thống, kèm mô
-tả và tên người thực hiện của những dự án họ không thuộc về.
-"""
+"""Feed hoạt động trên dashboard phải bị giới hạn trong các dự án người xem thấy được."""
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 

@@ -60,7 +60,7 @@ class AuthService:
         try:
             return await enqueue(*args, **kwargs)
         except Exception:
-            # Roll back the account/token transaction when its outbox fails.
+            # Rollback transaction tài khoản/token khi ghi outbox lỗi.
             raise ServiceUnavailableException("Unable to queue email right now. Please try again.") from None
 
     async def register(self, data: RegisterRequest) -> User:
@@ -92,13 +92,8 @@ class AuthService:
         user_id: int | None = None,
         description: str | None = None,
     ) -> None:
-        """Ghi lại một sự kiện xác thực.
-
-        ip_address được điền tự động từ ngữ cảnh request (xem
-        app/models/audit_log.py). Không bao giờ ghi lại mật khẩu được gửi lên hoặc
-        email của một tài khoản không xác định — nếu không, một bản ghi đăng nhập thất bại
-        cho người dùng không tồn tại sẽ biến audit log thành một danh sách các địa chỉ phỏng đoán.
-        """
+        """Ghi lại một sự kiện xác thực. Không bao giờ ghi mật khẩu hoặc email của tài khoản
+        không xác định."""
         self.db.add(
             AuditLog(
                 user_id=user_id,
@@ -222,11 +217,8 @@ class AuthService:
         await self.db.flush()
 
     async def resend_email_verification(self, user_id: int) -> bool:
-        """Đưa một token mới vào hàng đợi, áp dụng cooldown dưới một row lock.
-
-        Trả về False khi tài khoản đã được xác minh. Một lỗi khi đưa vào hàng đợi sẽ raise
-        để transaction của request được rollback và token trước đó vẫn dùng được.
-        """
+        """Đưa token mới vào hàng đợi, áp cooldown dưới row lock; False nếu đã xác minh. Lỗi hàng
+        đợi sẽ raise để rollback, token trước vẫn dùng được."""
         user = await self.users.get_by_id_for_update(user_id)
         if user is None:
             raise UnauthorizedException("Could not validate credentials")
@@ -299,14 +291,8 @@ class AuthService:
         )
 
     async def refresh(self, refresh_token: str) -> TokenResponse:
-        """Đổi một refresh token lấy một cặp token mới, xoay vòng token cũ ra.
-
-        Mỗi refresh token chỉ dùng một lần: sau khi được đổi, `jti` của nó bị thu hồi,
-        nên một bản sao bị đánh cắp trước đó sẽ ngừng hoạt động ngay khi client hợp lệ
-        refresh. Thấy một `jti` đã bị thu hồi nghĩa là hai bên đang giữ cùng một token —
-        token bị coi là đã bị đánh cắp và mọi session của người dùng đó bị hủy bằng cách
-        tăng `auth_version`.
-        """
+        """Đổi refresh token lấy cặp mới, thu hồi token cũ. Token đã thu hồi mà bị dùng lại thì
+        coi là bị đánh cắp và hủy mọi session."""
         payload = decode_token(refresh_token)
         if payload is None or payload.get("type") != "refresh":
             raise UnauthorizedException("Invalid refresh token")
@@ -325,7 +311,7 @@ class AuthService:
 
         jti = payload.get("jti")
         if settings.SECURITY_STATE_BACKEND == "database":
-            await self.db.commit()  # Release the read connection before the durable claim.
+            await self.db.commit()  # Nhả kết nối đọc trước khi claim.
             from app.core.token_revocation import claim_revocation
             reused = not await claim_revocation(jti, payload.get("exp"))
         else:
@@ -350,16 +336,8 @@ class AuthService:
     async def logout(
         self, refresh_token: str | None, access_token: str | None = None
     ) -> None:
-        """Đăng xuất phía server theo kiểu best-effort.
-
-        Thu hồi CẢ HAI token. Trước đây chỉ refresh token bị thu hồi, nên một access
-        token bị đánh cắp vẫn dùng được tới 30 phút sau khi nạn nhân đã bấm đăng xuất
-        — đúng khoảng thời gian mà việc đăng xuất lẽ ra phải chấm dứt. `jti` vốn đã
-        có sẵn trên access token cho đúng mục đích này.
-
-        Một token bị thiếu hoặc không parse được không phải là lỗi — dù sao thì
-        người gọi cũng đang đăng xuất.
-        """
+        """Đăng xuất phía server kiểu best-effort, thu hồi CẢ HAI token. Token thiếu hoặc hỏng
+        không phải là lỗi."""
         if access_token:
             access_payload = decode_token(access_token)
             if access_payload and access_payload.get("type") == "access":

@@ -7,9 +7,9 @@ Create Date: 2026-08-10 23:30:00.000000
 """
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 # định danh revision, được Alembic sử dụng.
 revision: str = '20260810_social_oauth'

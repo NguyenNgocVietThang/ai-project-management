@@ -15,7 +15,7 @@ export function SprintWorkspace({ tasks, sprints, onOpen }: { tasks: Task[]; spr
   const controlId = useId()
   const groups = groupTasksBySprint(tasks, sprints)
   const [selected, setSelected] = useState<string | null>(null)
-  // Preserve a selected real sprint even when filters leave it empty; fall back if WBS removes it.
+  // Giữ sprint đang chọn kể cả khi bộ lọc làm nó rỗng; chỉ đổi khi WBS gỡ nó.
   const active = groups.find(group => group.key === selected) || groups.find(group => group.tasks.length > 0) || groups[0]
   const name = (group: TaskGroup) => group.kind === 'known' ? group.name! : group.kind === 'unassigned' ? t('backlog') : t('unknownSprint', { id: group.id! })
   const done = completedTasks(active.tasks)

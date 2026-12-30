@@ -1,4 +1,4 @@
-"""Durable auth state survives Redis loss and rejects requests on DB failure."""
+"""Auth state bền vẫn còn khi mất Redis và từ chối request khi DB lỗi."""
 
 import asyncio
 import importlib.util

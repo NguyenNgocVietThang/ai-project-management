@@ -15,7 +15,7 @@ export function GroupedTaskList({ tasks, phases, onOpen, onBulkStatus }: { tasks
   const regionId = useId()
   const [collapsed, setCollapsed] = useState<string[]>([])
   const [selection, setSelection] = useState<number[]>([])
-  // Recheck loaded scope and permissions on every render, including server refreshes.
+  // Kiểm tra lại phạm vi đã tải và quyền ở mỗi lần render, kể cả khi server làm mới.
   const eligible = tasks.filter(task => task.capabilities.can_update && task.capabilities.can_change_status).map(task => task.id)
   const selected = selection.filter(id => eligible.includes(id))
   const groups = groupTasksByPhase(tasks, phases)

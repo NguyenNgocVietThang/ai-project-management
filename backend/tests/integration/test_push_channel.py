@@ -83,8 +83,6 @@ async def _run_jobs(session):
     await runner.stop()
 
 
-# ── Outbox ──────────────────────────────────────────────────────────────────
-
 @pytest.mark.asyncio
 async def test_no_job_when_provider_is_disabled(session, make_user, add_device, monkeypatch):
     monkeypatch.setattr(settings, "PUSH_PROVIDER", "disabled")
@@ -169,8 +167,6 @@ async def test_queue_failure_never_breaks_the_notification(session, make_user, a
     assert notification.id is not None
     assert await _jobs(session) == []
 
-
-# ── Handler ─────────────────────────────────────────────────────────────────
 
 @pytest.mark.asyncio
 async def test_handler_sends_original_title_with_ids_and_no_message_body(

@@ -181,12 +181,7 @@ class ResourceService:
         add_audit(self.db, user.id, "DELETE", "Assignment", assignment_id, old_values=snapshot)
 
     async def my_assignments(self, user: User, *, limit: int = 100, offset: int = 0):
-        """Cac assignment cua nguoi dung hien tai, moi nhat truoc.
-
-        Co gioi han: danh sach nay tang theo toan bo lich su lam viec cua mot
-        nguoi, chu khong theo kich thuoc mot du an. Cung loc bo du an da xoa mem -
-        truoc day khong join sang Project nen assignment cua du an da xoa van hien.
-        """
+        """Các assignment của người dùng hiện tại, mới nhất trước."""
         items = list(
             (
                 await self.db.scalars(
@@ -276,8 +271,7 @@ class ResourceService:
     async def list_task_worklogs(
         self, task_id: int, user: User, *, limit: int = 200, offset: int = 0
     ):
-        """Worklog cua mot task, moi nhat truoc. Co gioi han: mot task chay dai
-        tich luy worklog khong ngung."""
+        """Worklog của một task, mới nhất trước, có giới hạn số dòng."""
         task, context = await get_task_context(self.db, task_id, user)
         if not context.is_admin and context.role not in {"PM", "BA", "Member"}:
             raise ForbiddenException("You cannot view worklogs")
@@ -327,13 +321,7 @@ class ResourceService:
         )
 
     async def _owned_worklog(self, worklog_id: int, user: User):
-        """Worklog ma nguoi goi duoc phep sua.
-
-        Chu so huu, PM cua du an, hoac Admin. Truoc day CHI chu so huu va Admin
-        toan cuc - nghia la PM khong the sua mot dong worklog nhap sai cua thanh
-        vien, du duyet timesheet la viec cua ho. Buoc duy nhat con lai la nho mot
-        Admin he thong, dieu bien moi loi go nham thanh mot yeu cau ho tro.
-        """
+        """Worklog mà người gọi được phép sửa: chủ sở hữu, PM của dự án hoặc Admin."""
         item = await self.db.get(Worklog, worklog_id)
         if item is None:
             raise NotFoundException("Worklog not found")
@@ -428,8 +416,8 @@ class ResourceService:
         start = item.start_time
         if start.tzinfo is None:
             start = start.replace(tzinfo=UTC)
-        # Very fast start/stop calls can share one OS clock tick. Preserve the
-        # database's strict end > start invariant, also if the clock moves back.
+        # Start/stop quá nhanh có thể trùng một tick đồng hồ. Giữ ràng buộc end > start của DB, kể
+        # cả khi đồng hồ lùi.
         now = max(datetime.now(UTC), start + timedelta(microseconds=1))
         item.end_time = now
         item.hours = round(max(0, (now - start).total_seconds()) / 3600, 4)
@@ -449,8 +437,8 @@ class ResourceService:
                 Worklog.user_id == user.id,
                 Worklog.start_time.is_not(None),
                 Worklog.end_time.is_(None),
-                # Mot timer con chay tren du an da xoa mem se hien vinh vien tren
-                # thanh header, va khong con duong nao de dung no.
+                # Bỏ timer của dự án đã xóa mềm, nếu không nó hiện mãi trên header mà không dừng
+                # được.
                 Project.deleted_at.is_(None),
             )
         )

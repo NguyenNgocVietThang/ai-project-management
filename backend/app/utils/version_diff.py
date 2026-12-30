@@ -1,13 +1,5 @@
-"""So sánh hai snapshot phiên bản dự án (V2). Hàm thuần, không truy cập DB.
-
-- Thực thể so khớp theo `id`; dependency so khớp theo khóa tự nhiên
-  (predecessor_id, successor_id) vì rollback (V3) có thể tạo lại dependency với id mới.
-- Nếu có `id_map` (ID cũ -> ID mới, V3 lưu trong phiên bản rollback), ID phía snapshot cũ
-  được dịch sang ID mới trước khi so, gồm cả các khóa ngoại phase/sprint/epic và
-  predecessor/successor.
-- Mỗi danh sách added/removed/changed của từng loại bị cắt tối đa `limit` mục kèm cờ
-  `truncated`; phần tóm tắt luôn đếm đủ.
-"""
+"""So sánh hai snapshot phiên bản dự án (V2), hàm thuần. Dependency khớp theo (predecessor_id,
+successor_id) vì rollback có thể tạo lại id mới."""
 from typing import Any
 
 ENTITY_TYPES = ("phases", "sprints", "epics", "milestones", "tasks", "dependencies")
@@ -87,12 +79,7 @@ def _cap(items: list, limit: int) -> tuple[list, bool]:
 def diff_snapshots(
     old: dict, new: dict, *, id_map: dict | None = None, limit: int = DEFAULT_LIMIT
 ) -> dict:
-    """So sánh snapshot `old` với `new`.
-
-    `id_map` mặc định lấy từ `new["id_map"]` nếu có (ID của `old` -> ID của `new`).
-    Trả về {"entities": {loại: {added, removed, changed, truncated}}, "summary": {...},
-    "truncated": bool}.
-    """
+    """So sánh snapshot `old` với `new`; `id_map` mặc định lấy từ `new`."""
     mapping = _normalize_id_map(id_map if id_map is not None else new.get("id_map"))
     # Tên task để hiển thị dependency; ưu tiên tên mới, thiếu thì lấy tên cũ đã dịch ID.
     task_names: dict[int, str] = {}

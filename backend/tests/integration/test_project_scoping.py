@@ -1,4 +1,4 @@
-"""Tai nguyen cua du an nay khong duoc ro ri sang du an khac."""
+"""Tài nguyên của dự án này không được rò rỉ sang dự án khác."""
 from datetime import UTC
 
 import pytest

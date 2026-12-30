@@ -2,12 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-/**
- * Số hiển thị ngay giá trị thật khi tải; chỉ tween khi `value` đổi (ví dụ sau refetch).
- * Dùng requestAnimationFrame nên không chặn luồng chính; tôn trọng
- * prefers-reduced-motion bằng cách hiện ngay giá trị cuối. Khi `value` đổi do
- * refetch, số chạy tiếp từ giá trị đang hiển thị chứ không quay về 0.
- */
+/** Số hiển thị ngay giá trị thật khi tải; chỉ tween khi `value` đổi (ví dụ sau refetch). */
 export function CountUp({ value, duration = 600, format }: { value: number; duration?: number; format?: (n: number) => string }) {
   const [display, setDisplay] = useState(value)
   const fromRef = useRef(value)

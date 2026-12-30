@@ -1,9 +1,9 @@
--- Run once in the Supabase SQL editor AFTER the API is deployed and migrated.
--- Enable pg_cron / pg_net / Vault in Dashboard Integrations first.
--- Add Vault secrets using Dashboard UI (never commit their values):
---   demo_backend_origin = https://YOUR-BACKEND.onrender.com
---   demo_cron_secret = the same CRON_SECRET as the backend
--- Cron schedules use UTC: Vietnam08:00 = UTC01:00;08:30 = UTC01:30.
+-- Chạy một lần trong Supabase SQL editor SAU KHI API đã deploy và migrate.
+-- Bật pg_cron / pg_net / Vault trong Dashboard Integrations trước.
+-- Thêm secret vào Vault qua giao diện Dashboard (không bao giờ commit giá trị):
+--     demo_backend_origin = https://YOUR-BACKEND.onrender.com
+--     demo_cron_secret = trùng CRON_SECRET của backend
+-- Lịch cron theo UTC: 08:00 Việt Nam = 01:00 UTC; 08:30 = 01:30 UTC.
 
 create schema if not exists demo_ops;
 revoke all on schema demo_ops from public;
@@ -36,15 +36,16 @@ begin
 end $$;
 revoke all on function demo_ops.enqueue_schedules_http() from public;
 
--- Initial attempt + two bounded cold-start retries. No every-minute keepalive.
--- Duplicate successful HTTP calls are safe: backend keys jobs by Vietnam date.
+-- Lần gọi đầu và hai lần retry cho cold start, không keepalive mỗi phút. Gọi HTTP trùng vẫn an
+-- toàn: backend đặt khóa job theo ngày Việt Nam.
 select cron.schedule('demo-reminders-0800', '0,2,5 1 * * *', 'select demo_ops.enqueue_schedules_http()');
 select cron.schedule('demo-risk-0830', '30,32,35 1 * * *', 'select demo_ops.enqueue_schedules_http()');
 
--- pg_cron success means SQL HTTP enqueue succeeded, NOT HTTP delivery success.
--- Inspect status_code/timed_out/error_msg; do not select response content or secrets.
+-- pg_cron báo thành công nghĩa là đã xếp hàng HTTP, KHÔNG phải đã gửi thành công.
+-- Kiểm tra status_code/timed_out/error_msg; không select nội dung phản hồi hay secret.
 -- select r.requested_at, h.status_code, h.timed_out, h.error_msg
 -- from demo_ops.cron_http_requests r left join net._http_response h on h.id=r.request_id
 -- order by r.requested_at desc limit 20;
--- select jobid,status,start_time,end_time from cron.job_run_details order by start_time desc limit 20;
--- Disable: select cron.unschedule('demo-reminders-0800'); select cron.unschedule('demo-risk-0830');
+-- select jobid,status,start_time,end_time from cron.job_run_details order by start_time desc
+-- limit 20;
+-- Tắt: select cron.unschedule('demo-reminders-0800'); select cron.unschedule('demo-risk-0830');

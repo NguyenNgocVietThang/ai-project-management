@@ -1,9 +1,5 @@
-"""Quy trình nghiệp vụ (BPMN rút gọn) do AI sinh từ hồ sơ yêu cầu (B2).
-
-Mỗi lần sinh thành công tạo MỘT bản ghi phiên bản mới cho dự án. `ai_request_id`
-duy nhất để việc áp kết quả job là idempotent: retry/restart không ghi hai lần.
-`model` là JSON đã qua kiểm tra chặt `ProcessModel` (app/schemas/bpmn.py).
-"""
+"""Quy trình nghiệp vụ (BPMN rút gọn) do AI sinh từ hồ sơ yêu cầu (B2). `ai_request_id` duy nhất
+để việc áp kết quả job là idempotent."""
 
 from sqlalchemy import JSON, CheckConstraint, ForeignKey, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column

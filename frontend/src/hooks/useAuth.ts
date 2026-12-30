@@ -12,10 +12,7 @@ import type {
   ResetPasswordRequest,
 } from '@/types/auth.types'
 
-/**
- * Điểm vào luồng auth cho các component: login, register, logout, và hồ sơ người dùng hiện tại.
- * Việc lưu trữ/refresh token nằm ở `store/authStore.ts` + `services/api.ts`.
- */
+/** Điểm vào luồng auth cho các component: login, register, logout, và hồ sơ người dùng hiện tại. */
 export function useAuth() {
   const getApiErrorMessage = useApiErrorMessage()
   const router = useRouter()
@@ -43,7 +40,8 @@ export function useAuth() {
       queryKey: ['auth', 'me'],
       predicate: query => query.queryKey[2] !== sessionId || query.queryKey[3] !== tokenVersion,
     })
-    // Restoration fills an empty identity; profile/verification updates in the store win.
+    // Khôi phục chỉ điền khi danh tính còn trống; cập nhật hồ sơ/xác minh trong store được ưu
+    // tiên.
     if (accessToken && !current.user && meQuery.data && !meQuery.isError) setUser(meQuery.data)
   }, [accessToken, user, sessionId, tokenVersion, meQuery.data, meQuery.isError, queryClient, setUser])
 

@@ -1,8 +1,5 @@
-"""Cổng nhà đầu tư: quản lý quyền xem portfolio và đọc số liệu tổng hợp chỉ đọc.
-
-Quyền luôn đọc thẳng từ DB ở mỗi request (không cache), nên thu hồi có hiệu lực
-ngay ở request kế tiếp.
-"""
+"""Cổng nhà đầu tư: quản lý quyền xem portfolio và đọc số liệu tổng hợp. Quyền đọc từ DB mỗi
+request nên thu hồi có hiệu lực ngay."""
 from dataclasses import asdict
 from datetime import date
 from typing import Annotated
@@ -54,8 +51,6 @@ class InvestorService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    # ── Tra cứu portfolio và quyền ────────────────────────────────────────────
-
     async def _active_portfolio(self, portfolio_id: int) -> Portfolio:
         portfolio = await self.db.scalar(
             select(Portfolio).where(Portfolio.id == portfolio_id, Portfolio.deleted_at.is_(None))
@@ -88,8 +83,6 @@ class InvestorService:
         if not granted:
             raise ForbiddenException("You do not have access to this portfolio")
         return portfolio
-
-    # ── Quản lý quyền investor ────────────────────────────────────────────────
 
     @staticmethod
     def _grant_response(grant: PortfolioInvestor, user: User) -> InvestorGrantResponse:
@@ -171,8 +164,6 @@ class InvestorService:
         await self.db.flush()
         self._audit(actor, "REVOKE_INVESTOR", portfolio, user_id)
         await self.db.flush()
-
-    # ── Đọc số liệu ───────────────────────────────────────────────────────────
 
     async def _project_rows(self, portfolio_ids: list[int]):
         if not portfolio_ids:

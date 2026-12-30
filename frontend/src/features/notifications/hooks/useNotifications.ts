@@ -14,9 +14,7 @@ export const NOTIFICATION_KEYS = {
   unreadCount: ['notifications', 'unread-count'] as const,
 }
 
-/** Số lượng badge chưa đọc. Real-time push (useNotificationSocket) là đường
- * cập nhật chính; poll này giờ chỉ là lưới an toàn cho các khoảng mất kết nối
- * và tab chạy nền, nên interval dài hơn nhiều so với mức 30s cũ. */
+/** Số badge chưa đọc. Poll chỉ là lưới an toàn; cập nhật chính đi qua useNotificationSocket. */
 export function useUnreadCount() {
   return useQuery({
     queryKey: NOTIFICATION_KEYS.unreadCount,
@@ -26,9 +24,7 @@ export function useUnreadCount() {
   })
 }
 
-/** Mở một WebSocket cho kênh thông báo của người dùng hiện tại và giữ cache
- * số lượng chưa đọc + danh sách thông báo đồng bộ khi có push đến. Mount một
- * lần ở cấp shell của dashboard (xem (dashboard)/layout.tsx), không phải mỗi trang. */
+/** Mở WebSocket thông báo và giữ cache đồng bộ khi có push. Mount một lần ở layout dashboard. */
 export function useNotificationSocket() {
   const qc = useQueryClient()
   // Hook mount ở shell dashboard, có thể trước khi phiên được khôi phục từ cookie refresh; access
@@ -56,7 +52,6 @@ export function useNotificationSocket() {
   }, [qc, accessToken])
 }
 
-/** Danh sách thông báo phân trang */
 export function useNotifications(params?: {
   unread_only?: boolean
   page?: number
@@ -69,7 +64,6 @@ export function useNotifications(params?: {
   })
 }
 
-/** Đánh dấu một thông báo là đã đọc */
 export function useMarkRead() {
   const qc = useQueryClient()
   return useMutation({
@@ -80,7 +74,6 @@ export function useMarkRead() {
   })
 }
 
-/** Đánh dấu tất cả là đã đọc */
 export function useMarkAllRead() {
   const qc = useQueryClient()
   return useMutation({
@@ -91,7 +84,6 @@ export function useMarkAllRead() {
   })
 }
 
-/** Xóa thông báo */
 export function useDeleteNotification() {
   const qc = useQueryClient()
   return useMutation({

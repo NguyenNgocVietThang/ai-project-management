@@ -1,25 +1,5 @@
-"""Schema và hàm thuần cho hồ sơ yêu cầu (requirement brief).
-
-Cấu trúc cột `items` (JSON) là một dict có ĐÚNG bảy khóa cố định trong
-REQUIREMENT_ITEM_KEYS, mỗi giá trị có dạng:
-
-    {
-        "status": "clear" | "missing" | "assumed" | "skipped",
-        "value": str | null,
-        "source": "user" | "ai" | "ai_assumption_confirmed" | null,
-        "proposed_assumption": str | null
-    }
-
-Ý nghĩa nguồn:
-- user: người dùng nhập hoặc xác nhận trực tiếp.
-- ai: AI trích từ ý tưởng/câu trả lời của người dùng (chưa được người dùng xác nhận).
-- ai_assumption_confirmed: giả định do AI đề xuất và người dùng đã chấp nhận.
-
-Quy tắc ghi đè: mục đã được người dùng chốt (`clear` nguồn `user`, hoặc `assumed`
-nguồn `ai_assumption_confirmed`) KHÔNG bị cập nhật nguồn `ai` ghi đè; cập nhật đó bị
-bỏ qua và trả về trong danh sách `ignored` (không ném lỗi, để một lượt AI hợp lệ
-về các mục khác vẫn được áp).
-"""
+"""Schema và hàm thuần cho hồ sơ yêu cầu. Mục người dùng đã chốt không bị cập nhật nguồn `ai` ghi
+đè; cập nhật đó trả về trong `ignored`."""
 
 from collections.abc import Mapping, Sequence
 from datetime import datetime
@@ -194,12 +174,8 @@ def apply_item_updates(
     updates: Sequence[RequirementItemUpdate | Mapping[str, Any]],
     source: ItemSource,
 ) -> ItemUpdateResult:
-    """Áp danh sách cập nhật lên các mục, trả về bản mới (không sửa đầu vào).
-
-    Nguyên tử: mục lạ, trạng thái lạ, khóa lặp hoặc vi phạm quy tắc làm cả lô bị
-    từ chối bằng `ValueError` (ValidationError hoặc RequirementBriefUpdateError).
-    Cập nhật nguồn `ai` lên mục người dùng đã chốt bị bỏ qua và liệt kê ở `ignored`.
-    """
+    """Áp cập nhật lên các mục, trả về bản mới. Nguyên tử: một mục sai làm cả lô bị từ chối bằng
+    `ValueError`."""
     if source not in ITEM_SOURCES:
         raise RequirementBriefUpdateError(f"nguồn không hợp lệ: {source!r}")
     current = validate_items(items).model_copy(deep=True)
@@ -269,9 +245,6 @@ class RequirementBriefRead(BaseModel):
     pending_job_id: int | None = None
     created_at: datetime
     updated_at: datetime
-
-
-# ----- Schema request/response cho API hồ sơ yêu cầu (C3) -----
 
 
 class RequirementAnswerRequest(BaseModel):

@@ -1,10 +1,4 @@
-"""D3: API tài liệu SRS/BRD do AI sinh.
-
-- POST yêu cầu sinh: 202 kèm job_id; 200 khi hồ sơ còn thiếu (needs_clarification).
-- GET danh sách / chi tiết: mọi thành viên dự án.
-- GET download: proxy đọc tệp từ bucket private sau khi kiểm tra quyền dự án,
-  không lộ URL storage.
-"""
+"""D3: API tài liệu SRS/BRD do AI sinh."""
 
 from typing import Annotated
 from urllib.parse import quote

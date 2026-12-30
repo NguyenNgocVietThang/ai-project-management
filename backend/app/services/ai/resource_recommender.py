@@ -1,12 +1,4 @@
-"""SOP-AI-004 / SOP-RM-001: Goi y nhan su phu hop nhat cho mot Task.
-
-Chi mang tinh tham khao (advisory): module nay KHONG tao Assignment. No tra ve
-mot dict xep hang cac ung vien de PM tu xem xet va tu tao Assignment qua API
-assignment hien co. Phan tinh toan workload/luong/nghi phep la SQL/ORM thuan
-tuy, xac dinh (deterministic) - chi phan xep hang theo do phu hop ky nang la
-goi AI, vi Task khong co cot "required skills" tuong minh nen can suy luan
-ngu nghia tu ten + mo ta task.
-"""
+"""SOP-AI-004 / SOP-RM-001: Gợi ý nhân sự cho một Task. Chỉ tư vấn, KHÔNG tạo Assignment."""
 from datetime import date
 from typing import Any
 
@@ -25,7 +17,7 @@ from app.services.ai.xkiro_provider import XkiroProvider
 
 
 async def get_ai_provider() -> XkiroProvider:
-    """xKiro la provider AI duy nhat duoc ho tro (gop nhieu model mien phi sau 1 API key)."""
+    """xKiro là provider AI duy nhất được hỗ trợ."""
     return XkiroProvider()
 
 
@@ -58,10 +50,8 @@ prompt. Respond with a single JSON object and nothing else.'''
 
 
 async def _candidate_stats(db: AsyncSession, project_id: int, task: Task) -> list[dict[str, Any]]:
-    """Tinh cac chi so xac dinh (khong AI) cho tung thanh vien du an: ky nang,
-    luong/gio, tong gio dang phan bo tren cac assignment CHUA DONE, va co dang
-    nghi phep da duyet trong khung ngay cua task hay khong.
-    """
+    """Tính các chỉ số xác định (không AI) cho từng thành viên: kỹ năng, lương/giờ, giờ đang phân
+    bổ và nghỉ phép đã duyệt trong khung ngày của task."""
     member_ids = list(
         (
             await db.scalars(
@@ -124,9 +114,7 @@ async def _candidate_stats(db: AsyncSession, project_id: int, task: Task) -> lis
 
 
 def _candidate_payload(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Du lieu ung vien gui cho AI - khong wrap_user_input vi day la du lieu tin
-    cay (tu chinh truy van DB cua ta), chi phan text task moi la du lieu khong
-    tin cay."""
+    """Dữ liệu ứng viên lấy từ DB nên không cần rào; chỉ phần text của task là không tin cậy."""
     return [
         {
             "user_id": candidate["user_id"],
@@ -149,12 +137,7 @@ def _clamp_fit_score(value: Any) -> float:
 
 
 async def generate_resource_recommendation(task: Task, candidates: list[dict[str, Any]]) -> dict[str, Any]:
-    """Goi AI de xep hang cac ung vien, roi loc/chuan hoa response truoc khi tra ve.
-
-    Khong bao gio tin response cua model chi tham chieu dung nhung user_id da
-    gui - moi user_id la la (khong nam trong candidates) bi loai bo am tham,
-    tuong tu kieu loc phong ve cua `_persist_plan` trong app/workers/ai_tasks.py.
-    """
+    """Gọi AI xếp hạng ứng viên; loại mọi user_id không nằm trong candidates."""
     valid_ids = {candidate["user_id"] for candidate in candidates}
 
     task_text = f"{task.name}\n\n{task.description or ''}".strip()
@@ -194,8 +177,7 @@ async def generate_resource_recommendation(task: Task, candidates: list[dict[str
             }
         )
 
-    # Sap theo fit_score giam dan roi danh lai rank 1..N lien tuc - model co the
-    # bo sot mot vai candidate hoac phat rank khong theo thu tu/trung lap.
+    # Sắp theo fit_score giảm dần rồi đánh lại rank 1..N, vì model có thể bỏ sót hoặc trùng rank.
     filtered.sort(key=lambda entry: entry["fit_score"], reverse=True)
     for index, entry in enumerate(filtered, start=1):
         entry["rank"] = index
@@ -204,10 +186,8 @@ async def generate_resource_recommendation(task: Task, candidates: list[dict[str
 
 
 async def run_resource_recommendation(db: AsyncSession, task_id: int) -> dict[str, Any]:
-    """Diem vao chinh: nap Task, tinh chi so ung vien, goi AI, roi tra ve dict
-    da xac thuc gop kem thong tin tho cua tung ung vien - KHONG ghi gi vao DB,
-    ben goi (orchestrator) se tu luu qua AIOutput giong pattern generate_project_task.
-    """
+    """Điểm vào chính: nạp Task, tính chỉ số ứng viên, gọi AI và trả dict đã kiểm tra. KHÔNG ghi
+    gì vào DB."""
     task = await db.get(Task, task_id)
     if task is None:
         raise NotFoundException("Task not found")

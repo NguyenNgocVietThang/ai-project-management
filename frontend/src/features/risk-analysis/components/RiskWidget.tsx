@@ -29,11 +29,7 @@ function isRiskLevel(value: unknown): value is RiskLevel {
   return value === 'LOW' || value === 'MEDIUM' || value === 'HIGH' || value === 'CRITICAL'
 }
 
-/** Kết quả job AI generic (`result: Record<string, unknown>`) không tự mang kiểu
- * RiskReport — parse phòng thủ ở đây thay vì ép kiểu ẩu, vì shape thật phụ thuộc
- * vào endpoint /ai/risk-analysis (nằm ngoài phạm vi component này). Chấp nhận cả
- * hai cách đặt tên field ("risk_factors" thô từ AI lẫn "risk_factors_json" đã
- * lưu DB) để không vỡ theo bất kỳ lựa chọn nào của phía backend. */
+/** Parse phòng thủ RiskReport từ kết quả job; chấp nhận cả field thô của AI lẫn field đã lưu DB. */
 function parseRiskResult(result: Record<string, unknown> | null) {
   if (!result) return null
   const riskScoreRaw = result.risk_score

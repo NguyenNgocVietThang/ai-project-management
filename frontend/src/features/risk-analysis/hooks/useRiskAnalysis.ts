@@ -9,7 +9,6 @@ export const riskAnalysisJobKeys = {
   job: (jobId: string) => ['risk-analysis', 'jobs', jobId] as const,
 }
 
-/** Xếp hàng một lượt quét rủi ro (SOP-AI-005) cho project hiện tại. */
 export function useRequestRiskAnalysis() {
   const client = useQueryClient()
   return useMutation({

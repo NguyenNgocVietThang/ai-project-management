@@ -1,9 +1,4 @@
-"""Phân tích phòng thủ đầu ra của AI model (Phase D6).
-
-Các test này cố định hai thuộc tính quan trọng trước khi các AI endpoint được đấu nối:
-parser chấp nhận các lớp bọc mà model thực sự phát ra, và nó không bao giờ bịa ra một
-cấu trúc bằng cách ghép các mảnh không liên quan lại với nhau.
-"""
+"""Phân tích phòng thủ đầu ra của AI model (Phase D6)."""
 import pytest
 
 from app.services.ai.parsing import (

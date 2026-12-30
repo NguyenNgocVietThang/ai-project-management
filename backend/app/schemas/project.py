@@ -76,12 +76,7 @@ class ProjectUpdate(BaseModel):
 
     @model_validator(mode="after")
     def dates_are_ordered(self):
-        """Cung rang buoc nhu khi tao.
-
-        Chi Create co kiem tra nay, nen mot lan PATCH van dat duoc end_date truoc
-        start_date - va scheduling_service dung project.start_date lam moc neo cho
-        toan bo CPM, nen mot du an co ngay dao nguoc lam hong ca lich trinh.
-        """
+        """Áp cùng ràng buộc ngày như khi tạo."""
         if self.start_date and self.end_date and self.end_date < self.start_date:
             raise ValueError("End date must be on or after start date")
         return self

@@ -1,5 +1,5 @@
-// Hàm bố cục Gantt thuần: không phụ thuộc React/DOM để kiểm thử độc lập và để
-// component chỉ còn việc vẽ. Mọi phép tính ngày dùng UTC để không lệch múi giờ.
+// Hàm bố cục Gantt thuần: không phụ thuộc React/DOM để kiểm thử độc lập và để component chỉ còn
+// việc vẽ.
 import type { CPMResponse, CPMTask } from '@/types/cpm.types'
 
 export type GanttZoom = 'day' | 'week' | 'month'
@@ -27,7 +27,6 @@ export function fromDayNumber(dayNumber: number): string {
 }
 
 export interface GanttTick {
-  /** Ngày ISO của vạch. */
   date: string
   x: number
   /** Vạch chính (đầu tuần/đầu tháng/đầu năm tùy zoom) được vẽ đậm hơn. */
@@ -46,7 +45,6 @@ export interface GanttAxis {
 export interface GanttRow {
   task: CPMTask
   index: number
-  /** Tọa độ y của mép trên hàng. */
   y: number
   x: number
   width: number
@@ -111,13 +109,7 @@ function buildTicks(startDay: number, totalDays: number, pxPerDay: number, zoom:
   return ticks
 }
 
-/**
- * Dựng bố cục từ kết quả CPM.
- * - Trục chạy từ `anchor_date` tới `anchor_date + project_duration_days` (làm tròn lên,
- *   tối thiểu 1 ngày để trục không rỗng).
- * - Task có đủ ngày được xếp theo early_start rồi id; task thiếu ngày tách vào `unscheduled`.
- * - Mũi tên phụ thuộc chỉ nối giữa các task đã có hàng.
- */
+/** Dựng bố cục từ kết quả CPM. */
 export function computeGanttLayout(cpm: CPMResponse, zoom: GanttZoom): GanttLayout {
   const pxPerDay = PX_PER_DAY[zoom]
 

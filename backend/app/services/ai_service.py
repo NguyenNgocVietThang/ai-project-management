@@ -1,4 +1,4 @@
-"""AI requests and durable outbox are inserted in the request transaction."""
+"""Yêu cầu AI và outbox bền được ghi trong transaction của request."""
 import uuid
 from typing import Annotated
 
@@ -35,15 +35,8 @@ class AIService:
         return await self._queue(AIRequestType.PROJECT_GENERATE, {"prompt": prompt}, user, project_id=None, message="Project generation queued", request_key=request_key)
 
     async def request_project_generation_from_brief(self, brief_id: int, user: User, *, methodology: ProjectMethodology | None = None, request_key: str | None = None) -> AIJobResponse:
-        """C4: xếp hàng sinh dự án từ hồ sơ yêu cầu đã chốt (`ready`).
-
-        Chạy trong transaction của request, khóa hàng hồ sơ để hai yêu cầu đồng thời
-        không cùng tạo job. Lỗi:
-        - 404 `brief_not_found`: không có hoặc không thuộc người dùng.
-        - 409 `brief_not_ready`: hồ sơ còn `clarifying` hoặc đã `consumed`.
-        - 409 `brief_generation_pending`: đã có job sinh dự án chưa kết thúc.
-        - 429 `ai_quota_exceeded`: hết quota AI trong ngày.
-        """
+        """C4: xếp hàng sinh dự án từ hồ sơ đã chốt (`ready`). Khóa hàng hồ sơ để hai yêu cầu
+        đồng thời không cùng tạo job."""
         from app.services.ai.requirement_clarifier import TERMINAL_JOB_STATUSES, _quota_exhausted
         from app.services.requirement_brief_service import get_owned
 
@@ -134,7 +127,7 @@ class AIService:
             try:
                 visible.append(await self.get_job(request.id, user))
             except (ForbiddenException, NotFoundException):
-                # Membership and project deletion can change after completion.
+                # Tư cách thành viên và trạng thái xóa dự án có thể đổi sau khi job xong.
                 continue
         return visible
 

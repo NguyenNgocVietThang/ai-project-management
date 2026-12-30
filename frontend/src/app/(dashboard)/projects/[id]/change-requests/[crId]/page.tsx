@@ -8,7 +8,6 @@ import { useNumericParam } from '@/hooks/useNumericParam'
 import { ChangeRequestDetail } from '@/features/change-requests/components/ChangeRequestDetail'
 import { useChangeRequest } from '@/features/change-requests/hooks/useChangeRequests'
 
-/** Trang chi tiết CR — đích của thông báo in-app về duyệt CR. */
 export default function ChangeRequestDetailPage() {
   const projectId = useNumericParam()
   const crId = useNumericParam('crId')

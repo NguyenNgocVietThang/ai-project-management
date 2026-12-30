@@ -18,13 +18,7 @@ import { useNumericParam } from '@/hooks/useNumericParam'
 import { formatDate } from '@/lib/format'
 import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 
-/**
- * Timesheet của dự án và cảnh báo quá tải nhân sự.
- *
- * Backend đã phục vụ `/projects/{id}/worklogs` và `/resource-leveling/{id}` từ
- * đầu Phase 2, nhưng chưa có màn hình nào gọi tới — giờ đã ghi nhận chỉ nhập được
- * trong ngăn chi tiết của từng task, và không có cách nào xem tổng hợp.
- */
+/** Timesheet của dự án và cảnh báo quá tải nhân sự. */
 export default function TimesheetPage() {
   const getApiErrorMessage = useApiErrorMessage()
   const tw = useTranslations('workflowUi')
@@ -51,7 +45,6 @@ export default function TimesheetPage() {
     members.data?.find((member) => member.user.id === id)?.user.full_name ?? tw('userFallback', { id })
 
   if (worklogs.isLoading) {
-    // Khung xương đúng bố cục thật: bộ lọc, 3 chỉ số, bảng ghi nhận.
     return (
       <SkeletonRegion label={tw('loadingTimesheet')} className="space-y-6">
         <Skeleton className="h-7 w-40" />
@@ -70,7 +63,6 @@ export default function TimesheetPage() {
     <div className="space-y-6">
       <SectionHeader title={t('title')} description={t('subtitle')} className="mb-0" />
 
-      {/* ===== Thanh bộ lọc: thành viên và khoảng ngày ===== */}
       <Card className="grid gap-4 sm:grid-cols-3">
         <div>
           <Label htmlFor="timesheet-member">{t('member')}</Label>

@@ -1,8 +1,4 @@
-"""Quyết định bước duyệt CR (A2): service + endpoint trên SQLite thật.
-
-App test tự include router approvals với prefix /api/v1 (giống cách router.py mount
-change_requests), không phụ thuộc vào router.py.
-"""
+"""Quyết định bước duyệt CR (A2): service + endpoint trên SQLite thật."""
 from datetime import UTC, datetime
 
 import pytest
@@ -66,9 +62,6 @@ async def _statuses(session, cr_id):
         select(Approval).where(Approval.change_request_id == cr_id).order_by(Approval.step_order)
     )
     return [a.status for a in rows]
-
-
-# --- Service ---------------------------------------------------------------------
 
 
 @pytest.mark.asyncio
@@ -193,9 +186,6 @@ async def test_role_member_ids_includes_pm_id_and_excludes_admins(session, make_
         project_id=project.id, user_id=admin.id, role_id=seed_roles["PO"].id,
     ))
     assert await role_member_ids(session, project.id, "PO") == [users["PO"].id]
-
-
-# --- Endpoint --------------------------------------------------------------------
 
 
 @pytest_asyncio.fixture

@@ -27,7 +27,6 @@ import { cn } from '@/lib/utils'
 import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 import type { PortfolioUpdate } from '@/types/portfolio.types'
 
-/** Thanh tiến độ cao 8px, chiều rộng chuyển động mượt 500ms. */
 function ProgressBar({ value }: { value: number }) {
   const pct = Math.min(100, Math.max(0, value))
   return (
@@ -86,7 +85,6 @@ export default function PortfolioDetailPage() {
         <Metric icon={Gauge} label={tw('overallProgress')} value={`${Math.round(health.data.overall_progress)}%`} nested />
       </div>
       {health.data.projects.length > 0 && <Card flush className="mt-6 overflow-hidden shadow-none">
-        {/* Bảng tự cuộn ngang trong khung, trang không bị cuộn ngang */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-body-sm">
             <thead className="bg-muted/50 text-left text-caption text-muted-foreground">

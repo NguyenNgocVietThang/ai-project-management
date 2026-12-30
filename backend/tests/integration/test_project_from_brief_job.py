@@ -236,7 +236,7 @@ async def test_confirmed_methodology_reaches_prompt_output_and_project(
 
     user = await make_user(roles=[seed_roles["Admin"]])
     brief = await make_brief(session, user)
-    # A valid but contradictory model choice cannot replace the confirmed choice.
+    # Lựa chọn hợp lệ nhưng mâu thuẫn của model không được thay lựa chọn đã chốt.
     plan = {"name": "Confirmed project", "methodology": "hybrid" if methodology != "hybrid" else "agile",
             "phases": [
                 {"name": "Requirements", "tasks": [{"name": "Specify", "estimated_hours": 8}]},

@@ -234,9 +234,8 @@ async def test_repeated_apply_does_not_write_twice(engine, session, make_user, s
 
 @pytest.mark.asyncio
 async def test_http_contract(session, make_user, seed_roles, as_user, monkeypatch):
-    # Router đã được mount sẵn trong router.py. Không gắn lại vào `app` toàn cục: với
-    # FastAPI hiện tại `app.routes` không liệt kê route con nên guard cũ luôn thất bại và mỗi
-    # lần chạy làm trùng route, làm lệch OpenAPI của các test khác.
+    # Router đã mount trong router.py. Không gắn lại vào `app` toàn cục vì làm trùng route và lệch
+    # OpenAPI của test khác.
     use_provider(monkeypatch, GOOD)
     project, users, _ = await make_project(session, make_user, seed_roles)
     url = f"/api/v1/projects/{project.id}/process-model"

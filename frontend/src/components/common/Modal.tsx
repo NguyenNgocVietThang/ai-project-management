@@ -33,7 +33,7 @@ const activePanels = new Set<HTMLElement>()
 let originalBodyOverflow = ''
 
 function topPanel() {
-  // Retain the layer order until cleanup, even after React removes a portal's DOM.
+  // Giữ thứ tự lớp cho tới khi cleanup, kể cả sau khi React gỡ DOM của portal.
   return Array.from(activePanels).at(-1)
 }
 
@@ -122,9 +122,7 @@ export function Modal({ open, onClose, title, description, children, footer, cla
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex h-dvh items-center justify-center p-3 sm:p-4" role="presentation">
-      {/* Lớp phủ là div chứ không phải button: một button toàn màn hình nằm trong
-          tab order và được screen reader đọc lên như một điều khiển thật. Escape
-          và nút đóng ở trên đã là đường thoát cho người dùng bàn phím. */}
+      {/* Lớp phủ là div để không lọt vào tab order; bàn phím dùng Escape hoặc nút đóng. */}
       <div className="absolute inset-0 bg-slate-950/50" onClick={() => { if (topPanel() === panelRef.current) onClose() }} />
       <section
         ref={panelRef}

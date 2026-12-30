@@ -1,4 +1,4 @@
-"""Handlers for supported durable work. No Celery worker is required."""
+"""Handler cho các job bền; không cần Celery worker."""
 import hashlib
 from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs, urlsplit
@@ -69,7 +69,7 @@ async def run_email(ctx):
         else:
             await send_project_invitation_email(recipient, data["inviter_name"], data["project_name"], data["role_name"], data["link"], idempotency_key=ctx.job.dedupe_key)
     except Exception as exc:
-        # Adapter exception text/response may contain tokens or email addresses.
+        # Exception/phản hồi của adapter có thể chứa token hoặc địa chỉ email.
         from app.utils.email import EmailDeliveryError
         if isinstance(exc, EmailDeliveryError) and not exc.retryable:
             raise PermanentJobError("provider_rejected") from exc
@@ -83,10 +83,8 @@ PUSH_TITLE_MAX = 120
 
 
 def build_push_message(notification, device):
-    """Dựng push từ thông báo: tiêu đề gốc (cắt ngắn) + id để app mở đúng màn hình.
-
-    Cố ý KHÔNG gửi `Notification.message`: nội dung chi tiết lấy lại sau khi mở app.
-    """
+    """Dựng push từ thông báo. Cố ý KHÔNG gửi `Notification.message`: nội dung lấy lại sau khi mở
+    app."""
     from app.utils.push import PushMessage
 
     data = {
@@ -117,8 +115,8 @@ async def run_push(ctx):
         notification = await db.get(Notification, data["notification_id"])
         device = await db.get(DeviceToken, data["device_id"])
         user = await db.get(User, device.user_id) if device is not None else None
-        # Không còn gì để báo: thông báo đã xóa/đã đọc (xem trên web), thiết bị đã hủy,
-        # token đã chuyển sang người khác hoặc tài khoản bị vô hiệu. Coi là hoàn thành.
+        # Không còn gì để báo: thông báo đã xóa/đã đọc (xem trên web), thiết bị đã hủy, token đã
+        # chuyển sang người khác hoặc tài khoản bị vô hiệu.
         if (
             notification is None
             or device is None

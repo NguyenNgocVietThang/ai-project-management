@@ -17,7 +17,6 @@ type VerificationState =
   | { status: 'success'; message: string }
   | { status: 'error'; message: string; error?: unknown }
 
-/** Khung xương giữ chỗ cho ô biểu tượng, tiêu đề và mô tả trong lúc chờ. */
 function VerifyEmailSkeleton({ label }: { label: string }) {
   return (
     <SkeletonRegion label={label} className="flex flex-col items-center gap-6 text-center">

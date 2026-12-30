@@ -14,7 +14,6 @@ import { Label } from '@/components/common/Label'
 import { getPasswordStrength, passwordSchema } from '@/features/auth/auth.validation'
 import { useAuth } from '@/hooks/useAuth'
 
-// Màu thanh độ mạnh mật khẩu theo token ngữ nghĩa (chỉ số = strength.score).
 const STRENGTH_TONES = ['bg-muted', 'bg-destructive', 'bg-warning', 'bg-success'] as const
 
 const resetPasswordSchema = z

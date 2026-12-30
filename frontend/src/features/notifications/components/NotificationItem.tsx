@@ -74,10 +74,8 @@ export function NotificationItem({ notification, onMarkRead, onDelete }: Props) 
         unread && 'bg-accent/40'
       )}
     >
-      {/* Thanh chỉ báo chưa đọc ở mép trái */}
       {unread && <span className="absolute inset-y-0 left-0 w-1 rounded-r-full bg-primary" aria-hidden="true" />}
 
-      {/* Biểu tượng theo loại thông báo */}
       <span
         className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', TONE_CLASSES[meta.tone])}
         aria-hidden="true"
@@ -85,7 +83,6 @@ export function NotificationItem({ notification, onMarkRead, onDelete }: Props) 
         <Icon className="h-4 w-4" />
       </span>
 
-      {/* Nội dung */}
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <p

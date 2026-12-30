@@ -1419,7 +1419,7 @@ export interface paths {
         head?: never;
         /**
          * Change Project Member Role
-         * @description Doi vai tro cua mot thanh vien du an ma khong lam mat lich su tham gia.
+         * @description Đổi vai trò của một thành viên dự án mà không làm mất lịch sử tham gia.
          */
         patch: operations["change_project_member_role_api_v1_projects__project_id__members__user_id__patch"];
         trace?: never;
@@ -1727,7 +1727,7 @@ export interface paths {
         };
         /**
          * Get Wbs
-         * @description Cau truc WBS. Mac dinh khong kem task - xem WBSTree.
+         * @description Cấu trúc WBS, mặc định không kèm task (xem WBSTree).
          */
         get: operations["get_wbs_api_v1_projects__project_id__wbs_get"];
         put?: never;
@@ -2438,7 +2438,7 @@ export interface components {
     schemas: {
         /**
          * AIGenerateProjectFromBriefRequest
-         * @description The confirmed methodology is separate from the seven requirement items.
+         * @description Phương pháp đã chốt, tách khỏi bảy mục của hồ sơ yêu cầu.
          */
         AIGenerateProjectFromBriefRequest: {
             /** Brief Id */
@@ -2478,7 +2478,9 @@ export interface components {
             /** Project Id */
             project_id?: number | null;
             /** Result */
-            result?: Record<string, never> | null;
+            result?: {
+                [key: string]: unknown;
+            } | null;
             /** Status */
             status: string;
         };
@@ -2490,7 +2492,9 @@ export interface components {
         /** AIScheduleOptimizeRequest */
         AIScheduleOptimizeRequest: {
             /** Constraints */
-            constraints?: Record<string, never> | null;
+            constraints?: {
+                [key: string]: unknown;
+            } | null;
             /** Project Id */
             project_id: number;
         };
@@ -2783,9 +2787,13 @@ export interface components {
             /** Id */
             id: number;
             /** New Values */
-            new_values: Record<string, never> | null;
+            new_values: {
+                [key: string]: unknown;
+            } | null;
             /** Old Values */
-            old_values: Record<string, never> | null;
+            old_values: {
+                [key: string]: unknown;
+            } | null;
         };
         /** AuditLogResponse */
         AuditLogResponse: {
@@ -2807,9 +2815,13 @@ export interface components {
             /** Ip Address */
             ip_address?: string | null;
             /** New Values */
-            new_values?: Record<string, never> | null;
+            new_values?: {
+                [key: string]: unknown;
+            } | null;
             /** Old Values */
-            old_values?: Record<string, never> | null;
+            old_values?: {
+                [key: string]: unknown;
+            } | null;
             user?: components["schemas"]["AuditActorSummary"] | null;
             /** User Id */
             user_id?: number | null;
@@ -2825,11 +2837,17 @@ export interface components {
         Body_login_api_v1_auth_login_post: {
             /** Client Id */
             client_id?: string | null;
-            /** Client Secret */
+            /**
+             * Client Secret
+             * Format: password
+             */
             client_secret?: string | null;
             /** Grant Type */
             grant_type?: string | null;
-            /** Password */
+            /**
+             * Password
+             * Format: password
+             */
             password: string;
             /**
              * Scope
@@ -2846,10 +2864,7 @@ export interface components {
         };
         /** Body_upload_avatar_api_v1_users_me_avatar_post */
         Body_upload_avatar_api_v1_users_me_avatar_post: {
-            /**
-             * File
-             * Format: binary
-             */
+            /** File */
             file: string;
         };
         /** BudgetSummary */
@@ -3098,13 +3113,7 @@ export interface components {
             language: "vi" | "en";
         };
         /** DocumentGenerateResponse */
-        "DocumentGenerateResponse-Input": {
-            document: components["schemas"]["GeneratedDocumentResponse"];
-            /** Job Id */
-            job_id: number | null;
-        };
-        /** DocumentGenerateResponse */
-        "DocumentGenerateResponse-Output": {
+        DocumentGenerateResponse: {
             document: components["schemas"]["GeneratedDocumentResponse"];
             /** Job Id */
             job_id: number | null;
@@ -3119,11 +3128,17 @@ export interface components {
         /** EntityDiff */
         EntityDiff: {
             /** Added */
-            added: Record<string, never>[];
+            added: {
+                [key: string]: unknown;
+            }[];
             /** Changed */
-            changed: Record<string, never>[];
+            changed: {
+                [key: string]: unknown;
+            }[];
             /** Removed */
-            removed: Record<string, never>[];
+            removed: {
+                [key: string]: unknown;
+            }[];
             /** Truncated */
             truncated: boolean;
         };
@@ -3218,7 +3233,7 @@ export interface components {
         };
         /**
          * ImpactLevel
-         * @description Mức tác động của CR. Người tạo đề xuất, AI chỉ gợi ý, PM là người chốt.
+         * @description Mức tác động của CR.
          * @enum {string}
          */
         ImpactLevel: "MINOR" | "MODERATE" | "MAJOR";
@@ -3237,7 +3252,6 @@ export interface components {
              * Advisory
              * @default true
              * @constant
-             * @enum {boolean}
              */
             advisory: true;
             /** Affected Tasks Json */
@@ -3447,7 +3461,9 @@ export interface components {
             /** Project Id */
             project_id: number | null;
             /** Result */
-            result: Record<string, never> | null;
+            result: {
+                [key: string]: unknown;
+            } | null;
             /** Status */
             status: string;
             /**
@@ -4130,7 +4146,9 @@ export interface components {
             /** Language */
             language: string;
             /** Model */
-            model: Record<string, never>;
+            model: {
+                [key: string]: unknown;
+            };
             /** Project Id */
             project_id: number;
             /** Steps */
@@ -4459,7 +4477,9 @@ export interface components {
             /** Schema Version */
             schema_version: number | null;
             /** Snapshot */
-            snapshot?: Record<string, never> | null;
+            snapshot?: {
+                [key: string]: unknown;
+            } | null;
             /** Version Number */
             version_number: number;
         };
@@ -5334,6 +5354,10 @@ export interface components {
         };
         /** ValidationError */
         ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
             /** Location */
             loc: (string | number)[];
             /** Message */
@@ -5351,7 +5375,9 @@ export interface components {
             /** Project Id */
             project_id: number;
             /** Summary */
-            summary: Record<string, never>;
+            summary: {
+                [key: string]: unknown;
+            };
             target: components["schemas"]["ProjectVersionResponse"] | null;
             /** Target Is Current */
             target_is_current: boolean;
@@ -5360,12 +5386,7 @@ export interface components {
         };
         /**
          * WBSTree
-         * @description Cau truc phan ra cong viec cua mot du an.
-         *
-         *     Mac dinh tra ve cau truc kem so dem, KHONG kem task. Truoc day cay nay luon
-         *     mang theo moi task cua du an da serialize day du - va trang Tasks con goi song
-         *     song `/tasks?page_size=200`, nen no tai toan bo du an hai lan chi de dung vai
-         *     dropdown loc. Dat `include_tasks=true` khi thuc su can cay co task.
+         * @description Cấu trúc phân rã công việc của một dự án; chỉ kèm task khi `include_tasks=true`.
          */
         WBSTree: {
             /** Epics */
@@ -7215,7 +7236,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -8072,7 +8095,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DocumentGenerateResponse-Input"];
+                    "application/json": components["schemas"]["DocumentGenerateResponse"];
                 };
             };
             /** @description Successful Response */
@@ -8081,7 +8104,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DocumentGenerateResponse-Output"];
+                    "application/json": components["schemas"]["DocumentGenerateResponse"];
                 };
             };
             /** @description Validation Error */

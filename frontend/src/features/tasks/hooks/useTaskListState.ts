@@ -58,7 +58,7 @@ export function useTaskListState() {
   const debouncedSearch = useDebouncedValue(filters.search || '')
   const queryFilters = useMemo(() => ({ ...filters, search: debouncedSearch || undefined }), [filters, debouncedSearch])
   const navigate = (next: TaskListParams, nextView = view) => {
-    // Next.js integrates native history with useSearchParams, without scrolling or refetching the route.
+    // Next.js tích hợp history gốc với useSearchParams, không cuộn hay tải lại route.
     const url = new URL(window.location.href)
     url.search = writeTaskListState(url.searchParams, next, nextView).toString()
     window.history.pushState(null, '', `${url.pathname}${url.search}${url.hash}`)

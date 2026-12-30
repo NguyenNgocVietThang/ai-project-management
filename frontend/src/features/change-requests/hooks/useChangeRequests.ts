@@ -64,12 +64,7 @@ export function useSubmitChangeRequest() {
   })
 }
 
-/**
- * Kích hoạt SOP-AI-002 cho một change request. Gọi thẳng `/ai/impact-analysis`
- * qua `api` thay vì qua `ai.service.ts` — file đó do phiên điều phối
- * (orchestrator) chỉnh sửa song song ở một worktree khác, đụng vào sẽ gây
- * xung đột merge.
- */
+/** Kích hoạt SOP-AI-002 cho một change request. */
 export function useRunImpactAnalysis() {
   const client = useQueryClient()
   return useMutation({

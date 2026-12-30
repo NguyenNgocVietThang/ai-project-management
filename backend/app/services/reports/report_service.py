@@ -1,30 +1,6 @@
-"""X2: yêu cầu xuất báo cáo XLSX của dự án qua job bền `report.xlsx`.
-
-Luồng:
-- `request_xlsx_report` (trong transaction của request): kiểm tra quyền, chống trùng job đang
-  chạy cho cùng dự án + ngôn ngữ, rồi xếp job. Không commit (get_db commit sau request).
-- Handler `run_report_job`: đọc dữ liệu trong MỘT session (dùng lại hàm công khai của
-  SchedulingService/DashboardService để số liệu khớp API CPM/dashboard), dựng XLSX bằng
-  `render_project_xlsx`, lưu bucket private với key không đoán được
-  `reports/{project_id}/{uuid}.xlsx`, kết quả job là `{storage_key, file_size, filename, language}`.
-- `read_report_file`: endpoint tải proxy gọi sau khi kiểm tra thành viên dự án.
-
-Quyền xuất và tải: mọi thành viên đọc được task (PM/BA/PO/Member, cùng tập
-`TASK_READER_ROLES` với API CPM) và Admin hệ thống. Báo cáo chỉ chứa dữ liệu mà các vai
-trò này vốn đã xem được qua API, nên không hạn chế thêm.
-
-EVA (đơn vị: giờ công, không phải tiền) - tính đơn giản trên các task chưa lưu trữ:
-- BAC = tổng estimated_hours
-- EV  = tổng estimated_hours * progress / 100
-- AC  = tổng actual_hours
-- PV  = tổng estimated_hours * tỉ lệ thời gian kế hoạch đã trôi qua đến hôm nay, với tỉ lệ
-  = clamp((hôm nay - start_date + 1) / (due_date - start_date + 1), 0, 1) tính theo ngày
-  (task thiếu start_date hoặc due_date: tỉ lệ 1 nếu hôm nay > ngày còn lại, ngược lại 0;
-  thiếu cả hai: không đóng góp PV)
-- SV = EV - PV, CV = EV - AC, SPI = EV / PV (PV > 0), CPI = EV / AC (AC > 0),
-  EAC = BAC / CPI (CPI > 0)
-Nếu BAC = 0 (không task nào có ước tính) thì EVA = None (sheet ghi "Không có dữ liệu").
-"""
+"""X2: xuất báo cáo XLSX qua job bền `report.xlsx`. EVA tính theo giờ công, không phải tiền: EV =
+ước tính * tiến độ, PV = ước tính * tỉ lệ thời gian kế hoạch đã trôi qua; BAC = 0 thì không có
+EVA."""
 from __future__ import annotations
 
 import asyncio
@@ -83,10 +59,7 @@ def report_filename(project_id: int, language: str) -> str:
 
 
 async def request_xlsx_report(db, project_id: int, user: User, language: str = "vi") -> Job:
-    """Xếp job xuất XLSX; trả job đang chạy sẵn nếu cùng dự án + ngôn ngữ (chống trùng).
-
-    Ngoại lệ: BadRequest("invalid_language"), NotFound/Forbidden khi không phải thành viên.
-    """
+    """Xếp job xuất XLSX; trả job đang chạy sẵn nếu cùng dự án + ngôn ngữ (chống trùng)."""
     if language not in REPORT_LANGUAGES:
         raise BadRequestException("invalid_language")
     _require_reader(await get_project_context(db, project_id, user))
@@ -133,11 +106,6 @@ async def read_report_file(db, project_id: int, job_id: int, user: User, storage
     return data, report_filename(project_id, language)
 
 
-# ---------------------------------------------------------------------------
-# Thu thập dữ liệu
-# ---------------------------------------------------------------------------
-
-
 def compute_eva(tasks: list[Task], today: date) -> EVAData | None:
     """EVA theo giờ công; công thức ở docstring đầu module."""
     bac = ev = ac = pv = 0.0
@@ -169,7 +137,7 @@ def compute_eva(tasks: list[Task], today: date) -> EVAData | None:
 
 
 async def build_report_data(db, project_id: int, user: User, *, today: date | None = None) -> ProjectReportData:
-    """Dựng ProjectReportData. Ném Forbidden/NotFound/Unprocessable như API tương ứng."""
+    """Dựng ProjectReportData."""
     from app.services.dashboard_service import DashboardService
     from app.services.scheduling_service import SchedulingService
 
@@ -254,11 +222,6 @@ async def build_report_data(db, project_id: int, user: User, *, today: date | No
         eva=compute_eva(tasks, today),
         burndown=[BurndownRow.from_dashboard_point(point) for point in stats.burndown],
     )
-
-
-# ---------------------------------------------------------------------------
-# Job bền
-# ---------------------------------------------------------------------------
 
 
 async def run_report_job(ctx) -> JobResult:

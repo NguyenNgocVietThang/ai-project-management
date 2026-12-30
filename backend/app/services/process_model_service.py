@@ -1,22 +1,5 @@
-"""B2: yêu cầu sinh quy trình nghiệp vụ (BPMN rút gọn) và lưu kết quả job AI bền.
-
-Luồng:
-1. `request_process_model` (trong transaction của request, không commit): kiểm tra vai trò
-   PM/BA/PO (hoặc admin), hồ sơ yêu cầu của dự án, dữ liệu đủ để vẽ, job đang chờ và quota;
-   rồi tạo AIRequest `BPMN_GENERATE` + Job `ai.bpmn_generate`.
-2. Worker (`durable_jobs.run_ai`) gọi `run_process_generation` NGOÀI transaction: dựng prompt
-   từ hồ sơ + tóm tắt dự án, gọi provider một lần, kiểm tra chặt bằng `ProcessModel`.
-   Sai schema => `PermanentJobError("invalid_provider_response")`, không ghi gì.
-3. `persist_process_model` chạy trong transaction có fence của job: idempotent theo
-   `ai_request_id` (unique), tạo phiên bản mới cho dự án.
-
-Thiếu dữ liệu (không gọi AI, không xếp job):
-- dự án không có hồ sơ: `needs_clarification`, missing_items = ["no_brief"];
-- mục chặn ở trạng thái `missing`: `needs_clarification`, hồ sơ `ready`/`consumed` được đưa
-  về `clarifying` để mở lại vòng hỏi (như D2);
-- mục chặn chỉ ở trạng thái `skipped`: `needs_clarification` với `skipped_items`, KHÔNG mở
-  lại hồ sơ (người dùng chủ động bỏ qua; họ phải tự bổ sung mục đó).
-"""
+"""B2: sinh quy trình nghiệp vụ (BPMN rút gọn) qua job AI bền. Gọi provider NGOÀI transaction;
+lưu kết quả idempotent theo `ai_request_id`."""
 
 from __future__ import annotations
 
@@ -72,11 +55,7 @@ async def find_project_brief(db, project_id: int) -> RequirementBrief | None:
 
 
 async def _pending_request(db, project_id: int) -> bool:
-    """Có yêu cầu BPMN chưa kết thúc cho dự án hay không.
-
-    Trạng thái AIRequest được `mirror_ai_status` đồng bộ theo mỗi chuyển trạng thái job,
-    nên PENDING/PROCESSING nghĩa là job còn sống.
-    """
+    """Có yêu cầu BPMN chưa kết thúc cho dự án hay không."""
     found = await db.scalar(
         select(AIRequest.id).where(
             AIRequest.project_id == project_id,
@@ -95,14 +74,7 @@ async def _lock_project(db, project_id: int) -> Project | None:
 
 
 async def request_process_model(db, project_id: int, user: User, language: str = "vi") -> ProcessRequestOutcome:
-    """Yêu cầu sinh quy trình trong transaction của bên gọi (không commit).
-
-    Ngoại lệ:
-    - BadRequestException("invalid_language")
-    - NotFound/Forbidden: không phải thành viên, hoặc vai trò không thuộc PM/BA/PO.
-    - ConflictException("process_generation_pending"): đang có job sinh quy trình.
-    - TooManyRequestsException("ai_quota_exceeded"): hết quota AI trong ngày.
-    """
+    """Yêu cầu sinh quy trình trong transaction của bên gọi (không commit)."""
     from app.services.ai.process_modeler import insufficient_items
     from app.services.ai.requirement_clarifier import _quota_exhausted
     from app.services.job_service import enqueue
@@ -146,11 +118,6 @@ async def request_process_model(db, project_id: int, user: User, language: str =
     )
     await db.flush()
     return ProcessRequestOutcome(status="queued", job_id=job.id, ai_request_id=request.id)
-
-
-# ---------------------------------------------------------------------------
-# Job AI bền (gọi từ durable_jobs.run_ai)
-# ---------------------------------------------------------------------------
 
 
 async def _authorize_roles(db, request: AIRequest) -> User:
@@ -227,16 +194,8 @@ async def persist_process_model(
     return record
 
 
-# ---------------------------------------------------------------------------
-# Đọc
-# ---------------------------------------------------------------------------
-
-
 async def get_latest_process_model(db, project_id: int) -> ProcessModelRecord | None:
-    """Bản ghi quy trình mới nhất của dự án, KHÔNG kiểm tra quyền.
-
-    Dành cho mã nội bộ đã kiểm tra quyền (ví dụ B4 chèn PNG vào DOCX trong job tài liệu).
-    """
+    """Bản ghi quy trình mới nhất của dự án, KHÔNG kiểm tra quyền."""
     return await db.scalar(
         select(ProcessModelRecord)
         .where(ProcessModelRecord.project_id == project_id)

@@ -1,23 +1,6 @@
-"""Cookie phiên đăng nhập do server đặt.
-
-Trước đây frontend giữ CẢ access token lẫn refresh token trong `localStorage` và
-sao access token vào một cookie mà JavaScript đọc được. Bất kỳ lỗ hổng XSS nào
-cũng lấy được refresh token, tức là chiếm phiên kéo dài nhiều ngày chứ không phải
-vài phút. Ba cookie ở đây chuyển phần nhạy cảm sang chỗ mà script không với tới:
-
-  refresh  — httpOnly, bó path vào chính route auth. Là thứ duy nhất cho phép
-             kéo dài phiên, nên cũng là thứ duy nhất đáng để đánh cắp.
-  media    — httpOnly, bó path vào route user. Trình duyệt tự gửi nó cho
-             `<img src>` của avatar, thứ không thể mang header Authorization.
-             XSS không đọc được, và nó không đi kèm bất kỳ request nào khác.
-  session  — KHÔNG phải credential và không chứa gì bí mật. Chỉ là một lá cờ để
-             Next.js Edge Middleware biết có nên hiển thị trang đăng nhập hay
-             không; server không bao giờ tin nó. Nó tồn tại vì middleware chạy ở
-             origin của frontend và không đọc được cookie do API đặt.
-
-`secure` bám theo APP_ENV thay vì theo scheme quan sát được: sau một reverse proxy
-kết thúc TLS, ứng dụng thấy http và sẽ tự hạ cấp chính nó nếu suy từ scheme.
-"""
+"""Cookie phiên do server đặt. refresh/media là httpOnly, path bó hẹp; session chỉ là cờ cho
+middleware, không phải credential. `secure` theo APP_ENV vì sau proxy TLS ứng dụng chỉ thấy
+http."""
 from typing import Any
 
 from fastapi import Request, Response
@@ -83,21 +66,11 @@ def clear_session_cookies(response: Response) -> None:
 
 
 def read_refresh_token(request: Request, fallback: str | None = None) -> str | None:
-    """Refresh token của người gọi: ưu tiên cookie, sau đó tới body.
-
-    Body vẫn được chấp nhận cho các client không phải trình duyệt (script, ứng dụng
-    di động) vốn không có kho cookie. Trình duyệt thì không bao giờ đi đường đó nữa.
-    """
+    """Refresh token của người gọi: ưu tiên cookie, sau đó tới body."""
     return request.cookies.get(REFRESH_COOKIE_NAME) or fallback
 
 
 def is_mobile_client(request: Request) -> bool:
-    """Request có khai báo là app di động (`X-Client: android`) hay không.
-
-    Header này do client tự khai nên KHÔNG phải ranh giới tin cậy. Nó chỉ chọn hình thức
-    trả token; quyền lấy token vẫn do credential quyết định (mật khẩu, mã OAuth dùng một
-    lần, hoặc refresh token nằm trong body). Riêng /auth/refresh: refresh token đến từ
-    cookie httpOnly thì không bao giờ được trả ra body — nếu không, một XSS tự gắn header
-    sẽ lấy được đúng thứ mà cookie httpOnly sinh ra để che giấu.
-    """
+    """Request có khai báo là app di động hay không. Header này KHÔNG phải ranh giới tin cậy:
+    refresh token đến từ cookie không bao giờ được trả ra body."""
     return request.headers.get(CLIENT_HEADER, "").strip().lower() in MOBILE_CLIENTS

@@ -17,7 +17,7 @@ async def test_schedule_vietnam_time_and_limited_catchup(session):
     await enqueue_due_schedules(session, now=datetime(2026, 10, 8, 8, 40, tzinfo=tz))
     await enqueue_due_schedules(session, now=datetime(2026, 10, 8, 9, 0, tzinfo=tz))
     assert await session.scalar(select(func.count()).select_from(Job)) == 2
-    # Late wakeup does not enqueue yesterday or old reminders.
+    # Thức dậy muộn không xếp hàng nhắc nhở của hôm qua hoặc đã cũ.
     assert await enqueue_due_schedules(session, now=datetime(2026, 10, 9, 23, 0, tzinfo=tz)) == []
     assert await session.scalar(select(func.count()).select_from(Job)) == 2
 

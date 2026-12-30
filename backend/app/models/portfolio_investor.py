@@ -1,8 +1,4 @@
-"""Quyền xem chỉ đọc của nhà đầu tư trên một portfolio.
-
-Một dòng nghĩa là user (role Investor) được xem số liệu tổng hợp của portfolio đó
-qua /investor. `created_at` của Base chính là thời điểm cấp quyền.
-"""
+"""Quyền xem chỉ đọc của nhà đầu tư trên một portfolio."""
 from sqlalchemy import ForeignKey, Index, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 

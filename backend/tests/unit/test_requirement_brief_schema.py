@@ -37,9 +37,6 @@ EXPECTED_KEYS = (
 )
 
 
-# ─── Danh sách mục cố định ─────────────────────────────────────────────────────
-
-
 def test_item_keys_are_stable_and_ordered():
     assert REQUIREMENT_ITEM_KEYS == EXPECTED_KEYS
 
@@ -106,9 +103,6 @@ def test_unknown_item_field_is_rejected():
 def test_inconsistent_item_is_rejected(item):
     with pytest.raises(ValidationError):
         RequirementItem.model_validate(item)
-
-
-# ─── apply_item_updates ────────────────────────────────────────────────────────
 
 
 def test_unknown_key_in_updates_rejects_whole_batch():
@@ -265,9 +259,6 @@ def test_user_skip_marks_item_skipped_and_drops_value():
     ]
 
 
-# ─── Lịch sử hỏi đáp và schema API ─────────────────────────────────────────────
-
-
 def test_qa_history_validation():
     now = datetime.now(UTC)
     entries = validate_qa_history(
@@ -286,9 +277,6 @@ def test_create_schema_strips_and_rejects_blank_idea():
     assert RequirementBriefCreate(idea="  App bán vé  ").idea == "App bán vé"
     with pytest.raises(ValidationError):
         RequirementBriefCreate(idea="   ")
-
-
-# ─── Model và migration ────────────────────────────────────────────────────────
 
 
 async def test_model_round_trip_and_read_schema(session, make_user):

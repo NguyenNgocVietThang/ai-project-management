@@ -6,10 +6,8 @@ from app.core.ws_manager import ConnectionManager
 
 
 class FakeWebSocket:
-    """Vật thay thế cho một Starlette WebSocket. Cố ý KHÔNG dùng SimpleNamespace:
-    SimpleNamespace định nghĩa __eq__ mà không có __hash__, khiến các instance
-    không hashable — nhưng ConnectionManager lưu các kết nối trong một set(), giống
-    như các đối tượng WebSocket thật (vốn dùng hashing theo identity mặc định)."""
+    """Vật thay thế cho WebSocket. KHÔNG dùng SimpleNamespace vì nó không hashable, trong khi
+    ConnectionManager lưu kết nối trong set()."""
 
     def __init__(self, *, send_fails: bool = False):
         self.accept = AsyncMock()

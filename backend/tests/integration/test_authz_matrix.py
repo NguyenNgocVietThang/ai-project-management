@@ -1,9 +1,4 @@
-"""Kiem tra phan quyen o tang HTTP that.
-
-Toan bo bo test truoc day mock o tang service, nen KHONG co test nao chung minh
-mot route thuc su tra 403. Cac dependency phan quyen co the bi go bo ma bo test
-van xanh.
-"""
+"""Kiểm tra phân quyền ở tầng HTTP thật."""
 import pytest
 from sqlalchemy import insert
 
@@ -13,7 +8,7 @@ from app.models.project import Project
 
 @pytest.fixture
 async def project(session, make_user, seed_roles):
-    """Mot du an co PM, mot Member, mot Customer va mot nguoi ngoai."""
+    """Một dự án có PM, một Member, một Customer và một người ngoài."""
     pm = await make_user(email="pm@example.com", username="pm")
     member = await make_user(email="member@example.com", username="member")
     customer = await make_user(email="customer@example.com", username="customer")
@@ -55,7 +50,7 @@ async def test_a_member_can_read_project_tasks(as_user, project):
 
 @pytest.mark.asyncio
 async def test_the_customer_role_cannot_read_the_work_breakdown_of_tasks(as_user, project):
-    """Customer nhin thay du an nhung khong thay phan ra cong viec ben trong."""
+    """Customer nhìn thấy dự án nhưng không thấy phân rã công việc bên trong."""
     async with as_user(project["customer"]) as client:
         response = await client.get(f"/api/v1/projects/{project['project'].id}/tasks")
     assert response.status_code == 403
@@ -63,7 +58,7 @@ async def test_the_customer_role_cannot_read_the_work_breakdown_of_tasks(as_user
 
 @pytest.mark.asyncio
 async def test_the_customer_role_cannot_read_the_dependency_graph_either(as_user, project):
-    """Do thi phu thuoc mang theo ten task - la mot duong khac toi cung thong tin."""
+    """Đồ thị phụ thuộc mang theo tên task, là một đường khác tới cùng thông tin."""
     async with as_user(project["customer"]) as client:
         response = await client.get(
             f"/api/v1/projects/{project['project'].id}/dependencies"
@@ -93,8 +88,7 @@ async def test_the_pm_can_create_tasks(as_user, project):
 
 @pytest.mark.asyncio
 async def test_an_unverified_account_cannot_write(as_user, session, project, seed_roles):
-    """CurrentVerifiedUser chi duoc dung o 2/40+ route truoc day, nen luong xac
-    minh email gan nhu chi mang tinh trang tri."""
+    """Các route ghi phải yêu cầu email đã xác minh (CurrentVerifiedUser)."""
     unverified = project["pm"]
     unverified.email_verified = False
     await session.flush()
@@ -110,7 +104,7 @@ async def test_an_unverified_account_cannot_write(as_user, session, project, see
 
 @pytest.mark.asyncio
 async def test_an_unverified_account_can_still_read(as_user, session, project):
-    """Chan luon ca doc se khien nguoi dung khong the tim thay nut gui lai email."""
+    """Chặn cả đọc sẽ khiến người dùng không tìm thấy nút gửi lại email."""
     reader = project["member"]
     reader.email_verified = False
     await session.flush()

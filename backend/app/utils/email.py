@@ -17,7 +17,7 @@ _templates = Environment(
 
 
 class EmailDeliveryError(RuntimeError):
-    """Safe to persist in job failures; excludes provider response bodies."""
+    """An toàn để lưu cùng job lỗi; không chứa nội dung phản hồi của provider."""
 
     def __init__(self, message: str, *, retryable: bool = False):
         super().__init__(message)
@@ -48,8 +48,8 @@ async def _send(message: MessageSchema, template_name: str, idempotency_key: str
         "subject": message.subject,
         "html": _templates.get_template(template_name).render(**message.template_body),
     }
-    # Legacy callers have no outbox ID. Durable jobs should supply a stable ID
-    # for each delivery; the fallback digest contains no readable personal data.
+    # Bên gọi cũ không có outbox ID. Job bền nên truyền ID ổn định cho mỗi lần gửi; digest dự
+    # phòng không chứa dữ liệu cá nhân đọc được.
     key = (
         idempotency_key
         if idempotency_key is not None

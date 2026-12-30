@@ -1,13 +1,4 @@
-"""D2: AI viết nội dung tài liệu SRS/BRD theo từng nhóm mục của mẫu.
-
-Mỗi nhóm (2-4 mục) là MỘT lượt gọi provider để output nằm trong giới hạn token.
-Prompt chỉ chứa dữ liệu hồ sơ (mục clear/assumed; assumed ghi rõ là giả định) và
-tóm tắt dữ liệu dự án có giới hạn (phase, task, đường găng, CR đã duyệt). Output là
-JSON chặt: ``{"sections": {key: nội dung}}``. Khi kiểm tra:
-- key không thuộc mẫu, hoặc thuộc mẫu nhưng ngoài nhóm => bị loại, ghi cảnh báo;
-- sai kiểu theo loại mục => ``AIResponseError`` (lỗi provider, không lưu gì).
-Mô-đun không ghi CSDL; việc lưu nguyên tử do ``document_service`` đảm nhiệm.
-"""
+"""D2: AI viết nội dung tài liệu SRS/BRD theo từng nhóm mục của mẫu."""
 
 from __future__ import annotations
 
@@ -54,10 +45,7 @@ _KIND_SHAPES = {
 
 
 def plan_section_groups(template: DocumentTemplate) -> list[list[str]]:
-    """Chia các mục nhận nội dung AI thành nhóm theo thứ tự mẫu.
-
-    Mỗi nhóm tối đa ``MAX_SECTIONS_PER_GROUP`` mục và ``MAX_HEAVY_PER_GROUP`` mục bảng.
-    """
+    """Chia các mục nhận nội dung AI thành nhóm theo thứ tự mẫu."""
     groups: list[list[str]] = []
     current: list[str] = []
     heavy = 0
@@ -84,11 +72,7 @@ def _cut(text: Any, limit: int) -> str | None:
 
 
 def build_brief_context(brief) -> dict[str, Any]:
-    """Ảnh chụp hồ sơ cho prompt: chỉ mục clear/assumed có giá trị.
-
-    Mục missing/skipped chỉ nêu tên (để AI biết không có thông tin), KHÔNG kèm đề xuất
-    giả định chưa được người dùng chấp nhận.
-    """
+    """Ảnh chụp hồ sơ cho prompt: chỉ mục clear/assumed có giá trị; missing/skipped chỉ nêu tên."""
     if brief is None:
         return {"idea": None, "requirements": {}, "assumptions": {}, "unspecified_items": list(REQUIREMENT_ITEM_KEYS)}
     items = validate_items(brief.items)
@@ -124,10 +108,7 @@ BRIEF_ITEM_LABELS: dict[str, tuple[str, str]] = {
 
 
 def build_assumption_items(brief, language: str = "vi") -> list[dict[str, str]]:
-    """Danh sách cho mục "Giả định và vấn đề mở", sinh từ hồ sơ (KHÔNG từ AI).
-
-    Mục assumed là giả định, mục skipped là vấn đề mở (người dùng chủ động bỏ qua).
-    """
+    """Danh sách cho mục "Giả định và vấn đề mở", sinh từ hồ sơ (KHÔNG từ AI)."""
     if brief is None:
         return []
     items = validate_items(brief.items)
@@ -254,10 +235,8 @@ def build_user_prompt(
 def parse_group_response(
     template: DocumentTemplate, group: Sequence[str], raw: Any
 ) -> tuple[dict[str, Any], list[str]]:
-    """Kiểm tra output của một nhóm; trả (nội dung đã chuẩn hóa, cảnh báo).
-
-    Mục ngoài mẫu hoặc ngoài nhóm bị loại (cảnh báo). Sai kiểu => ``AIResponseError``.
-    """
+    """Kiểm tra output của một nhóm; trả (nội dung, cảnh báo). Mục lạ bị loại, sai kiểu ném
+    ``AIResponseError``."""
     if not isinstance(raw, Mapping) or set(raw) != {"sections"} or not isinstance(raw["sections"], Mapping):
         raise AIResponseError("Document response must be {'sections': {...}}")
     warnings: list[str] = []

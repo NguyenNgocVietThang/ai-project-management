@@ -29,7 +29,6 @@ export default function ResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        // Khung xương giữ chỗ cho tiêu đề và form trong lúc đọc tham số URL.
         <SkeletonRegion label={tAccount('loadingResetLink')} className="space-y-6">
           <div className="space-y-2">
             <Skeleton className="h-8 w-2/3" />

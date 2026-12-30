@@ -1,16 +1,4 @@
-"""Fixture dùng chung cho toàn bộ bộ test.
-
-Trước file này, `tests/integration/` chỉ có một `__init__.py` rỗng và không có
-conftest nào tồn tại — nghĩa là mọi test đều mock ở tầng service, và KHÔNG có test
-nào từng thực thi tầng endpoint: không dependency injection, không mã trạng thái,
-không response model. Hệ quả là không có gì chứng minh một route thực sự trả 403
-cho vai trò sai; các dependency phân quyền có thể bị gỡ bỏ mà cả bộ test vẫn xanh.
-
-DB là SQLite trong bộ nhớ. Nó không thay thế được Postgres cho những thứ đặc thù
-dialect (index GIN, containment JSONB — xem test_schema_and_query_shape.py cho
-phần đó), nhưng nó thực thi thật ma trận phân quyền, hình dạng route và các
-ràng buộc, mà không cần một server đang chạy.
-"""
+"""Fixture dùng chung cho toàn bộ bộ test. DB là SQLite trong bộ nhớ."""
 import asyncio
 from collections.abc import AsyncIterator
 
@@ -40,13 +28,7 @@ def event_loop():
 
 @pytest.fixture(autouse=True)
 def _disable_rate_limiting():
-    """Tắt rate limit theo TỪNG test, rồi khôi phục.
-
-    `test_auth_password_recovery.py` từng đặt `limiter.enabled = False` ở cấp
-    module. Việc đó rò rỉ ra toàn bộ phiên pytest: mọi test rate-limit chạy sau nó
-    đều pass giả, vì limiter đã bị tắt vĩnh viễn. Fixture có phạm vi rõ ràng làm
-    cho việc tắt này là cục bộ và có thể đảo ngược.
-    """
+    """Tắt rate limit theo TỪNG test rồi khôi phục, để không rò rỉ sang test khác."""
     previous = limiter.enabled
     limiter.enabled = False
     yield
@@ -94,7 +76,7 @@ async def seed_roles(session: AsyncSession) -> dict[str, Role]:
 
 @pytest_asyncio.fixture
 async def make_user(session: AsyncSession):
-    """Tạo một user đã lưu. `verified=False` để kiểm tra cổng email verification."""
+    """Tạo một user đã lưu."""
     counter = {"n": 0}
 
     async def factory(
@@ -146,12 +128,8 @@ async def client(session: AsyncSession) -> AsyncIterator[AsyncClient]:
 
 @pytest_asyncio.fixture
 async def as_user(session: AsyncSession):
-    """Trả về một client đã xác thực với tư cách `user` đã cho.
-
-    Ghi đè chính dependency xác thực chứ không ký một JWT thật: bài test ở đây nói
-    về PHÂN QUYỀN (vai trò nào được làm gì), và việc xác thực đã có bộ unit test
-    riêng. Ghi đè giữ cho mục tiêu của test được rõ ràng.
-    """
+    """Client đã xác thực với tư cách `user`; ghi đè dependency xác thực vì test ở đây nói về
+    PHÂN QUYỀN."""
 
     async def override_db():
         yield session

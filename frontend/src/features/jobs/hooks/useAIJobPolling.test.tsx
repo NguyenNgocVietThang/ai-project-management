@@ -38,7 +38,7 @@ describe('AI polling execution', () => {
   })
 })
 
-// Restored sessions must recover durable work through owner-authorized GET only.
+// Phiên được khôi phục chỉ lấy lại job bền qua GET đã xác thực chủ sở hữu.
 vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }))
 vi.mock('@/i18n/useApiErrorMessage', () => ({ useApiErrorMessage: () => () => 'error' }))
 vi.mock('@/services/auth.service', () => ({ authService: { me: vi.fn() } }))

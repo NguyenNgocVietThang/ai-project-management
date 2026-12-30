@@ -299,11 +299,7 @@ UserServiceDep = Annotated[UserService, Depends(get_user_service)]
 
 
 def _mask_email(email: str) -> str:
-    """"nguyen.van.a@company.com" -> "ng***@company.com".
-
-    Giữ đủ để chủ tài khoản nhận ra chính mình và để phân biệt hai người trùng tên,
-    nhưng không đủ để gửi thư tới.
-    """
+    """"nguyen.van.a@company.com" -> "ng***@company.com"."""
     local, _, domain = (email or "").partition("@")
     if not domain:
         return "***"

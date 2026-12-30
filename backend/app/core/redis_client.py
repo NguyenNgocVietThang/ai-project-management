@@ -1,7 +1,5 @@
-"""Redis client async, khởi tạo lazy, dùng chung toàn tiến trình — được chia sẻ bởi
-cầu nối pub/sub của ws_manager.py. Dùng REDIS_URL đa dụng (db 0), khác với
-các URL broker/result-backend của Celery (db 1/2) được cấu hình trong celery_app.py.
-"""
+"""Redis client async, khởi tạo lazy, dùng chung toàn tiến trình — được chia sẻ bởi cầu nối
+pub/sub của ws_manager.py."""
 from redis.asyncio import Redis
 
 from app.core.config import settings
@@ -28,13 +26,8 @@ def get_redis() -> Redis:
 
 
 def get_redis_pubsub() -> Redis:
-    """Client riêng cho `pubsub.listen()` trong ws_manager.py.
-
-    Không được dùng chung client với get_redis(): socket của listen() cố ý
-    block vô thời hạn chờ message mới, nên OPERATION_TIMEOUT_SECONDS (2s) ở
-    trên sẽ trip TimeoutError giả mỗi khi kênh im lặng quá 2 giây, dù kết nối
-    vẫn khoẻ mạnh — gây reconnect loop liên tục.
-    """
+    """Client riêng cho `pubsub.listen()`: socket này block vô thời hạn nên không dùng chung
+    timeout 2s của get_redis()."""
     global _redis_pubsub
     if _redis_pubsub is None:
         _redis_pubsub = Redis.from_url(

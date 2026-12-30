@@ -1,4 +1,4 @@
-"""Canh bao qua tai nhan su - 388 dong truoc day chi co dung mot bai test."""
+"""Cảnh báo quá tải nhân sự."""
 from datetime import date, timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -48,7 +48,7 @@ async def test_more_hours_than_a_day_holds_is_flagged():
 
 @pytest.mark.asyncio
 async def test_hours_are_spread_across_the_assignment_window():
-    """40 gio trai deu tren 10 ngay la 4 gio moi ngay, khong phai qua tai."""
+    """40 giờ trải đều trên 10 ngày là 4 giờ mỗi ngày, không phải quá tải."""
     start = date(2026, 3, 2)
     end = start + timedelta(days=9)
     service = _service([_assignment(40.0, start, end)])
@@ -58,7 +58,7 @@ async def test_hours_are_spread_across_the_assignment_window():
 
 @pytest.mark.asyncio
 async def test_concurrent_assignments_add_up():
-    """Moi assignment rieng le deu on; van de nam o cho chung chong len nhau."""
+    """Mỗi assignment riêng lẻ đều ổn; vấn đề nằm ở chỗ chúng chồng lên nhau."""
     day = date(2026, 3, 2)
     half = settings.MAX_DAILY_WORK_HOURS * 0.75
     service = _service([_assignment(half, day, day, 1), _assignment(half, day, day, 2)])
@@ -82,7 +82,7 @@ async def test_work_assigned_during_approved_leave_is_flagged():
 
 @pytest.mark.asyncio
 async def test_leave_takes_precedence_over_overload():
-    """Mot ngay chi sinh mot canh bao; 'dang nghi phep' la ly do co ich hon."""
+    """Một ngày chỉ sinh một cảnh báo; 'đang nghỉ phép' là lý do có ích hơn."""
     day = date(2026, 3, 2)
     leave = SimpleNamespace(start_date=day, end_date=day)
     service = _service(

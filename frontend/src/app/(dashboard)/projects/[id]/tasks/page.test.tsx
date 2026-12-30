@@ -29,7 +29,7 @@ vi.mock('@/features/tasks/hooks/useTasks', () => ({
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/projects/2/tasks')
-  // Mirror Next's documented native-history integration with useSearchParams.
+  // Mô phỏng cách Next tích hợp history gốc với useSearchParams.
   const push = window.history.pushState.bind(window.history)
   vi.spyOn(window.history, 'pushState').mockImplementation((data, unused, url) => { push(data, unused, url); window.dispatchEvent(new PopStateEvent('popstate')) })
   vi.spyOn(window, 'matchMedia').mockImplementation(query => ({ matches: query.includes('max-width'), media: query, onchange: null, addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn() }))
@@ -130,7 +130,7 @@ describe('task list interactions', () => {
     mocks.loading = true
     await user.type(screen.getByRole('searchbox'), 'uncached-empty-filter')
     await waitFor(() => expect(mocks.params.search).toBe('uncached-empty-filter'))
-    // The request has no placeholder response. Only the loading state is exposed.
+    // Request không có dữ liệu tạm; chỉ hiện trạng thái đang tải.
     expect(screen.queryByRole('combobox', { name: messages.tasks.selectSprintGroup })).not.toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Sprint 12' })).not.toBeInTheDocument()
 

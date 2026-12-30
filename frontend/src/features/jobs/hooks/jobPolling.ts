@@ -30,7 +30,7 @@ function pageActive() {
   return typeof document !== 'undefined' && document.visibilityState === 'visible' && navigator.onLine
 }
 
-/** Disabling an observer stops its timer but does not cancel a running fetch. */
+/** Tắt observer chỉ dừng timer, không hủy fetch đang chạy. */
 export function useCancelPausedJobQuery(queryKey: QueryKey, enabled: boolean) {
   const client = useQueryClient()
   const keyHash = JSON.stringify(queryKey)
@@ -60,7 +60,7 @@ export function useJobPollingState() {
   return { ownerId, reason, active: reason === 'active' }
 }
 
-/** UI metadata stays outside TanStack Query options. */
+/** Metadata của UI nằm ngoài option của TanStack Query. */
 export function jobPollingOptions(requested: boolean, polling: ReturnType<typeof useJobPollingState>) {
   const active = polling.active
   return {
@@ -79,7 +79,7 @@ export function useJobPollingOptions(requested: boolean) {
   return jobPollingOptions(requested, useJobPollingState())
 }
 
-/** Read live boundaries because manual refetch bypasses Query.enabled. */
+/** Đọc giới hạn trực tiếp vì refetch thủ công bỏ qua Query.enabled. */
 export function canReadOwnerJob(ownerId: number | null, sessionId: number) {
   const current = useAuthStore.getState()
   return ownerId !== null && current.user?.id === ownerId && current.sessionId === sessionId

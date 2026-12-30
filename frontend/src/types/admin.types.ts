@@ -2,8 +2,6 @@
 
 import type { RoleSummary, User } from '@/types/auth.types'
 
-// ─── Người dùng ─────────────────────────────────────────────────────────────
-
 export interface AdminUser extends User {
   created_at: string
 }
@@ -36,8 +34,6 @@ export interface AdminUserUpdate {
   role_ids?: number[]
 }
 
-// ─── Vai trò & Quyền ────────────────────────────────────────────────────────
-
 export interface Permission {
   id: number
   resource: string
@@ -61,8 +57,6 @@ export interface RoleUpdate {
   description?: string | null
   permission_ids?: number[]
 }
-
-// ─── Audit Log ──────────────────────────────────────────────────────────────
 
 export interface AuditActor {
   id: number

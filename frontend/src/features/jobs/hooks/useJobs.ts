@@ -17,8 +17,8 @@ export function useJobs() {
     ...options,
     queryKey,
     queryFn: ({ signal }) => jobsService.list(signal),
-    // Discover fresh work on mutation invalidation, focus or reconnect. Stop
-    // polling once all loaded work is terminal rather than keeping a host awake.
+    // Tìm job mới khi mutation invalidate, focus hoặc kết nối lại. Ngừng poll khi mọi job đã kết
+    // thúc để không giữ máy chủ thức.
     refetchInterval: (query) => {
       if (!options.enabled || isAccessError(query.state.error)) return false
       if (query.state.error) return jobPollingInterval({ error: query.state.error, errorUpdateCount: query.state.errorUpdateCount })

@@ -1,8 +1,4 @@
-"""So hoc cua dashboard_service - 544 dong truoc day khong co test nao.
-
-Day cung la file chua lo ro ri audit log; viec no dung ngoai moi bai test la mot
-phan ly do lo hong do lot luoi.
-"""
+"""Số học của dashboard_service."""
 from datetime import date, timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -14,7 +10,7 @@ from app.services.dashboard_service import DashboardService
 
 
 def _service_with_rows(rows):
-    """DashboardService voi mot execute() tra ve `rows` da dinh san."""
+    """DashboardService với một execute() trả về `rows` đã định sẵn."""
     db = AsyncMock()
     db.execute = AsyncMock(return_value=SimpleNamespace(all=lambda: rows))
     db.scalar = AsyncMock(return_value=0)
@@ -33,15 +29,15 @@ async def test_burndown_accumulates_completions_across_the_window():
     points = await service._burndown(project_id=1, total_tasks=10, today=today)
 
     assert len(points) == 14
-    # Truoc ngay hoan thanh dau tien: chua tru gi.
+    # Trước ngày hoàn thành đầu tiên: chưa trừ gì.
     assert points[0].remaining == 10.0
-    # Sau ca hai moc: 10 - (2 + 3).
+    # Sau cả hai mốc: 10 - (2 + 3).
     assert points[-1].remaining == 5.0
 
 
 @pytest.mark.asyncio
 async def test_burndown_counts_work_finished_before_the_window_opens():
-    """Neu khong, mot du an gan xong lai hien ra nhu chua bat dau."""
+    """Nếu không, một dự án gần xong lại hiện ra như chưa bắt đầu."""
     today = date.today()
     service = _service_with_rows([(today - timedelta(days=60), 7)])
 
@@ -73,7 +69,7 @@ async def test_the_ideal_line_runs_from_the_total_down_to_zero():
 
 @pytest.mark.asyncio
 async def test_team_utilisation_is_empty_without_members():
-    """Duong thoat som phai chay truoc cac truy van gop, khong phai sau."""
+    """Đường thoát sớm phải chạy trước các truy vấn gộp."""
     db = AsyncMock()
     db.execute = AsyncMock(return_value=SimpleNamespace(all=lambda: []))
     service = DashboardService(db)
@@ -83,19 +79,18 @@ async def test_team_utilisation_is_empty_without_members():
 
 @pytest.mark.asyncio
 async def test_team_utilisation_uses_grouped_queries_not_one_per_member():
-    """Ba truy van cho mot thanh vien la 3N round-trip; du an 30 nguoi truoc day
-    ton 91 round-trip moi lan mo dashboard."""
+    """Số truy vấn không được tăng theo số thành viên (tránh N+1)."""
     members = [
         SimpleNamespace(id=1, full_name="A", avatar_url=None),
         SimpleNamespace(id=2, full_name="B", avatar_url=None),
         SimpleNamespace(id=3, full_name="C", avatar_url=None),
     ]
     responses = [
-        members,        # danh sach thanh vien
-        [(1, 5)],       # so task theo assignment
-        [],             # task chi co assignee_id
-        [(1, 12.5)],    # gio da ghi
-        [(2, 8.0)],     # gio uoc luong
+        members,        # danh sách thành viên
+        [(1, 5)],       # số task theo assignment
+        [],             # task chỉ có assignee_id
+        [(1, 12.5)],    # giờ đã ghi
+        [(2, 8.0)],     # giờ ước lượng
     ]
     calls = {"n": 0}
 
@@ -115,5 +110,5 @@ async def test_team_utilisation_uses_grouped_queries_not_one_per_member():
     assert result[0].task_count == 5
     assert result[0].logged_hours == 12.5
     assert result[1].estimated_hours == 8.0
-    # Thanh vien khong co du lieu van xuat hien, voi so 0.
+    # Thành viên không có dữ liệu vẫn xuất hiện, với số 0.
     assert result[2].task_count == 0

@@ -1,9 +1,4 @@
-"""Các endpoint danh sách phải nhận cả dạng có và không có dấu '/' cuối.
-
-Next.js proxy có thể gửi `/api/v1/portfolios` (đã cắt '/'). Nếu FastAPI trả 307
-sang URL tuyệt đối của backend, trình duyệt sẽ đi cross-origin và bị chặn
-(CORS/CSP), người dùng chỉ thấy "Network Error".
-"""
+"""Các endpoint danh sách phải nhận cả dạng có và không có dấu '/' cuối."""
 
 import pytest
 from starlette.routing import Match
@@ -22,11 +17,7 @@ LIST_COLLECTIONS = [
 
 
 def _is_routed(method: str, path: str) -> bool:
-    """Kiểm tra có route khớp hoàn toàn mà không cần redirect.
-
-    FastAPI mới nạp router con theo kiểu lazy nên `app.routes` không còn liệt kê phẳng
-    từng đường dẫn; khớp trực tiếp qua bộ định tuyến không phụ thuộc cấu trúc nội bộ đó.
-    """
+    """Kiểm tra có route khớp hoàn toàn mà không cần redirect."""
     scope = {"type": "http", "method": method, "path": path, "root_path": ""}
     return any(route.matches(scope)[0] == Match.FULL for route in app.routes)
 

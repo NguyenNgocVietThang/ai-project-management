@@ -12,13 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 class XkiroProvider(BaseAIProvider):
-    """Provider gọi xKiro — cổng AI tương thích OpenAI, gộp nhiều model miễn phí
-    (DeepSeek, Mistral, GLM, ...) sau 1 API key duy nhất.
-
-    Không có 1 model mặc định cố định: mỗi lời gọi chọn model theo `task`
-    (xem app/services/ai/model_router.py) để việc phức tạp dùng model mạnh
-    hơn, việc đơn giản/nhanh dùng model độ trễ thấp hơn.
-    """
+    """Provider gọi xKiro — cổng AI tương thích OpenAI, gộp nhiều model miễn phí (DeepSeek,
+    Mistral, GLM, ...) sau 1 API key duy nhất."""
 
     def __init__(self):
         self.client = AsyncOpenAI(
@@ -37,7 +32,7 @@ class XkiroProvider(BaseAIProvider):
         try:
             return await self._generate_text(prompt, system_prompt, task)
         finally:
-            # Providers are constructed per job: release sockets on every outcome.
+            # Provider được tạo theo từng job: luôn giải phóng socket dù kết quả thế nào.
             await self.client.close()
 
     async def _generate_text(self, prompt: str, system_prompt: str, task: AITaskType) -> str:
@@ -70,7 +65,7 @@ class XkiroProvider(BaseAIProvider):
                 )
                 break
             except (APIConnectionError, APITimeoutError) as exc:
-                # The first request may have succeeded: never send a second one.
+                # Request đầu có thể đã thành công: không bao giờ gửi lần hai.
                 raise AmbiguousJobError() from exc
             except APIStatusError as exc:
                 if exc.status_code >= 500 or exc.status_code == 408:
@@ -95,7 +90,7 @@ class XkiroProvider(BaseAIProvider):
         return content
 
     async def _free_models(self, task: AITaskType) -> list[str]:
-        """Fail closed: an unknown tier or unavailable catalog cannot authorize spend."""
+        """Fail closed: tier lạ hoặc catalog không đọc được thì không được phép gọi."""
         from openai import APIConnectionError, APIStatusError, APITimeoutError
 
         from app.core.job_runner import PermanentJobError, RetryableJobError
@@ -103,7 +98,7 @@ class XkiroProvider(BaseAIProvider):
         try:
             catalog = await self.client.models.list()
         except (APIConnectionError, APITimeoutError) as exc:
-            # This is only a catalog read; retrying cannot duplicate a generation.
+            # Chỉ đọc catalog nên retry không thể sinh trùng.
             raise RetryableJobError("model_catalog_unavailable") from exc
         except APIStatusError as exc:
             if exc.status_code == 429 or exc.status_code >= 500:

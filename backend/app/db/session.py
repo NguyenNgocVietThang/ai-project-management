@@ -13,15 +13,15 @@ engine = create_async_engine(
     settings.DATABASE_URL,
     pool_size=settings.DATABASE_POOL_SIZE,
     max_overflow=settings.DATABASE_MAX_OVERFLOW,
-    echo=False,  # SQL bind parameters may contain reset links and document text.
+    echo=False,  # Tham số SQL có thể chứa link reset và nội dung tài liệu.
     pool_pre_ping=True,
     pool_recycle=300,
     connect_args=connect_args,
     future=True,
 )
 
-# Auth state must progress even when every application connection is held by
-# authenticated requests waiting for a rate-limit/revocation operation.
+# Auth state vẫn phải chạy được kể cả khi mọi kết nối ứng dụng đang bị giữ bởi request chờ kiểm
+# tra rate limit/thu hồi token.
 security_engine = create_async_engine(
     settings.DATABASE_URL, pool_size=1, max_overflow=0, pool_timeout=4,
     echo=False, pool_pre_ping=True, pool_recycle=300, connect_args=connect_args,

@@ -1,6 +1,5 @@
-"""Gom tất cả các WebSocket router (chat, notifications, ...) được mount tại
-gốc ứng dụng dưới /ws — xem main.py. Tách riêng khỏi api/v1/router.py vì
-đây không phải các route REST có version."""
+"""Gom tất cả các WebSocket router (chat, notifications, ...) được mount tại gốc ứng dụng dưới
+/ws — xem main.py."""
 from fastapi import APIRouter
 
 from app.api.ws.chat import chat_ws_router

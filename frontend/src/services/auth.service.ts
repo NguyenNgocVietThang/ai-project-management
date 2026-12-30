@@ -31,8 +31,7 @@ export const authService = {
     return data
   },
 
-  /** Đổi lấy mã dùng một lần mà OAuth redirect mang về. Backend không còn đặt
-   * token trong URL callback nữa — xem backend app/core/oauth_exchange.py. */
+  /** Đổi lấy mã dùng một lần mà OAuth redirect mang về. */
   async exchangeOAuthCode(code: string): Promise<AccessTokenResponse> {
     const { data } = await api.post<AccessTokenResponse>('/auth/oauth/exchange', { code })
     return data
@@ -61,11 +60,10 @@ export const authService = {
     return data
   },
 
-  /** Server đọc refresh token từ cookie httpOnly và thu hồi cả nó lẫn access
-   * token đi kèm, rồi xoá cookie phiên. Nếu không có bước này, logout chỉ là việc
-   * quên token phía client và một token bị đánh cắp vẫn dùng được tới khi hết hạn. */
+  /** Server đọc refresh token từ cookie httpOnly và thu hồi cả nó lẫn access token đi kèm, rồi
+   * xoá cookie phiên. */
   async logout(): Promise<void> {
-    // Capture before useAuth immediately invalidates local identity.
+    // Lấy token trước khi useAuth xóa danh tính cục bộ.
     const accessToken = authStore.getState().accessToken
     await api.post('/auth/logout', undefined, {
       headers: { Authorization: accessToken ? `Bearer ${accessToken}` : undefined },

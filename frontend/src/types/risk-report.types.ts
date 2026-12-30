@@ -31,10 +31,8 @@ export const RISK_LEVEL_COLOR: Record<RiskLevel, string> = {
   CRITICAL: 'bg-red-500/10 text-red-700 border-red-500/30 dark:text-red-300',
 }
 
-/** risk_factors_json / mitigation_suggestions_json chỉ thật sự hữu dụng khi là
- * list — hàm gác cổng nhỏ này cho component tránh phải lặp lại kiểm tra kiểu.
- * Nhận `unknown` (không riêng kiểu field trong RiskReport) để dùng lại được cả
- * cho `result` chung chung của job AI, vốn chưa được gõ kiểu cụ thể. */
+/** risk_factors_json / mitigation_suggestions_json chỉ thật sự hữu dụng khi là list — hàm gác
+ * cổng nhỏ này cho component tránh phải lặp lại kiểm tra kiểu. */
 export function asRiskFactorList(value: unknown): RiskFactor[] {
   if (!Array.isArray(value)) return []
   return value.filter(

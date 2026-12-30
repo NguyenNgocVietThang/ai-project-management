@@ -1,12 +1,5 @@
-"""CRUD tối giản cho Change Request — nền cho AI Impact Analysis (SOP-AI-002).
-
-Cài đặt tạo/xem và submit DRAFT->SUBMITTED. Khi submit, tạo chuỗi duyệt 3 bước PENDING
-(bảng `approvals`, BA -> PO -> PM) trong cùng transaction; việc quyết định từng bước thuộc A2.
-
-Mức tác động (KH-CR): người tạo đề xuất, chỉ PM của dự án chốt/đổi mức; hạ từ MAJOR bắt buộc
-lý do; nâng mức khi đã có bước được duyệt thì mở lại các bước đó. Báo cáo tác động chỉ mang
-tính tư vấn; PM được nhập đánh giá thủ công khi chưa có báo cáo AI (dự phòng AI lỗi/hết quota).
-"""
+"""CRUD Change Request. Submit tạo chuỗi duyệt 3 bước trong cùng transaction; chỉ PM được
+chốt/đổi mức tác động, hạ từ MAJOR phải có lý do."""
 from datetime import UTC, datetime
 from typing import Annotated
 
@@ -264,12 +257,8 @@ class ChangeRequestService:
         return item
 
     async def _missing_approval_roles(self, project_id: int) -> list[str]:
-        """Các vai trò duyệt chưa có thành viên hợp lệ, theo thứ tự bước.
-
-        Thành viên hợp lệ: dòng project_members còn hoạt động, không phải admin hệ thống
-        (superuser hoặc có vai trò hệ thống Admin). PM còn được tính qua `project.pm_id`,
-        khớp với cách `get_project_context` coi pm_id là PM.
-        """
+        """Các vai trò duyệt chưa có thành viên hợp lệ, theo thứ tự bước. Không tính admin hệ
+        thống; PM tính cả `project.pm_id`."""
         admin_role = (
             select(user_roles.c.user_id)
             .join(Role, Role.id == user_roles.c.role_id)

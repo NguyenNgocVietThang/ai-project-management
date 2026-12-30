@@ -1,11 +1,4 @@
-"""B2: AI sinh cấu trúc quy trình nghiệp vụ (BPMN rút gọn) từ hồ sơ yêu cầu.
-
-Prompt chỉ chứa dữ liệu hồ sơ (mục clear/assumed; assumed ghi rõ là giả định, mục
-missing/skipped chỉ nêu tên), ý tưởng gốc và tóm tắt phase/task dự án có giới hạn.
-Output phải đúng schema `ProcessModel` (app/schemas/bpmn.py); sai schema =>
-`AIResponseError` (bên gọi coi là lỗi provider, không ghi gì).
-Mô-đun không ghi CSDL; việc lưu nguyên tử do nhánh `apply` của job AI bền đảm nhiệm.
-"""
+"""B2: AI sinh cấu trúc quy trình nghiệp vụ (BPMN rút gọn) từ hồ sơ yêu cầu."""
 
 from __future__ import annotations
 
@@ -31,17 +24,8 @@ USABLE_STATUSES = ("clear", "assumed")
 
 
 def insufficient_items(brief) -> tuple[list[str], list[str]]:
-    """Trả (mục missing, mục skipped) đang chặn việc vẽ quy trình.
-
-    Quy tắc:
-    - `stakeholders` phải clear/assumed;
-    - ít nhất một trong `key_features`, `in_scope` phải clear/assumed.
-    Mục chặn ở trạng thái `missing` => cần mở lại vòng hỏi làm rõ.
-    Mục chặn ở trạng thái `skipped` (người dùng chủ động bỏ qua) => vẫn không đủ dữ liệu,
-    nhưng KHÔNG tự mở lại hồ sơ; người dùng phải tự bổ sung.
-    Với nhóm hoạt động: nếu cả hai đều không dùng được, mục nào missing được tính là missing
-    (ưu tiên mở vòng hỏi), còn lại tính là skipped.
-    """
+    """Trả (mục missing, mục skipped) đang chặn việc vẽ quy trình. Cần `stakeholders` và ít nhất
+    một trong `key_features`, `in_scope`; mục skipped không tự mở lại hồ sơ."""
     items = validate_items(brief.items)
     missing: list[str] = []
     skipped: list[str] = []

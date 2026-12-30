@@ -13,7 +13,7 @@ SEMVER_PATTERN = re.compile(r"^\d{1,4}\.\d{1,4}\.\d{1,4}$")
 
 
 def parse_version(value: str) -> tuple[int, int, int]:
-    """'1.2.3' -> (1, 2, 3). Chỉ nhận dạng x.y.z; sai dạng thì ném ValueError."""
+    """'1.2.3' -> (1, 2, 3)."""
     if not SEMVER_PATTERN.match(value):
         raise ValueError("version must look like 1.2.3")
     major, minor, patch = (int(part) for part in value.split("."))
@@ -31,7 +31,6 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # Ứng dụng
     APP_NAME: str = "AI Project Management API"
     APP_VERSION: str = "1.0.0"
     APP_ENV: str = "development"
@@ -61,14 +60,13 @@ class Settings(BaseSettings):
         "http://127.0.0.1:3001",
     ]
 
-    # Cơ sở dữ liệu
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/ai_project_management"
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
     DATABASE_SSL: bool = False
     DATABASE_DISABLE_PREPARED_STATEMENTS: bool = False
 
-    # Durable Postgres jobs: one runner inside a single Uvicorn process.
+    # Job Postgres bền: một runner trong một tiến trình Uvicorn duy nhất.
     JOBS_ENABLED: bool = True
     JOB_CONCURRENCY: int = Field(default=1, ge=1, le=4)
     JOB_POLL_SECONDS: float = Field(default=5, ge=0.05, le=60)
@@ -86,16 +84,13 @@ class Settings(BaseSettings):
     CRON_BATCH_SIZE: int = Field(default=20, ge=1, le=100)
     CRON_CATCHUP_HOURS: int = Field(default=12, ge=1, le=16)
 
-    # Redis
     REDIS_URL: str = "redis://localhost:6379/0"
 
-    # JWT
     SECRET_KEY: str = INSECURE_SECRET_KEY
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
-    # MinIO (S3-compatible)
     MINIO_ENDPOINT: str = "127.0.0.1:9000"
     MINIO_ACCESS_KEY: str = "minioadmin"
     MINIO_SECRET_KEY: str = "minioadmin"
@@ -119,14 +114,13 @@ class Settings(BaseSettings):
     XKIRO_MODEL_RESOURCE_RECOMMENDATION: str = "mistralai/mistral-medium-3.5"
     XKIRO_MODEL_RISK_ANALYSIS: str = "mistralai/mistral-large-2512"
     XKIRO_MODEL_CHAT_QUICK: str = "deepseek/deepseek-chat-v3.1"
-    # Every dispatched model must also be marked free in the live provider catalog.
+    # Mọi model được gọi cũng phải được đánh dấu miễn phí trong catalog của provider.
     XKIRO_FREE_FALLBACK_MODELS: list[str] = Field(
         default=["mistralai/mistral-large-4-0", "mistralai/mistral-medium-3.5", "qwen/qwen-plus-2025-07-28:free"],
         min_length=1,
         max_length=8,
     )
 
-    # Email
     SMTP_HOST: str = "smtp.gmail.com"
     SMTP_PORT: int = 587
     SMTP_USER: str = ""
@@ -141,11 +135,9 @@ class Settings(BaseSettings):
     RESEND_API_KEY: str = ""
     EMAIL_HTTP_TIMEOUT_SECONDS: float = 15.0
 
-    # Celery
     CELERY_BROKER_URL: str = "redis://localhost:6379/1"
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/2"
 
-    # Ứng dụng Frontend
     FRONTEND_URL: str = "http://localhost:3000"
 
     # App di động (xem GET /app/config). Chỉ là thông tin cho app, không chặn API khác.
@@ -162,7 +154,6 @@ class Settings(BaseSettings):
     FCM_SERVICE_ACCOUNT_JSON: str = Field(default="", repr=False)
     PUSH_HTTP_TIMEOUT_SECONDS: float = 15.0
 
-    # Đăng nhập mạng xã hội (OAuth 2.0)
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
     GOOGLE_REDIRECT_URI: str = "http://localhost:8000/api/v1/oauth/google/callback"
@@ -183,12 +174,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _reject_insecure_defaults(self) -> "Settings":
-        """Từ chối khởi động ngoài môi trường development nếu vẫn dùng các secret placeholder được ship sẵn.
-
-        SECRET_KEY ký mọi JWT *và* cả HMAC của `state` trong OAuth, nên một bản triển khai
-        quên đặt nó thì có thể bị giả mạo dễ dàng. Thất bại ngay tại thời điểm import là
-        cách đáng tin cậy duy nhất để bắt lỗi này — không có thành phần nào phía sau phát hiện được.
-        """
+        """Từ chối khởi động ngoài môi trường development nếu vẫn dùng các secret placeholder
+        được ship sẵn."""
         if self.APP_ENV == "development":
             return self
 

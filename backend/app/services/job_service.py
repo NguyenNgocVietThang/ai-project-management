@@ -1,4 +1,4 @@
-"""Queue mutations belong to the caller's transaction; nothing commits here."""
+"""Thay đổi hàng đợi thuộc transaction của bên gọi; ở đây không commit gì."""
 
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
@@ -44,7 +44,7 @@ def utcnow() -> datetime:
 
 
 def aware(value: datetime) -> datetime:
-    # SQLite drops timezone information; PostgreSQL returns aware timestamps.
+    # SQLite bỏ thông tin múi giờ; PostgreSQL trả về timestamp có múi giờ.
     return value.replace(tzinfo=UTC) if value.tzinfo is None else value
 
 
@@ -53,7 +53,7 @@ def safe_error_code(code: str) -> str:
 
 
 class LeaseLostError(Exception):
-    """The caller has no authority to publish or dispatch this attempt."""
+    """Bên gọi không còn quyền công bố hoặc gửi lượt này."""
 
 
 async def enqueue(
@@ -77,7 +77,7 @@ async def enqueue(
     dialect = db.get_bind().dialect.name
     if dialect not in {"postgresql", "sqlite"}:
         raise RuntimeError("Durable jobs require PostgreSQL (SQLite is for behavioral tests)")
-    await db.flush()  # Ensure newly created owner/business rows exist before outbox FK insert.
+    await db.flush()  # Dòng owner/nghiệp vụ mới phải tồn tại trước khi ghi khóa ngoại của outbox.
     now = utcnow()
     statement = (pg_insert if dialect == "postgresql" else sqlite_insert)(Job).values(
         kind=kind,
@@ -259,7 +259,7 @@ class JobService:
                 JobService.fail(job, "external_outcome_unknown", retryable=False, now=now)
             else:
                 JobService.fail(job, "lease_expired", retryable=True, now=now)
-                # Lease recovery is immediately eligible; failures use backoff.
+                # Lease được khôi phục thì chạy lại ngay; lỗi thì dùng backoff.
                 if job.status == "queued":
                     job.available_at = now
         return list(jobs)

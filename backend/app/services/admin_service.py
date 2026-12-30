@@ -158,16 +158,8 @@ class AdminUserService:
     def _authorize_privilege_changes(
         self, user: User, data: AdminUserUpdate, changes: dict, actor: User
     ) -> None:
-        """Kiểm soát hai trường trên payload này vốn là các vector leo thang quyền.
-
-        Bản thân endpoint chỉ được bảo vệ bởi quyền "user:update", quyền mà một
-        Admin có thể trao cho bất kỳ role tùy chỉnh nào. Nếu không có các kiểm tra này,
-        một role như vậy có thể PATCH chính tài khoản của nó với is_superuser=true
-        (hoặc role_ids=[<Admin>]) và chiếm quyền toàn hệ thống. Cả hai kiểm tra đều
-        so sánh với giá trị đã lưu để một trường không thay đổi trên payload — admin UI
-        luôn gửi toàn bộ form — không bao giờ kích hoạt chúng; chỉ một thay đổi thực sự
-        mới yêu cầu quyền cao hơn.
-        """
+        """Chặn leo thang quyền qua is_superuser và role_ids. So với giá trị đã lưu, nên trường
+        không đổi không kích hoạt kiểm tra."""
         if "is_superuser" in changes and changes["is_superuser"] != user.is_superuser:
             if not actor.is_superuser:
                 raise ForbiddenException("Only a superuser can change superuser status")

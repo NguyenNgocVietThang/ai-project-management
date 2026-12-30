@@ -368,13 +368,7 @@ class WBSService:
     async def tree(
         self, project_id: int, user: User, *, include_tasks: bool = False
     ) -> WBSTree:
-        """Cau truc WBS cua mot du an.
-
-        Mac dinh chi tra cau truc kem so dem. Viec serialize moi task cua du an vao
-        mot response - dieu ham nay van luon lam - khien payload tang tuyen tinh
-        theo kich thuoc du an, trong khi nguoi goi chinh (dropdown loc tren trang
-        Tasks) chi can ten phase, sprint va epic.
-        """
+        """Cấu trúc WBS của dự án; mặc định chỉ trả cấu trúc kèm số đếm, không kèm task."""
         context = await get_project_context(self.db, project_id, user)
         phases = list((await self.db.scalars(select(Phase).where(Phase.project_id == project_id).order_by(Phase.order_index, Phase.id))).all())
         sprints = list((await self.db.scalars(select(Sprint).where(Sprint.project_id == project_id).order_by(Sprint.id))).all())
@@ -397,8 +391,7 @@ class WBSService:
             response.capabilities = capabilities
             return response
 
-        # Gom theo khoa cha mot lan thay vi quet lai danh sach task cho tung sprint
-        # roi tung phase - cach cu la O(so_phase x so_task).
+        # Gom theo khóa cha một lần thay vì quét lại danh sách task cho từng sprint/phase.
         by_sprint: dict[int, list] = defaultdict(list)
         by_phase: dict[int, list] = defaultdict(list)
         unphased: list = []
@@ -420,7 +413,7 @@ class WBSService:
             phase_counts = {pid: len(items) for pid, items in by_phase.items()}
             unphased_count = len(unphased)
         else:
-            # Truy van dem gop thay vi nap moi dong task ve roi dem trong Python.
+            # Truy vấn đếm gộp thay vì nạp mọi dòng task rồi đếm trong Python.
             sprint_counts = {
                 sprint_id: count
                 for sprint_id, count in (

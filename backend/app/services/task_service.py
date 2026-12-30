@@ -74,24 +74,15 @@ def _require_task_reader(context) -> None:
 
 
 def _apply_status_side_effects(task, target) -> None:
-    """Ghi lai thoi diem cong viec that su bat dau va ket thuc.
-
-    `actual_start` va `actual_end` truoc day KHONG BAO GIO duoc ghi o bat cu dau -
-    chi duoc doc. He qua: bieu do burndown (dashboard_service._burndown loc theo
-    actual_end) luon la mot duong thang nam ngang bang tong so task, tren MOI du an.
-    Tinh nang trong nhu da xong, nhung so lieu la gia.
-
-    `actual_start` chi duoc dat mot lan: no la ngay bat dau that, khong phai lan
-    cuoi ai do chuyen task ve IN_PROGRESS. `actual_end` bi xoa khi task roi khoi
-    DONE, vi luc do no khong con ket thuc nua.
-    """
+    """Ghi lại thời điểm bắt đầu và kết thúc thật. `actual_start` chỉ đặt một lần; `actual_end`
+    bị xóa khi task rời DONE."""
     from datetime import date as _date
 
     today = _date.today()
     if target == TaskStatus.DONE:
         task.actual_end = task.actual_end or today
         if task.actual_start is None:
-            # Task hoan thanh ma chua tung o IN_PROGRESS van co ngay bat dau.
+            # Task hoàn thành mà chưa từng ở IN_PROGRESS vẫn có ngày bắt đầu.
             task.actual_start = today
         task.progress = 100.0
     else:
@@ -106,13 +97,7 @@ class TaskService:
         self.db = db
 
     async def _assigned(self, task: Task, user_id: int) -> bool:
-        """Người dùng có được giao task này không.
-
-        Ưu tiên collection `assignments` đã nạp sẵn khi có. `list()` đã
-        selectinload nó, nhưng hàm này vẫn truy vấn DB cho TỪNG task — một trang
-        200 task tốn 200 truy vấn thừa mà dữ liệu thì đã nằm sẵn trong bộ nhớ.
-        Chỉ chạm DB khi collection thực sự chưa được nạp.
-        """
+        """Người dùng có được giao task này không. Ưu tiên `assignments` đã nạp sẵn để tránh N+1."""
         if task.assignee_id == user_id:
             return True
         loaded = inspect(task).attrs.assignments.loaded_value
@@ -175,12 +160,7 @@ class TaskService:
     async def _require_project_member(
         self, project_id: int, user_id: int | None, *, label: str = "Assignee"
     ) -> None:
-        """Người được giao việc phải thuộc dự án.
-
-        Task đã kiểm tra điều này từ trước; subtask thì không, nên trước đây gán
-        được subtask cho user id bất kỳ ngoài dự án — kể cả người không nhìn thấy
-        dự án đó.
-        """
+        """Người được giao việc phải thuộc dự án."""
         if user_id is None:
             return
         member = await self.db.scalar(
@@ -338,7 +318,6 @@ class TaskService:
                     end_date=task.due_date,
                 )
             )
-            # Phase 3.3 – thông báo cho người được giao
             if task.assignee_id != user.id:
                 from app.services.notification_service import NotificationService
                 await NotificationService.push(
@@ -364,11 +343,8 @@ class TaskService:
         *,
         defer_recalculation: bool = False,
     ) -> TaskResponse:
-        """Cập nhật một task.
-
-        `defer_recalculation` để bên gọi sửa hàng loạt tự tính lại lịch trình một
-        lần sau khi đã áp dụng hết — xem bulk_update.
-        """
+        """Cập nhật một task. `defer_recalculation` để bên gọi sửa hàng loạt tự tính lại lịch một
+        lần."""
         task, context = await get_task_context(self.db, task_id, user)
         if not context.is_admin and context.role not in {"PM", "BA"}:
             raise ForbiddenException("Only PM or BA can update task details")
@@ -410,7 +386,6 @@ class TaskService:
                     )
                 )
         await self.db.flush()
-        # Phase 3.3 – thông báo cho người được giao mới nếu người được giao thay đổi
         if (
             "assignee_id" in values
             and new_assignee_id is not None

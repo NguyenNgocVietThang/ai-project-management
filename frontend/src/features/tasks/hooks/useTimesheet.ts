@@ -9,7 +9,6 @@ export const timesheetKeys = {
   leveling: (projectId: number, params: object) => ['resource-leveling', projectId, params] as const,
 }
 
-/** Giờ đã ghi trên một dự án, có lọc theo người và khoảng ngày. */
 export function useProjectWorklogs(
   projectId: number,
   params: { user_id?: number; start_date?: string; end_date?: string }
@@ -29,7 +28,6 @@ export function useMyAssignments() {
   })
 }
 
-/** Cảnh báo quá tải nhân sự theo ngày. */
 export function useResourceLeveling(
   projectId: number,
   params: { start_date?: string; end_date?: string }

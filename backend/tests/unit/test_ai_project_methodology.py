@@ -1,4 +1,4 @@
-"""Confirmed methodology is authoritative; provided invalid plan values fail closed."""
+"""Phương pháp đã chốt là quyết định cuối; giá trị kế hoạch không hợp lệ thì fail closed."""
 import pytest
 from sqlalchemy import func, select
 

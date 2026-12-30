@@ -12,10 +12,7 @@ import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 import { useChangeRequests } from '@/features/change-requests/hooks/useChangeRequests'
 import { ChangeRequestStatusBadge, ImpactLevelBadge } from './ChangeRequestStatusBadge'
 
-/**
- * Danh sách CR của dự án. Nút tạo mới và form nằm ở trang cha (CTA chính trên
- * SectionHeader); ở đây chỉ gọi `onCreate` từ CTA của trạng thái rỗng.
- */
+/** Danh sách CR của dự án. */
 export function ChangeRequestList({
   projectId,
   selectedId,

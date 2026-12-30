@@ -2,12 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dusk-inspired product theme. Semantic status colors remain distinct.
- * Landscape is decorative; readable workspace surfaces are opaque. */
+/* Chủ đề tông hoàng hôn; màu ngữ nghĩa của trạng thái giữ riêng. Phong cảnh chỉ để trang trí, bề
+   mặt làm việc luôn đặc để dễ đọc. */
 @layer base {
-  /* Chủ đề "bàn lập kế hoạch": nền graphite trung tính, một màu nhấn xanh mực.
-   * Bề mặt không mang màu; màu chỉ nằm ở hành động chính, mục đang chọn,
-   * vạch hôm nay và dữ liệu biểu đồ. Màu ngữ nghĩa giữ riêng cho trạng thái. */
+  /* Chủ đề "bàn lập kế hoạch": nền graphite trung tính, một màu nhấn xanh mực. */
   :root {
     color-scheme: light;
     --background: 0 0% 98%;
@@ -121,8 +119,7 @@
   .sidebar-tip { display: none; }
 }
 
-/* Khung ứng dụng: sidebar sâu hơn nền một bậc, nội dung nằm thẳng trên nền trang.
- * Thứ tự lớp: nền 0, ứng dụng 10, header 20, điều hướng 30, hộp thoại 50, skip link 60. */
+/* Khung ứng dụng: sidebar sâu hơn nền một bậc, nội dung nằm thẳng trên nền trang. */
 @layer components {
   .dusk-sidebar { background: hsl(var(--sidebar)); }
   .dusk-topbar { background: hsl(var(--background) / 0.96); }

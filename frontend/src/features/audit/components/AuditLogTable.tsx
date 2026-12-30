@@ -42,7 +42,6 @@ export function AuditLogTable({ logs }: { logs: AuditLog[] }) {
 
   return (
     <Card flush className="overflow-hidden">
-      {/* Bảng tự cuộn bên trong wrapper, thead dính khi cuộn dọc */}
       <div className="max-h-[70vh] overflow-auto">
         <table className="w-full min-w-[820px] text-left text-body-sm">
           <thead className="sticky top-0 z-10 bg-card text-caption text-muted-foreground">

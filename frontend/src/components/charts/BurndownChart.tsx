@@ -1,11 +1,7 @@
 'use client'
 
-/**
- * BurndownChart – biểu đồ burndown (Recharts ComposedChart)
- * Hiển thị số task còn lại thực tế (vùng tô nhạt + đường) so với đường lý tưởng (nét đứt muted).
- * Hover: đường dóng dọc nét đứt màu primary, chấm active viền màu nền thẻ, tooltip dùng chung.
- * Có bảng sr-only để thông tin không chỉ nằm trong hình.
- */
+/** BurndownChart – biểu đồ burndown (Recharts ComposedChart) Hiển thị số task còn lại thực tế
+ * (vùng tô nhạt + đường) so với đường lý tưởng (nét đứt muted). */
 import { useId, useMemo } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
@@ -36,14 +32,12 @@ export interface BurndownChartLabels {
   remaining: string
   date: string
   empty: string
-  /** Chú thích bảng sr-only. */
   summary: string
 }
 
 interface BurndownChartProps {
   data: BurndownPoint[]
   height?: number
-  /** Ghi đè nhãn; mặc định theo ngôn ngữ đang chọn. */
   labels?: Partial<BurndownChartLabels>
 }
 
@@ -123,7 +117,6 @@ export function BurndownChart({ data, height = 260, labels }: BurndownChartProps
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      {/* Bảng dữ liệu cho trình đọc màn hình. */}
       <table className="sr-only">
         <caption>{text.summary}</caption>
         <thead>

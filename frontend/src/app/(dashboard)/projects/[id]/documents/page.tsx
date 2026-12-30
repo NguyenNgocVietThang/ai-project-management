@@ -19,7 +19,6 @@ import { useNumericParam } from '@/hooks/useNumericParam'
 import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 
 const KNOWN_ERRORS = ['document_generation_pending', 'ai_quota_exceeded', 'document_not_ready'] as const
-// Trạng thái tài liệu -> tông Badge theo token ngữ nghĩa.
 const STATUS_TONE: Record<DocumentStatus, BadgeTone> = {
   queued: 'neutral',
   generating: 'info',
@@ -99,7 +98,6 @@ export default function DocumentsPage() {
     <div className="space-y-6">
       {header}
 
-      {/* ===== Khối sinh tài liệu: SRS là CTA chính, BRD là nút phụ ===== */}
       <Card as="section" aria-labelledby="documents-generate">
         <CardHeader>
           <div className="min-w-0">

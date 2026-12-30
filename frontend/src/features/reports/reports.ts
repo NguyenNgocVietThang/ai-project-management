@@ -6,7 +6,6 @@ export const reportService = {
     const { data } = await api.post<XlsxExportResponse>(`/projects/${projectId}/reports/xlsx`, { language })
     return data
   },
-  /** Tải tệp XLSX qua client có xác thực, trả về blob. */
   async downloadXlsx(projectId: number, jobId: number): Promise<Blob> {
     const { data } = await api.get<Blob>(`/projects/${projectId}/reports/xlsx/${jobId}/download`, { responseType: 'blob' })
     return data

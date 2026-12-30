@@ -175,9 +175,6 @@ async def test_existing_impact_report_is_updated_in_place_not_duplicated():
     db.add.assert_not_called()
 
 
-# --- KH-CR: AI gợi ý mức tác động (chỉ tư vấn) -----------------------------------------
-
-
 def _derive(**overrides):
     values = {
         "risk_level": RiskLevel.LOW, "schedule_impact_days": 0, "cost_impact": 0.0,
@@ -202,7 +199,7 @@ def _derive(**overrides):
         ({"schedule_impact_days": 4, "project_duration_days": 50.0}, ImpactLevel.MODERATE),
         ({"cost_impact": 20_000.0}, ImpactLevel.MINOR),  # đúng 2% budget
         ({"cost_impact": 20_001.0}, ImpactLevel.MODERATE),
-        ({"cost_impact": 100_000.0}, ImpactLevel.MAJOR),  # 10% budget
+        ({"cost_impact": 100_000.0}, ImpactLevel.MAJOR),  # 10% ngân sách
         # Không có budget: mọi chi phí khác 0 đều không còn là MINOR, nhưng không tự thành MAJOR.
         ({"budget": None, "cost_impact": 1.0}, ImpactLevel.MODERATE),
         ({"budget": None, "cost_impact": 0.0}, ImpactLevel.MINOR),

@@ -1,8 +1,5 @@
-"""Short, durable transactions for revocation, one-time codes and abuse budgets.
-
-Database errors fail closed. Never fall back to cache or log exception text: SQL
-exceptions can include bound token/payload parameters. SQLite is for tests only.
-"""
+"""Transaction ngắn, bền vững cho thu hồi token, mã một lần và hạn mức. DB lỗi thì fail closed;
+không log nội dung exception vì có thể chứa token."""
 
 import asyncio
 import hashlib
@@ -71,7 +68,7 @@ def _insert(db, namespace: str, key: str, ttl: int, *, payload=None, counter=0):
 
 
 async def _prune(db) -> None:
-    # SKIP LOCKED keeps cleanup from delaying an active claim/consume transaction.
+    # SKIP LOCKED để việc dọn dẹp không làm chậm transaction claim/consume đang chạy.
     expired = select(SecurityState.id).where(SecurityState.expires_at <= _clock(db)).limit(
         EXPIRY_CLEANUP_BATCH
     )
@@ -96,7 +93,7 @@ async def put(namespace: str, key: str, payload: dict, ttl: int) -> None:
 
 
 async def claim(namespace: str, key: str, ttl: int) -> bool:
-    """Claim an absent/expired key; concurrent live claims have exactly one winner."""
+    """Nhận key chưa có hoặc đã hết hạn; nhiều bên cùng claim thì đúng một bên thắng."""
     async with _transaction() as db:
         statement = _insert(db, namespace, key, ttl, payload={})
         result = await db.scalar(statement.on_conflict_do_update(
@@ -110,7 +107,7 @@ async def claim(namespace: str, key: str, ttl: int) -> bool:
 
 
 async def take(namespace: str, key: str) -> dict | None:
-    """Consume only a live row; DELETE RETURNING serializes simultaneous consumers."""
+    """Chỉ tiêu thụ dòng còn hạn; DELETE RETURNING tuần tự hóa các bên cùng tiêu thụ."""
     async with _transaction() as db:
         payload = await db.scalar(delete(SecurityState).where(
             SecurityState.namespace == namespace, SecurityState.key_hash == _hash(key),
@@ -169,7 +166,7 @@ async def increment(namespace: str, key: str, window_seconds: int) -> tuple[int,
 async def record_login_failure(
     key: str, lock_key: str, window: int, threshold: int, lock_steps: tuple
 ) -> None:
-    # Count and lock update are one transaction; the count row serializes writers.
+    # Đếm và cập nhật khóa trong một transaction; dòng đếm tuần tự hóa các bên ghi.
     async with _transaction() as db:
         count, _ = await _increment(db, "login-failures", key, window)
         if count >= threshold:

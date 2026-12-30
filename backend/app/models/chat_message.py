@@ -5,8 +5,7 @@ from app.models.base import Base
 
 
 class ChatMessage(Base):
-    """Một tin nhắn trong kênh chat nhóm theo phạm vi project. Mỗi Project có
-    một kênh, mở cho `project_members` của project đó."""
+    """Một tin nhắn trong kênh chat nhóm theo phạm vi project."""
 
     __tablename__ = "chat_messages"
     __table_args__ = (

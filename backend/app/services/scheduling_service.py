@@ -24,17 +24,8 @@ logger = logging.getLogger(__name__)
 async def recalculate_project(
     db: AsyncSession, project_id: int, *, force_sync: bool = False
 ) -> None:
-    """Tính lại đường găng, tiến độ dự án và số liệu sprint.
-
-    Đây là thao tác toàn dự án — nạp mọi task và dependency rồi ghi lại sáu cột
-    trên từng dòng — nhưng nó được gọi từ mọi thao tác ghi, kể cả những thao tác
-    nhỏ như đổi tên một task. Với dự án lớn, chi phí đó không thuộc về vòng đời của
-    một request, nên trên CPM_SYNC_TASK_THRESHOLD nó được đẩy sang Postgres jobs và gộp
-    trùng (xem services/durable_handlers.py).
-
-    `force_sync` là đường mà chính worker dùng; nếu không thì nó sẽ tự đẩy việc
-    sang chính mình mãi mãi.
-    """
+    """Tính lại đường găng, tiến độ và số liệu sprint. Trên CPM_SYNC_TASK_THRESHOLD thì đẩy sang
+    job nền; `force_sync` dành cho worker để tránh lặp vô hạn."""
     if isinstance(db.info, dict) and db.info.get("defer_cpm"):
         return
     project = await db.get(Project, project_id)
@@ -145,15 +136,7 @@ async def recalculate_task_hours(db: AsyncSession, task_id: int) -> float:
 
 
 async def recalculate_project_cost(db: AsyncSession, project_id: int) -> float:
-    """Cong don Project.actual_cost tu worklog x don gia gio cua tung nguoi.
-
-    `actual_cost` truoc day CHI duoc doc, khong noi nao ghi - nen phan theo doi
-    ngan sach o dashboard luon bao 0% da dung, tren moi du an, du co worklog hay
-    khong. `User.hourly_rate` von da ton tai; chi thieu buoc cong don nay.
-
-    Nguoi chua dat don gia gio duoc tinh la 0, chu khong lam hong ca phep cong:
-    mot chi phi thieu sot van tot hon mot con so bia ra.
-    """
+    """Cộng dồn Project.actual_cost từ worklog x đơn giá giờ; người chưa có đơn giá tính là 0."""
     from app.models.user import User
     from app.models.worklog import Worklog
 
@@ -179,21 +162,13 @@ async def recalculate_project_cost(db: AsyncSession, project_id: int) -> float:
 
 
 class SchedulingService:
-    """Truy vấn chỉ đọc trên lịch trình đã được tính ra.
-
-    Bản thân việc tính toán chạy nội tuyến ở mỗi thao tác ghi (recalculate_project
-    phía trên); lớp này chỉ đọc kết quả và trình bày nó.
-    """
+    """Truy vấn chỉ đọc trên lịch trình đã được tính ra."""
 
     def __init__(self, db: AsyncSession):
         self.db = db
 
     async def _ensure_within_cpm_limits(self, project_id: int) -> None:
-        """Từ chối bằng 422 `resource_limit_exceeded` nếu dự án vượt cap CPM.
-
-        Chỉ dùng COUNT, không nạp dòng nào. 409 vẫn dành riêng cho vòng phụ thuộc để
-        client phân biệt được hai loại lỗi.
-        """
+        """Từ chối bằng 422 `resource_limit_exceeded` nếu dự án vượt cap CPM."""
         task_count = await self.db.scalar(
             select(func.count()).select_from(Task).where(Task.project_id == project_id, Task.archived_at.is_(None))
         )
@@ -255,8 +230,7 @@ class SchedulingService:
         try:
             result = compute_cpm_for_project(tasks, dependencies)
         except ValueError as exc:
-            # Do thi co chu trinh: khong the tinh duong gang. Bao ro thay vi tra ve
-            # mot ket qua trong nhu that.
+            # Đồ thị có chu trình, không tính được đường găng: báo rõ thay vì trả kết quả sai.
             raise ConflictException(str(exc)) from exc
 
         anchor = project.start_date or min(

@@ -1,11 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-/**
- * Interceptor refresh: một trang bắn nhiều query cùng lúc sẽ cùng nhận 401 khi
- * access token hết hạn. Nếu mỗi request tự gọi refresh, refresh token bị xoay
- * vòng nhiều lần song song và cơ chế phát hiện replay ở backend sẽ đăng xuất
- * người dùng — đúng lúc lẽ ra phiên phải được gia hạn êm thấm.
- */
+/** Interceptor refresh: nhiều request cùng nhận 401 phải dùng chung một lần refresh, nếu không
+ * backend coi là replay và đăng xuất người dùng. */
 describe('api client', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
@@ -92,7 +88,7 @@ describe('api client', () => {
   })
 })
 
-// The refresh boundary must not restore a cleared or replaced client session.
+// Refresh không được khôi phục phiên client đã bị xóa hoặc thay thế.
 describe('refresh session races', () => {
   beforeEach(() => { vi.restoreAllMocks(); vi.resetModules() })
   it('restores overlapping cookie bootstraps with one refresh and two successful callers', async () => {
@@ -143,7 +139,7 @@ describe('refresh session races', () => {
     expect(await Promise.all(previous)).toEqual([false, false])
     expect(useAuthStore.getState().accessToken).toBe(boundary === 'logout' ? null : 'fixture-b')
     if (replacement) {
-      // Settling A must not erase B's pending entry; another B caller joins B.
+      // A hoàn tất không được xóa mục đang chờ của B; lời gọi B khác sẽ dùng chung với B.
       const another = bootstrapSession()
       await Promise.resolve()
       expect(completions).toHaveLength(2)

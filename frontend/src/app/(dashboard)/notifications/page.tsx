@@ -18,12 +18,7 @@ import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 
 const PAGE_SIZE = 25
 
-/**
- * Lịch sử thông báo đầy đủ, có phân trang.
- *
- * Trước đây chỉ có dropdown ở thanh header, giới hạn 30 mục và không có cách nào
- * xem xa hơn — thông báo cũ hơn thì đơn giản là không truy cập được.
- */
+/** Lịch sử thông báo đầy đủ, có phân trang. */
 export default function NotificationsPage() {
   const getApiErrorMessage = useApiErrorMessage()
   const [page, setPage] = useState(1)

@@ -25,11 +25,8 @@ function shouldRetry(failureCount: number, error: unknown): boolean {
   return failureCount < 2
 }
 
-/**
- * Theo dõi các job `scheduling.cpm` của dự án; khi một job chuyển sang `succeeded`
- * (kể cả job được gộp và chạy lại, nhận ra qua `updated_at` mới) thì invalidate CPM.
- * Lần nạp đầu chỉ ghi nhận trạng thái, không invalidate, vì query CPM vừa tải mới.
- */
+/** Invalidate CPM khi một job `scheduling.cpm` chuyển sang `succeeded`; lần nạp đầu chỉ ghi nhận
+ * trạng thái. */
 function useReloadWhenCPMJobSucceeds(projectId: number, jobs: DurableJob[] | undefined) {
   const client = useQueryClient()
   const seen = useRef<Map<number, string> | null>(null)

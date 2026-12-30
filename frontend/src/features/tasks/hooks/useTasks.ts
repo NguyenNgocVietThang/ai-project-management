@@ -8,9 +8,7 @@ import { durableJobKeys } from '@/features/jobs/hooks/useJobs'
 
 export const taskKeys = {
   all: ['tasks'] as const,
-  /** Mọi thứ thuộc về một dự án. Khoá invalidation nên dừng ở đây chứ không phải
-   *  ở `all`: invalidate `all` sẽ refetch danh sách task của MỌI dự án với MỌI bộ
-   *  lọc, nên một lần tick subtask cũng kéo theo refetch toàn bộ. */
+  /** Mọi thứ thuộc về một dự án; dừng invalidation ở đây để không refetch task của MỌI dự án. */
   project: (projectId: number) => [...taskKeys.all, 'project', projectId] as const,
   list: (projectId: number, params: TaskListParams) => [...taskKeys.project(projectId), 'list', params] as const,
   detail: (id: number) => [...taskKeys.all, 'detail', id] as const,
@@ -35,8 +33,7 @@ export function useActiveTimer() {
   return useQuery({
     queryKey: taskKeys.activeTimer,
     queryFn: taskService.activeTimer,
-    // Chỉ poll khi thực sự có timer đang chạy. Poll vô điều kiện mỗi 60 giây là
-    // một request nền cho mọi người dùng đang mở trang, hầu hết chẳng có timer nào.
+    // Chỉ poll khi thực sự có timer đang chạy.
     refetchInterval: (query) => (query.state.data ? 60_000 : false),
   })
 }

@@ -1,10 +1,5 @@
-"""Dựng tài liệu DOCX (SRS/BRD) từ mẫu cố định và nội dung JSON có cấu trúc.
-
-Hàm thuần, không gọi AI, không truy cập DB hay storage. Nội dung AI chỉ được điền
-vào các mục của mẫu; key lạ hoặc sai kiểu bị loại kèm cảnh báo (không raise), để
-một mục hỏng không làm hỏng cả tài liệu. Mục "Giả định và vấn đề mở" luôn sinh từ
-tham số ``assumptions`` (dữ liệu hồ sơ), không lấy từ nội dung AI.
-"""
+"""Dựng DOCX (SRS/BRD) từ mẫu cố định và nội dung JSON. Key lạ hoặc sai kiểu bị loại kèm cảnh
+báo, không raise."""
 from __future__ import annotations
 
 import io
@@ -197,17 +192,8 @@ def _normalize_table(
 def validate_content(
     template: DocumentTemplate, content: Mapping[str, Any] | None
 ) -> ContentValidation:
-    """Kiểm tra và chuẩn hóa nội dung AI theo mẫu.
-
-    Quy tắc: key không thuộc mẫu bị loại; mục ``group``/``assumptions`` không nhận
-    nội dung từ AI; giá trị sai kiểu bị loại cả mục. Mọi lần loại đều ghi cảnh báo,
-    không raise. Mục còn lại được chuẩn hóa:
-
-    - paragraph: list[str] (mỗi phần tử một đoạn văn)
-    - bullets: list[str]
-    - table: list[dict[key cột, str]]
-    - process: list[str] (đoạn mô tả tùy chọn)
-    """
+    """Kiểm tra và chuẩn hóa nội dung AI theo mẫu; giá trị không hợp lệ bị loại kèm cảnh báo,
+    không raise."""
     result = ContentValidation()
     if content is None:
         return result
@@ -296,11 +282,6 @@ def _normalize_steps(
         if row["name"] or row["description"]:
             rows.append(row)
     return rows
-
-
-# ---------------------------------------------------------------------------
-# Các hàm dựng phần tử DOCX
-# ---------------------------------------------------------------------------
 
 
 def _add_toc(document: DocxDocument, language: str) -> None:

@@ -14,8 +14,7 @@ export function NotificationBell() {
   const unread = data?.unread_count ?? 0
   const t = useTranslations('notifications')
 
-  // Đóng khi click ra ngoài, hoặc khi nhấn Escape. Trước đây chỉ có `mousedown`,
-  // nên người dùng bàn phím mở được bảng này mà không có cách nào đóng nó lại.
+  // Đóng khi click ra ngoài, hoặc khi nhấn Escape.
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) {
@@ -64,15 +63,13 @@ export function NotificationBell() {
         )}
       </button>
 
-      {/* Bảng dropdown */}
       {open && (
         <div
           id="notif-panel"
           role="dialog"
           aria-label={t('bellLabel')}
-          // Mobile: cố định cách hai mép 16px ngay dưới header (chuông không nằm sát
-          // mép phải nên neo right-0 sẽ tràn ra trái màn hình 375px).
-          // Từ sm: neo dưới nút chuông, rộng 22rem.
+          // Mobile: cố định cách hai mép 16px ngay dưới header (chuông không nằm sát mép phải nên
+          // neo right-0 sẽ tràn ra trái màn hình 375px).
           className="fixed inset-x-4 top-[4.5rem] z-50 origin-top-right animate-scale-in overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-soft-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[22rem]"
         >
           <NotificationPanel onClose={() => setOpen(false)} />

@@ -1,12 +1,7 @@
 'use client'
 
-/**
- * DonutChart – biểu đồ vành khuyên (Recharts PieChart)
- * Dùng cho: phân bố trạng thái task, phân tích ngân sách.
- * Hover (lát hoặc mục chú giải): lát được chọn nở ra 6px, các lát khác mờ còn 0.5,
- * nhãn giữa đổi sang tên + giá trị của lát; rời chuột thì về tổng mặc định.
- * Không dùng con trỏ/tooltip vì nhãn giữa đã hiển thị thông tin.
- */
+/** DonutChart – biểu đồ vành khuyên (Recharts PieChart) Dùng cho: phân bố trạng thái task, phân
+ * tích ngân sách. */
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
@@ -30,16 +25,12 @@ export interface DonutSlice {
 
 interface DonutChartProps {
   data: DonutSlice[]
-  /** Chữ hiển thị ở giữa biểu đồ donut */
   centerLabel?: string
   centerValue?: string | number
   height?: number
   showLegend?: boolean
-  /** Định dạng giá trị (nhãn giữa, chú giải sr-only); mặc định in nguyên số. */
   valueFormatter?: (value: number) => string
-  /** Chú thích cho danh sách sr-only mô tả dữ liệu. */
   summaryLabel?: string
-  /** Nội dung khi tổng bằng 0. */
   emptyLabel?: string
 }
 
@@ -148,7 +139,6 @@ export function DonutChart({
           </PieChart>
         </ResponsiveContainer>
       </div>
-      {/* Danh sách cho trình đọc màn hình: tên, giá trị và tỉ lệ từng lát. */}
       <ul className="sr-only" aria-label={summaryLabel ?? centerLabel ?? t('donutSummary')}>
         {data.map((entry) => (
           <li key={entry.name}>

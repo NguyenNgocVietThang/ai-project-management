@@ -1,7 +1,9 @@
--- Application uses its existing auth, NOT Supabase Auth. Run after all Alembic
--- migrations as database owner. App DB role must be owner/BYPASSRLS; NEVER expose it.
--- Disable Supabase Data API if not used. Defense in depth: deny anonymous and
--- authenticated Data API roles direct access to every application table.
+-- Ứng dụng dùng auth riêng, KHÔNG dùng Supabase Auth. Chạy sau mọi migration Alembic với quyền
+-- chủ DB.
+-- Role DB của ứng dụng phải là owner/BYPASSRLS; KHÔNG BAO GIỜ để lộ. Tắt Supabase Data API nếu
+-- không dùng.
+-- Phòng thủ nhiều lớp: cấm role anon và authenticated của Data API truy cập trực tiếp mọi bảng
+-- ứng dụng.
 do $$
 declare t record; role_name text;
 begin
@@ -16,7 +18,7 @@ begin
   end loop;
 end $$;
 
--- Create bucket in Dashboard Storage with Public OFF; adapter verifies private
--- flag before using it. No anon/authenticated storage object policy is needed:
--- only backend service-role access. Never make a bucket public to fix a403.
--- Existing MinIO objects must be copied explicitly before changing provider.
+-- Tạo bucket trong Dashboard Storage với Public OFF; adapter kiểm tra cờ private trước khi dùng.
+-- Không cần policy storage cho anon/authenticated: chỉ backend truy cập bằng service-role.
+-- Không bao giờ chuyển bucket sang public để sửa lỗi 403. Phải tự sao chép object từ MinIO trước
+-- khi đổi provider.

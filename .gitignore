@@ -1,19 +1,19 @@
-# Dependencies
+# Thư viện phụ thuộc
 node_modules/
 .pnp
 .pnp.js
 
-# Testing
+# Kiểm thử
 coverage/
 *.log
 
-# Production
+# Bản build
 dist/
 build/
 .next/
 out/
 
-# Environment
+# Biến môi trường
 .env
 .env.local
 .env.development.local
@@ -42,13 +42,13 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
-# Misc
+# Khác
 *.tsbuildinfo
 .turbo
 celerybeat-schedule*
 *.sqlite3
 
-# Graphify - commit graph.json + report + labels; ignore regenerable/heavy artifacts
+# Graphify: commit graph.json, report và labels; bỏ qua tệp nặng hoặc sinh lại được
 graphify-out/cache/
 graphify-out/graph.html
 graphify-out/manifest.json
@@ -57,15 +57,19 @@ graphify-out/wiki/
 graphify-out/obsidian/
 graphify-out/20*/
 
-# Ephemeral local Postgres verification cluster (never ship data/logs).
+# Cụm Postgres tạm để kiểm tra local (không đưa data/log lên).
 tasks/.postgres-test/
 tasks/.validation-libs/
 tasks/.render-validation.json
 
-# Claude Code / Codex local config + Word temp
+# Cấu hình local của Claude Code / Codex và tệp tạm của Word
 .claude/
 .codex/
 ~$*
 
-# Graphify: do thi lon, sinh lai bang graphify update
+# Graphify: đồ thị lớn, sinh lại bằng graphify update
 graphify-out/graph.json
+
+# Tài liệu Word cá nhân (đồ án, biểu mẫu)
+*.doc
+*.docx

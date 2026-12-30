@@ -102,7 +102,7 @@ async def change_project_member_role(
     service: ProjectServiceDep,
     current_user: CurrentVerifiedUser,
 ):
-    """Doi vai tro cua mot thanh vien du an ma khong lam mat lich su tham gia."""
+    """Đổi vai trò của một thành viên dự án mà không làm mất lịch sử tham gia."""
     return await service.change_member_role(project_id, user_id, body.role_id, current_user)
 
 

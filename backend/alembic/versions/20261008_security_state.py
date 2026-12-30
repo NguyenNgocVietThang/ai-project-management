@@ -1,4 +1,4 @@
-"""Keep revocation, one-time auth codes and abuse counters durable and server-only."""
+"""Lưu bền phía server việc thu hồi token, mã một lần và bộ đếm chống lạm dụng."""
 
 import sqlalchemy as sa
 
@@ -29,7 +29,7 @@ def upgrade() -> None:
     if op.get_bind().dialect.name == "postgresql":
         op.execute("ALTER TABLE security_states ENABLE ROW LEVEL SECURITY")
         op.execute("REVOKE ALL ON TABLE security_states FROM PUBLIC")
-        # Supabase default grants must not expose tokens or PKCE through its Data API.
+        # Quyền mặc định của Supabase không được để lộ token hay PKCE qua Data API.
         op.execute("""DO $$ BEGIN
             IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
                 REVOKE ALL ON TABLE security_states FROM anon;

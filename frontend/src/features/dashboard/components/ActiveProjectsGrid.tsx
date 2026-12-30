@@ -26,7 +26,6 @@ function ProgressBar({ value, toneClass = 'bg-primary' }: { value: number; toneC
   )
 }
 
-// Nhận className/style để Reveal gắn hiệu ứng trồi lên theo nhịp
 function ProjectCard({ project, className, style }: { project: ActiveProjectSummary; className?: string; style?: React.CSSProperties }) {
   const locale = useLocale()
   const t = useTranslations('home')
@@ -53,7 +52,6 @@ function ProjectCard({ project, className, style }: { project: ActiveProjectSumm
         <ProjectStatusBadge status={project.status} />
       </div>
 
-      {/* Tiến độ */}
       <div>
         <div className="mb-2 flex justify-between text-caption text-muted-foreground">
           <span>{t('progress')}</span>
@@ -64,7 +62,6 @@ function ProjectCard({ project, className, style }: { project: ActiveProjectSumm
         <ProgressBar value={project.progress_percent} />
       </div>
 
-      {/* Task */}
       <div className="flex items-center justify-between text-caption text-muted-foreground">
         <span>
           {t('taskCount')}:{' '}
@@ -81,7 +78,6 @@ function ProjectCard({ project, className, style }: { project: ActiveProjectSumm
         )}
       </div>
 
-      {/* Ngân sách */}
       {project.budget !== null && (
         <div>
           <div className="mb-2 flex justify-between text-caption text-muted-foreground">

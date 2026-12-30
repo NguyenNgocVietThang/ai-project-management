@@ -1,9 +1,4 @@
-"""Xoay vòng refresh token, phát hiện tái sử dụng, và thu hồi khi logout (Phase C1).
-
-Bản thân store dựa trên Redis được patch bỏ ở đây: các test này cố định logic
-quyết định trong AuthService, không phải phần lưu trữ. `revoke`/`is_revoked` được patch
-tại nơi chúng được *sử dụng* (app.services.auth_service), không phải nơi chúng được định nghĩa.
-"""
+"""Xoay vòng refresh token, phát hiện tái sử dụng, và thu hồi khi logout (Phase C1)."""
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 

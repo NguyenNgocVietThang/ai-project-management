@@ -1,11 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { useAuthStore } from './authStore'
 
-/**
- * Trước đây cả access lẫn refresh token nằm trong `localStorage` (zustand
- * `persist`) và access token còn được sao vào một cookie mà JavaScript đọc được.
- * Một lỗ hổng XSS duy nhất là đủ để chiếm phiên kéo dài nhiều ngày.
- */
+/** Token không được nằm trong localStorage hay cookie mà JS đọc được. */
 describe('authStore', () => {
   beforeEach(() => {
     localStorage.clear()

@@ -53,9 +53,6 @@ def _error_text(data: dict) -> str:
     return str(exc_info.value)
 
 
-# ---------- Ca hợp lệ ----------
-
-
 def test_valid_model_parses_and_strips_names():
     model = ProcessModel.model_validate(_valid())
     assert model.name == "Duyệt đơn nghỉ phép"
@@ -88,9 +85,6 @@ def test_blank_label_normalized_to_none():
     assert model.flows[0].label is None
 
 
-# ---------- Tham chiếu sai ----------
-
-
 def test_flow_to_unknown_node_rejected():
     data = _valid()
     data["flows"][1]["target"] = "ghost"
@@ -113,9 +107,6 @@ def test_self_loop_flow_rejected():
     data = _valid()
     data["flows"].append({"id": "f8", "source": "review", "target": "review"})
     assert "loop back to the same node" in _error_text(data)
-
-
-# ---------- Start / end ----------
 
 
 def test_missing_start_rejected():
@@ -142,9 +133,6 @@ def test_end_with_outgoing_flow_rejected():
     assert "must not have outgoing flows" in _error_text(data)
 
 
-# ---------- Id trùng ----------
-
-
 @pytest.mark.parametrize(
     "mutate",
     [
@@ -165,9 +153,6 @@ def test_invalid_id_format_rejected():
     data["lanes"][0]["id"] = "1 bad id"
     with pytest.raises(ValidationError):
         ProcessModel.model_validate(data)
-
-
-# ---------- Mồ côi / ngõ cụt ----------
 
 
 def test_orphan_node_rejected():
@@ -194,9 +179,6 @@ def test_closed_cycle_without_exit_rejected():
         {"id": "f10", "source": "loop_b", "target": "loop_a"},
     ]
     assert "cannot reach any end_event" in _error_text(data)
-
-
-# ---------- Trần kích thước, độ dài, key lạ ----------
 
 
 def test_too_many_lanes_rejected():
@@ -286,9 +268,6 @@ def test_unknown_node_type_rejected():
         ProcessModel.model_validate(data)
 
 
-# ---------- Cảnh báo (không chặn) ----------
-
-
 def test_unlabeled_exclusive_branches_are_warning_not_error():
     data = _valid()
     data["flows"][4].pop("label")
@@ -302,9 +281,6 @@ def test_empty_lane_warning():
     data["lanes"].append({"id": "lane_hr", "name": "Nhân sự"})
     warnings = lint_process_model(ProcessModel.model_validate(data))
     assert warnings == ["Lane 'lane_hr' has no nodes"]
-
-
-# ---------- Bảng các bước ----------
 
 
 def test_steps_table_bfs_order_and_content():
@@ -337,9 +313,6 @@ def test_steps_table_is_stable_and_covers_every_node_once():
     first = process_steps_table(model)
     assert first == process_steps_table(ProcessModel.model_validate(copy.deepcopy(data)))
     assert sorted(r["node_id"] for r in first) == sorted(n.id for n in model.nodes)
-
-
-# ---------- parse_process_model ----------
 
 
 def test_parse_from_fenced_string():

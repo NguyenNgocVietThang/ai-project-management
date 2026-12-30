@@ -77,7 +77,7 @@ export function ChatPanel({ projectId }: Props) {
     try {
       const sentOverSocket = sendMessage(content)
       if (!sentOverSocket) {
-        // Only fall back when the socket declined the send; never auto-retry an ambiguous send.
+        // Chỉ dùng đường dự phòng khi socket từ chối gửi; không tự gửi lại khi kết quả chưa rõ.
         const message = await postMessage.mutateAsync(content)
         appendLiveMessage(message)
       }
@@ -117,7 +117,6 @@ export function ChatPanel({ projectId }: Props) {
 
   return (
     <Card flush className="flex h-[calc(100dvh-260px)] min-h-[420px] flex-col overflow-hidden">
-      {/* ===== Đầu khung chat: tiêu đề + trạng thái kết nối WebSocket ===== */}
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <h2 className="text-h4">{t('chat.title')}</h2>
         <Badge tone={isConnected ? 'success' : 'neutral'} dot>
@@ -125,7 +124,6 @@ export function ChatPanel({ projectId }: Props) {
         </Badge>
       </div>
 
-      {/* ===== Vùng tin nhắn: tự cuộn, ô nhập luôn nằm ở đáy khung ===== */}
       <div ref={scrollRef} role="region" aria-label={t('chat.history')} tabIndex={0} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
         {history.hasNextPage && (
           <div className="flex justify-center pb-2">

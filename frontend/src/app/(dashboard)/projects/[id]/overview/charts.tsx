@@ -2,11 +2,7 @@
 
 import dynamic from 'next/dynamic'
 
-/** Recharts (~400KB) nằm sau ranh giới này.
- *
- *  `ssr: false` vì biểu đồ đo container để tự co giãn — render trên server chỉ tạo
- *  ra một lần vẽ thừa rồi bị thay ngay. Kết quả: thư viện nằm ở chunk riêng, tải
- *  sau lần vẽ đầu tiên thay vì chặn nó. */
+/** Tách Recharts (~400KB) thành chunk riêng; `ssr: false` vì biểu đồ phải đo container. */
 export const ProjectOverviewCharts = dynamic(
   () =>
     import('@/features/dashboard/components/ProjectOverviewCharts').then(

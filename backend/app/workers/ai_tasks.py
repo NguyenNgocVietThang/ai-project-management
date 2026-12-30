@@ -65,7 +65,7 @@ async def _generate_with_own_session(ai_request_id: int) -> dict:
 
 
 async def _run_generation(db, ai_request_id: int, prompt: str, user) -> int:
-    """Gọi AI, ghi Project/Phase/Task/Dependency thật rồi lưu AIOutput. Trả về project_id."""
+    """Gọi AI, ghi Project/Phase/Task/Dependency thật rồi lưu AIOutput."""
     from app.models.ai_output import AIOutput
     from app.services.ai.model_router import AITaskType, resolve_model
     from app.services.ai.project_generator import generate_project_from_prompt
@@ -89,7 +89,7 @@ async def _run_generation(db, ai_request_id: int, prompt: str, user) -> int:
 
 
 async def _persist_plan(db, plan: dict, user) -> "object":
-    # Keep the old Celery import path compatible with the durable implementation.
+    # Giữ đường import Celery cũ tương thích với bản job bền.
     from app.services.ai.persistence import _persist_plan as persist_plan
 
     return await persist_plan(db, plan, user)
@@ -98,13 +98,8 @@ async def _persist_plan(db, plan: dict, user) -> "object":
 async def _run_ai_job(
     ai_request_id: int, *, task_type, runner, to_output_json
 ) -> dict:
-    """Khung chung cho 4 job AI ở dưới (impact/schedule/resource/risk) — cùng
-    vòng đời với `_generate_with_own_session` ở trên (SOP-AI-001): tự mở
-    AsyncSessionLocal riêng, PENDING -> PROCESSING -> COMPLETED/FAILED, ghi
-    AIOutput khi xong. `runner(db, **input_data)` chạy logic AI thật;
-    `to_output_json(result)` chuyển kết quả thành dict JSON-serializable đúng
-    hình dạng mà frontend từng feature đã tự định nghĩa (xem các
-    `*.types.ts` tương ứng)."""
+    """Khung chung cho 4 job AI (impact/schedule/resource/risk): tự mở session, cập nhật trạng
+    thái, ghi AIOutput."""
     from app.models.ai_output import AIOutput
     from app.models.ai_request import AIRequest, AIRequestStatus
     from app.services.ai.model_router import resolve_model

@@ -1,10 +1,4 @@
-"""Gộp tài khoản qua OAuth phải dựa vào khẳng định của provider, không phải chuỗi email.
-
-Trước đây `_get_or_create_social_user` tìm thấy một tài khoản local trùng email là
-gắn thẳng provider_id vào đó và đặt `email_verified = True`. Bất kỳ ai tạo được một
-identity ở provider mang email của nạn nhân đều chiếm được tài khoản đó — kể cả tài
-khoản Admin — ngay ở lần đăng nhập đầu tiên, không có bước xác nhận nào.
-"""
+"""Gộp tài khoản qua OAuth phải dựa vào khẳng định của provider, không phải chuỗi email."""
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 

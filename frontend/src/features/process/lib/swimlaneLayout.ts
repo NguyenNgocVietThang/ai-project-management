@@ -1,19 +1,5 @@
-// Hàm bố cục swimlane thuần: không phụ thuộc React/DOM để kiểm thử độc lập và để
-// phía server (B4) có thể vẽ PNG theo cùng quy tắc.
-//
-// Quy tắc:
-// 1. Mỗi lane là một dải ngang, theo thứ tự `lanes`; node có lane_id lạ được gom
-//    vào một lane phụ cuối cùng (tên = lane_id).
-// 2. Hạng (cột) = đường dài nhất từ gốc trên đồ thị đã bỏ cạnh ngược. Gốc là các
-//    start_event (theo thứ tự nodes); node chưa thăm được duyệt tiếp như gốc mới.
-//    Cạnh ngược = cạnh tới node đang nằm trên ngăn xếp DFS (kể cả tự lặp); cạnh
-//    ngược không làm tăng hạng.
-// 3. Trong một lane, các node cùng hạng xếp chồng thành các hàng con theo thứ tự
-//    nodes; chiều cao lane = số hàng con lớn nhất * ROW_H.
-// 4. Tâm node: x = LANE_HEADER_W + rank*COL_W + COL_W/2; y = đỉnh lane + slot*ROW_H + ROW_H/2.
-// 5. Cạnh xuôi: ra cạnh phải nguồn, gấp khúc tại giữa hai node, vào cạnh trái đích.
-//    Cạnh cùng cột: đi dọc từ đáy/đỉnh. Cạnh ngược: ra đáy nguồn, đi xuống dưới
-//    rồi vòng về đáy đích. Nhãn đặt ở giữa đoạn giữa.
+// Bố cục swimlane thuần, không phụ thuộc React/DOM. Lane là dải ngang; cột của node = đường dài
+// nhất từ gốc trên đồ thị đã bỏ cạnh ngược; cạnh ngược đi vòng bên dưới.
 import type { ProcessFlow, ProcessModelGraph, ProcessNode, ProcessNodeType } from '@/features/process/types'
 
 export const LANE_HEADER_W = 120

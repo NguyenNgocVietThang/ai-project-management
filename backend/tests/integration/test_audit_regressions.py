@@ -1,4 +1,4 @@
-"""Regression checks for populated Phase 2 flows found during the project audit."""
+"""Test hồi quy cho các luồng Phase 2 có dữ liệu, phát hiện khi rà soát dự án."""
 
 from datetime import UTC, datetime
 
@@ -140,7 +140,7 @@ async def test_ai_broker_outage_still_enqueues_transactional_durable_job(
     assert job.owner_id == owner.id
     assert job.payload == {"ai_request_id": request.id}
     await session.commit()
-    # The queue is persisted independently of any running Celery broker.
+    # Hàng đợi được lưu độc lập với mọi Celery broker đang chạy.
     await session.refresh(job)
     assert job.status == "queued"
 

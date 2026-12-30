@@ -7,8 +7,7 @@ import { useTranslations } from 'next-intl'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { cn } from '@/lib/utils'
 
-/* Nhãn động cho các đoạn URL là ID (tên dự án, tên danh mục, mã CR...).
-   Trang con đăng ký nhãn qua useBreadcrumbLabel; mặc định hiện "#<id>". */
+/* Nhãn động cho các đoạn URL là ID (tên dự án, tên danh mục, mã CR...). */
 type LabelMap = Record<string, string>
 const BreadcrumbContext = createContext<{ labels: LabelMap; setLabel: (href: string, label: string | null) => void } | null>(null)
 
@@ -40,7 +39,6 @@ export function useBreadcrumbLabel(href: string, label: string | undefined | nul
   }, [setLabel, href, label])
 }
 
-// Ánh xạ đoạn URL tĩnh -> khoá i18n.
 const NAV_SEGMENTS = new Set(['dashboard', 'projects', 'portfolios', 'admin', 'notifications', 'profile'])
 const PROJECT_SEGMENTS: Record<string, string> = {
   overview: 'overview', wbs: 'wbs', tasks: 'tasks', gantt: 'gantt', timesheet: 'timesheet', members: 'members', chat: 'chat',
@@ -50,10 +48,7 @@ const ADMIN_SEGMENTS = new Set(['users', 'roles', 'audit'])
 
 interface Crumb { href: string; label: string }
 
-/**
- * Breadcrumb tự suy ra từ pathname. Trên mobile chỉ hiện mục cha gần nhất +
- * trang hiện tại để không tràn dòng; desktop hiện đủ đường dẫn.
- */
+/** Breadcrumb tự suy ra từ pathname. */
 export function Breadcrumbs({ className }: { className?: string }) {
   const pathname = usePathname()
   const context = useContext(BreadcrumbContext)
@@ -87,7 +82,6 @@ export function Breadcrumbs({ className }: { className?: string }) {
         </li>
         {crumbs.map((crumb, index) => {
           const last = index === crumbs.length - 1
-          // Mobile: chỉ giữ 2 mục cuối.
           const hiddenOnMobile = index < crumbs.length - 2
           return (
             <li key={crumb.href} className={cn('flex min-w-0 items-center gap-1', hiddenOnMobile && 'hidden md:flex')}>

@@ -1,9 +1,4 @@
-"""Hình dạng schema và truy vấn — những thứ hỏng âm thầm, không gây lỗi.
-
-Không lỗi nào ở đây làm chương trình dừng: bộ lọc chỉ trả sai kết quả, truy vấn
-chỉ chậm hơn, `autogenerate` chỉ lặng lẽ đề nghị xoá index. Tất cả đều cần được
-khẳng định tường minh.
-"""
+"""Hình dạng schema và truy vấn — những thứ hỏng âm thầm, không gây lỗi."""
 from sqlalchemy import select
 from sqlalchemy.dialects import postgresql
 

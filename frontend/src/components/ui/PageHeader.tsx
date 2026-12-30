@@ -6,7 +6,6 @@ interface PageHeaderProps {
   description?: React.ReactNode
   /** Nhóm nút bên phải: đặt CTA chính (variant default) ở cuối, tối đa 2 nút phụ. */
   actions?: React.ReactNode
-  /** Badge/trạng thái hiển thị phía trên tiêu đề. */
   meta?: React.ReactNode
   /** Giữ để tương thích; tiêu đề không còn hiệu ứng chữ. */
   animate?: boolean

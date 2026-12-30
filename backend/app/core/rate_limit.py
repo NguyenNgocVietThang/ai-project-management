@@ -1,17 +1,5 @@
-"""Rate limiter dùng chung cho các endpoint dễ bị lạm dụng (auth, search, upload).
-
-Database mode dùng counter Postgres bền vững và không fallback khi DB lỗi.
-Nhánh Redis dưới đây giữ chế độ development hiện có.
-
-Được hỗ trợ bởi cùng một instance Redis với bus pub/sub của WebSocket (REDIS_URL, db 0)
-để bộ đếm được chia sẻ giữa các worker uvicorn — một limiter trong tiến trình sẽ cho phép
-kẻ tấn công nhân hạn mức của họ lên theo số lượng worker.
-
-Được áp dụng theo từng route qua `@limiter.limit(...)` thay vì như một middleware bao trùm,
-vì các hạn mức hữu ích khác nhau tới vài bậc độ lớn (một lần thử login so với một
-lần poll dashboard). Các route mang một hạn mức phải khai báo tham số `request: Request`
-— slowapi đọc client key từ nó.
-"""
+"""Rate limiter dùng chung cho các endpoint dễ bị lạm dụng. Route có hạn mức phải khai báo
+`request: Request` để slowapi đọc client key."""
 import functools
 import inspect
 import time
@@ -58,18 +46,14 @@ APP_CONFIG_LIMIT = "60/minute"
 
 
 def client_key(request: Request) -> str:
-    """Use a stable IP; unverified Bearer strings must not create new budgets."""
+    """Giữ decorator của Slowapi, thêm nhánh async bền vững: chỉ gọi endpoint sau khi counter
+    atomic đã commit."""
     address = resolve_client_ip(request, trust_proxy_headers=settings.TRUST_PROXY_HEADERS)
     return f"ip:{address or get_remote_address(request)}"
 
 
 class SecurityLimiter(Limiter):
-    """Preserve Slowapi decorators, with an async durable path in database mode.
-
-    Slowapi's storage contract is synchronous. Using its Redis fallback here would
-    reset security counters across restart; the database branch calls the original
-    async endpoint only after a committed atomic counter update instead.
-    """
+    """Giữ decorator của Slowapi, thêm nhánh async bền vững cho database mode."""
 
     def limit(self, limit_value, key_func=None, per_method=False, methods=None,
               error_message=None, exempt_when=None, cost=1, override_defaults=True):
@@ -128,9 +112,8 @@ limiter = SecurityLimiter(
     key_func=client_key,
     storage_uri=settings.REDIS_URL,
     strategy="fixed-window",
-    # Tắt vì slowapi chèn header X-RateLimit-* bằng cách sửa giá trị endpoint trả về, chỉ
-    # chạy với handler trả Response (ở đây là Pydantic model). Đường 429 vẫn có Retry-After
-    # từ rate_limit_exceeded_handler.
+    # Tắt vì slowapi chèn header X-RateLimit-* bằng cách sửa giá trị endpoint trả về, chỉ chạy với
+    # handler trả Response (ở đây là Pydantic model).
     headers_enabled=False,
     # Redis sập phải suy giảm về đếm cục bộ, không bao giờ thành lỗi 500 khi
     # thử login — bus WS cũng đã coi Redis là soft-fail vì lý do tương tự.
@@ -140,12 +123,7 @@ limiter = SecurityLimiter(
 
 
 def _retry_after_seconds(request: Request, exc: RateLimitExceeded) -> int:
-    """Số giây cho tới khi cửa sổ của caller được reset.
-
-    Ưu tiên số liệu cửa sổ trực tiếp để giá trị thu nhỏ khi cửa sổ vơi dần;
-    quay lại dùng toàn bộ chu kỳ của hạn mức nếu không truy vấn được storage
-    (fallback trong bộ nhớ sau một cú gián đoạn Redis chẳng hạn).
-    """
+    """Số giây cho tới khi cửa sổ của caller được reset."""
     view_limit = getattr(request.state, "view_rate_limit", None)
     if view_limit is not None:
         try:
@@ -159,11 +137,7 @@ def _retry_after_seconds(request: Request, exc: RateLimitExceeded) -> int:
 
 
 def rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded) -> Response:
-    """429 theo cùng hình dạng `{"detail": ...}` như mọi lỗi khác trong API này.
-
-    Cố tình không cho biết hạn mức nào đã bị chạm — điều đó nói cho kẻ tấn công biết
-    họ có thể retry nhanh đến đâu mà không kích hoạt nó.
-    """
+    """429 dạng `{"detail": ...}`; cố tình không cho biết hạn mức nào đã bị chạm."""
     return JSONResponse(
         {"detail": "Too many requests. Please slow down and try again later."},
         status_code=429,

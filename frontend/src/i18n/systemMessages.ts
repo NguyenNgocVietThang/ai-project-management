@@ -2,8 +2,8 @@ import { formatDate, formatStatus } from '@/lib/format'
 
 type Translate = (key: string, values?: Record<string, string | number>) => string
 
-/** Match only known server templates, keeping quoted names and free text intact.
- * Unknown notifications may contain user content and must remain unchanged. */
+/** Chỉ khớp mẫu thông báo đã biết của server; thông báo lạ có thể chứa nội dung người dùng nên
+ * giữ nguyên. */
 export function localizeSystemText(text: string, t: Translate, locale: string): string {
   const fixed: Record<string, string> = {
     'New task assigned': 'assignedTitle', 'Task assigned to you': 'assignedTitle',

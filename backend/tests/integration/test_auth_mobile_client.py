@@ -1,8 +1,4 @@
-"""Chế độ auth cho app Android (`X-Client: android`).
-
-Web giữ nguyên hành vi: refresh token chỉ nằm trong cookie httpOnly, không bao giờ ở body.
-App di động không có kho cookie nên nhận refresh token trong body.
-"""
+"""Chế độ auth cho app Android (`X-Client: android`)."""
 from unittest.mock import AsyncMock, patch
 
 import pytest

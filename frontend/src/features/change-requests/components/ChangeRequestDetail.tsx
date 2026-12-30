@@ -50,7 +50,6 @@ const LAYOUT_CLASSES = {
   embedded: 'grid min-w-0 gap-6 2xl:grid-cols-[minmax(0,1fr)_320px]',
 } as const
 
-/** Một cặp nhãn - giá trị trong khối thông tin bên phải. */
 function MetaRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
@@ -100,7 +99,6 @@ export function ChangeRequestDetail({
   }, [changeRequestId])
 
   if (query.isLoading) {
-    // Khung xương cùng bố cục 2 cột với nội dung thật để tránh nhảy trang.
     return (
       <SkeletonRegion label={tw('loadingChangeRequest')} className={LAYOUT_CLASSES[variant]}>
         <div className="min-w-0 space-y-6">
@@ -143,7 +141,6 @@ export function ChangeRequestDetail({
 
   return (
     <div className={LAYOUT_CLASSES[variant]}>
-      {/* ===== Cột chính: nội dung CR và phân tích tác động AI ===== */}
       <div className="min-w-0 space-y-6">
         <Card as="article" aria-labelledby={`cr-title-${changeRequest.id}`}>
           <CardHeader>
@@ -235,7 +232,6 @@ export function ChangeRequestDetail({
             {jobId && job.isError && <Alert>{getApiErrorMessage(job.error)}</Alert>}
 
             {isAnalyzing && (
-              // Khung xương có hình dạng của báo cáo tác động trong lúc job AI chạy.
               <div role="status" className="space-y-4 rounded-lg border border-dashed p-4">
                 <p className="text-body-sm text-muted-foreground">{tw('analyzingImpact')}</p>
                 <div aria-hidden="true" className="space-y-3">
@@ -293,7 +289,6 @@ export function ChangeRequestDetail({
         </Card>
       </div>
 
-      {/* ===== Cột phụ: thông tin meta và chuỗi phê duyệt ===== */}
       <aside className="min-w-0 space-y-6">
         <Card>
           <CardTitle as={variant === 'page' ? 'h3' : 'h4'} className="mb-4">{tw('details')}</CardTitle>

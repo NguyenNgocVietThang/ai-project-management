@@ -1,10 +1,6 @@
 'use client'
 
-/**
- * ChartTooltip – tooltip dùng chung cho các biểu đồ Recharts.
- * Thẻ nhỏ có ô màu cho từng chuỗi (kèm tên chuỗi, không chỉ dựa vào màu),
- * số dùng `tabular-nums` để không nhảy khi rê chuột, hiện nhanh với `animate-scale-in`.
- */
+/** ChartTooltip – tooltip dùng chung cho các biểu đồ Recharts. */
 import type { ReactNode } from 'react'
 
 export interface ChartTooltipEntry {
@@ -22,9 +18,7 @@ export interface ChartTooltipProps {
   active?: boolean
   payload?: ChartTooltipEntry[]
   label?: ReactNode
-  /** Định dạng giá trị hiển thị cho từng dòng. */
   valueFormatter?: (value: number | string, entry: ChartTooltipEntry) => ReactNode
-  /** Định dạng tiêu đề (nhãn trục X hoặc tên lát). */
   labelFormatter?: (label: ReactNode, payload: ChartTooltipEntry[]) => ReactNode
   /** Ẩn tiêu đề, hữu ích cho donut vì tên lát đã có trong dòng. */
   hideLabel?: boolean

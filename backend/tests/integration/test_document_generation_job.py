@@ -343,8 +343,6 @@ async def test_no_brief_role_pending_and_quota_rules(session, make_user, seed_ro
     assert (exc.value.status_code, exc.value.detail) == (429, "ai_quota_exceeded")
 
 
-# --- B4: sơ đồ quy trình PNG trong SRS/BRD ---------------------------------
-
 async def _add_process(session, project, users):
     from app.models.process_model import ProcessModelRecord
     from tests.unit.test_process_png import build_model

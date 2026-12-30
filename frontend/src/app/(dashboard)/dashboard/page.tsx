@@ -41,7 +41,6 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Tiêu đề nêu ngữ cảnh (tên trang + ngày), không chào hỏi */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-h1">{t('title')}</h1>

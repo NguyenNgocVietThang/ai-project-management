@@ -31,7 +31,6 @@ export default function ProjectSettingsPage() {
   const deleteMutation = useDeleteProject()
 
   if (project.isLoading) {
-    // Khung xương mô phỏng form: các cặp nhãn + ô nhập xếp 2 cột.
     return (
       <div className="space-y-8">
         {HEADER}
@@ -71,7 +70,6 @@ export default function ProjectSettingsPage() {
     <div className="space-y-8">
       {HEADER}
 
-      {/* ===== Thông tin chung: CTA chính là nút lưu trong ProjectForm ===== */}
       <Card as="section" aria-labelledby="settings-general">
         <CardHeader className="mb-6">
           <div className="min-w-0">
@@ -90,7 +88,6 @@ export default function ProjectSettingsPage() {
         />
       </Card>
 
-      {/* ===== Vùng nguy hiểm: tách riêng cuối trang, viền đỏ ===== */}
       {project.data.capabilities.can_delete && (
         <Card as="section" aria-labelledby="settings-danger" className="border-destructive/40 bg-destructive/5 shadow-none">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

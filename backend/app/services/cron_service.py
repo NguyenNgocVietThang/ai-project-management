@@ -1,4 +1,4 @@
-"""Daily schedules use Vietnam dates; catch up only today's bounded window."""
+"""Lịch hằng ngày theo ngày Việt Nam; chỉ chạy bù trong khung của hôm nay."""
 import asyncio
 from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
@@ -42,7 +42,7 @@ async def run_daily_batch(ctx):
                 if user is None or not user.is_active or not user.email_verified:
                     continue
                 await AIService(db)._queue(AIRequestType.RISK_ANALYSIS, {"project_id": project.id}, user, project_id=project.id, message="Daily risk scan queued", request_key=f"cron-risk:{day}:{project.id}")
-                # Expiry prevents an old queued scan from running after a long pause.
+                # Hạn dùng ngăn lượt quét cũ trong hàng đợi chạy sau thời gian dừng dài.
                 from app.models.job import Job
                 risk_job = await db.scalar(select(Job).where(Job.dedupe_key == f"ai:{user.id}:RISK_ANALYSIS:cron-risk:{day}:{project.id}"))
                 risk_job.expires_at = job.expires_at
@@ -64,7 +64,7 @@ async def run_daily_batch(ctx):
 
 
 async def catchup_loop(session_factory, stop):
-    # This loop has no inbound HTTP ping; sleeping Render remains asleep.
+    # Vòng lặp này không ping HTTP vào; Render đang ngủ vẫn ngủ.
     while not stop.is_set():
         try:
             async with session_factory() as db, db.begin():

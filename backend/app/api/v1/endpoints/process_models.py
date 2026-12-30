@@ -1,8 +1,4 @@
-"""B2: API quy trình nghiệp vụ (BPMN rút gọn) do AI sinh từ hồ sơ yêu cầu.
-
-- POST sinh quy trình: 202 kèm job_id; 200 khi hồ sơ thiếu dữ liệu (needs_clarification).
-- GET quy trình mới nhất: mọi thành viên dự án; 404 khi chưa có.
-"""
+"""B2: API quy trình nghiệp vụ (BPMN rút gọn) do AI sinh từ hồ sơ yêu cầu."""
 
 from typing import Annotated
 

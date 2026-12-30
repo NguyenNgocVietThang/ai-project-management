@@ -1,9 +1,4 @@
-"""D1: mẫu SRS/BRD và bộ dựng DOCX thuần.
-
-Đọc lại DOCX bằng python-docx để kiểm tra: tiêu đề đúng cấp, mục lục (field TOC),
-bảng yêu cầu chức năng, mục giả định sinh từ hồ sơ, loại key lạ, ngôn ngữ vi/en,
-chèn ảnh PNG và bảng bước dự phòng.
-"""
+"""D1: mẫu SRS/BRD và bộ dựng DOCX thuần."""
 import io
 import struct
 import zlib
@@ -118,11 +113,6 @@ def _rows(table) -> list[list[str]]:
     return [[cell.text for cell in row.cells] for row in table.rows]
 
 
-# ---------------------------------------------------------------------------
-# Mẫu và ánh xạ hồ sơ
-# ---------------------------------------------------------------------------
-
-
 def test_templates_have_unique_keys_and_valid_structure():
     for template in (SRS_TEMPLATE, BRD_TEMPLATE):
         keys = template.section_keys
@@ -160,11 +150,6 @@ def test_missing_brief_items_counts_only_clear_and_assumed():
             ("goals", "stakeholders", "in_scope", "key_features", "constraints", "success_criteria")}
     assert missing_brief_items(BRD_TEMPLATE, full) == []
     assert "out_of_scope" not in missing_brief_items(BRD_TEMPLATE, {})
-
-
-# ---------------------------------------------------------------------------
-# Dựng DOCX
-# ---------------------------------------------------------------------------
 
 
 def test_docx_opens_with_title_toc_and_heading_levels():

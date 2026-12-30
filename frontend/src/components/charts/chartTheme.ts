@@ -1,12 +1,6 @@
 'use client'
 
-/**
- * chartTheme – cấu hình dùng chung cho mọi biểu đồ Recharts.
- * - Màu lấy từ biến CSS của theme nên tự đổi theo light/dark, không hard-code hex.
- * - Preset con trỏ (cursor) theo từng loại biểu đồ: đường dọc nét đứt cho line/area,
- *   cột nền bo góc cho bar dọc, dải ngang cho bar ngang.
- * - Hook `usePrefersReducedMotion` để tắt animation khi người dùng yêu cầu giảm chuyển động.
- */
+/** chartTheme – cấu hình dùng chung cho mọi biểu đồ Recharts. */
 import { createElement, useEffect, useState } from 'react'
 
 /** Bảng màu ngữ nghĩa (chuỗi CSS dùng trực tiếp cho fill/stroke của SVG). */
@@ -48,7 +42,6 @@ export function colorForStatus(status: string, index = 0): string {
   return statusColors[status.toUpperCase()] ?? seriesPalette[index % seriesPalette.length]
 }
 
-/** Kiểu chữ cho nhãn trục. */
 export const axisTick = { fill: 'hsl(var(--muted-foreground))', fontSize: 11, fontFamily: 'var(--font-mono)' } as const
 
 /** Props chung cho XAxis/YAxis: không vạch, không đường trục, chữ muted. */
@@ -58,29 +51,23 @@ export const axisProps = {
   axisLine: false,
 } as const
 
-/** Props chung cho CartesianGrid. */
 export const gridProps = {
   stroke: chartColors.grid,
   strokeOpacity: 0.7,
 } as const
 
-/** Con trỏ dọc nét đứt cho biểu đồ đường/vùng. */
 export const lineCursor = {
   stroke: chartColors.muted,
   strokeWidth: 1,
   strokeDasharray: '4 4',
 } as const
 
-/** Chấm nổi bật khi hover điểm trên đường. */
 export const lineActiveDot = { r: 6, strokeWidth: 2, stroke: chartColors.surface } as const
 
-/** Thời lượng animation vào (ms). */
 export const ANIMATION_DURATION = 600
 
-/** Độ mờ của các phần tử không được hover. */
 export const DIM_OPACITY = 0.45
 
-/** Chuyển tiếp độ mờ dùng cho Cell khi hover. */
 export const opacityTransition = { transition: 'opacity 200ms' } as const
 
 interface CursorShapeProps {
@@ -110,7 +97,6 @@ export function BandCursor({ x = 0, y = 0, width = 0, height = 0 }: CursorShapeP
   })
 }
 
-/** Truy vấn media cho giảm chuyển động. */
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 /**

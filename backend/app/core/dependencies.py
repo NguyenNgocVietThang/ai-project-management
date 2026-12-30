@@ -61,18 +61,8 @@ async def get_current_user_media(
     request: Request,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> User:
-    """Xác thực cho các route mà trình duyệt tự fetch (<img src>, <a href>).
-
-    Các request đó không mang Authorization header, nên hàm này cũng chấp nhận
-    cookie media (xem app/core/auth_cookies.py). Cookie đó là httpOnly và bó path
-    vào chính các route user, nên XSS không đọc được nó và nó không đi kèm bất kỳ
-    request nào khác — khác với cookie `auth-token` mà JavaScript đọc được trước đây.
-
-    Nó mở rộng nơi token có thể đến từ đâu, chứ không thay đổi điều gì được coi là
-    hợp lệ — vẫn áp dụng các kiểm tra decode + revocation + auth_version + is_active
-    như nhau. Xác thực bằng cookie ở đây là an toàn vì các route này là GET chỉ đọc,
-    nên không có thay đổi trạng thái nào có thể bị CSRF.
-    """
+    """Xác thực cho các route mà trình duyệt tự fetch (<img src>, <a href>), chấp nhận thêm
+    cookie media. Chỉ dùng cho GET chỉ đọc để tránh CSRF."""
     token: str | None = None
     authorization = request.headers.get("authorization", "")
     if authorization.lower().startswith("bearer "):
@@ -85,16 +75,7 @@ async def get_current_user_media(
 
 
 async def get_current_verified_user(current_user: "CurrentUser") -> User:
-    """Yêu cầu địa chỉ email đã được xác nhận.
-
-    Việc đăng ký gửi một link xác minh, nhưng trước đây không có gì kiểm tra kết quả,
-    nên toàn bộ luồng chỉ mang tính trang trí: bất kỳ ai cũng có thể đăng ký bằng một địa chỉ họ
-    không kiểm soát và ngay lập tức tạo project, mời thành viên và đăng trong chat —
-    mỗi việc đó đều gửi mail trông như đến từ hệ thống này.
-
-    Các route chỉ đọc và bản thân các endpoint xác minh vẫn mở cho
-    người dùng chưa xác minh để họ vẫn xem được hồ sơ và yêu cầu gửi lại email.
-    """
+    """Yêu cầu địa chỉ email đã được xác nhận."""
     if not current_user.email_verified:
         raise ForbiddenException(
             "Please verify your email address before performing this action"
@@ -115,10 +96,7 @@ async def get_current_active_superuser(current_user: CurrentUser) -> User:
 
 
 def require_roles(*roles: str):
-    """Dependency factory: Yêu cầu user có một trong các role được chỉ định.
-
-    Superuser luôn vượt qua, bất kể role được gán là gì.
-    """
+    """Dependency factory: Yêu cầu user có một trong các role được chỉ định."""
     async def role_checker(current_user: CurrentUser) -> User:
         if current_user.is_superuser:
             return current_user
@@ -130,11 +108,8 @@ def require_roles(*roles: str):
 
 
 def require_permissions(*permissions: str):
-    """Dependency factory: Yêu cầu user nắm giữ một trong các permission "resource:action"
-    đã cho (qua bất kỳ role nào của họ). Superuser luôn vượt qua.
-
-    Ví dụ: Depends(require_permissions("project:create", "project:update"))
-    """
+    """Dependency factory: Yêu cầu user nắm giữ một trong các permission "resource:action" đã cho
+    (qua bất kỳ role nào của họ)."""
     async def permission_checker(current_user: CurrentUser) -> User:
         if current_user.is_superuser:
             return current_user

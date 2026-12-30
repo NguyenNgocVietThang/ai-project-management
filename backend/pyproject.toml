@@ -15,10 +15,8 @@ select = ["E", "F", "W", "I", "N", "UP"]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
-# Quan he SQLAlchemy dung forward reference dang chuoi (Mapped["User"]) duoc phan
-# giai luc cau hinh mapper, khong phai luc import. Ruff khong theo duoc chuoi do
-# nen bao undefined-name cho moi quan he trong tang model. Chung khong phai loi -
-# app import duoc va bo test chung minh mapper cau hinh dung.
+# Quan hệ SQLAlchemy dùng forward reference dạng chuỗi mà Ruff không theo được, nên undefined-name
+# ở tầng model là báo nhầm.
 "app/models/*.py" = ["F821"]
 
 [tool.mypy]

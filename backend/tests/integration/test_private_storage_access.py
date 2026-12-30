@@ -60,8 +60,8 @@ async def test_supabase_avatar_roundtrip_keeps_ownership_and_size_limits(
             )
             assert oversized.status_code == 400
             assert len(objects) == 1
-            # The real media authentication dependency runs, including token decoding
-            # and active/version checks; only Redis revocation is replaced.
+            # Chạy dependency xác thực media thật, gồm giải mã token và kiểm tra active/version;
+            # chỉ thay phần thu hồi qua Redis.
             monkeypatch.setattr("app.core.dependencies.is_revoked", AsyncMock(return_value=False))
             token = create_access_token({"sub": str(owner.id), "ver": owner.auth_version})
             download = await client.get(
@@ -80,7 +80,7 @@ async def test_supabase_avatar_roundtrip_keeps_ownership_and_size_limits(
             assert response.status_code == 200
             assert other.avatar_storage_key.startswith(f"avatars/{other.id}/")
             assert owner.avatar_storage_key != other.avatar_storage_key
-            # Arbitrary user IDs have no avatar mutation route.
+            # Không có route sửa avatar theo user ID tùy ý.
             forbidden = await client.post(
                 f"/api/v1/users/{owner.id}/avatar",
                 files={"file": ("a.png", raw.getvalue(), "image/png")},

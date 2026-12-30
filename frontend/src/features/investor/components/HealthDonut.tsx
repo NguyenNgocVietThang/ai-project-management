@@ -7,7 +7,6 @@ import { HEALTH_COLORS } from './metricFormat'
 
 const ORDER: HealthKey[] = ['on_track', 'at_risk', 'off_track', 'unknown']
 
-/** Phân bố sức khỏe dự án trong portfolio. */
 export function HealthDonut({ distribution }: { distribution: Record<HealthKey, number> }) {
   const t = useTranslations('investor')
   const data = ORDER.map((key) => ({ name: t(`health.${key}`), value: distribution[key] ?? 0, color: HEALTH_COLORS[key] }))

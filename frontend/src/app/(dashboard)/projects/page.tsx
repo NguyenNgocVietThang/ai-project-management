@@ -74,7 +74,6 @@ export default function ProjectsPage() {
       </>}
     />
     {inviteFailures.length > 0 && <Alert>{tw('invitationFailure', { names: inviteFailures.join(', ') })}</Alert>}
-    {/* Thanh bộ lọc: 1 cột trên mobile, 2 cột tablet, 4 cột desktop */}
     <Card className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
       <div className="relative self-end">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />

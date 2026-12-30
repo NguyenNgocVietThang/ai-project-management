@@ -1,17 +1,5 @@
-"""Phiên bản dự án: chụp snapshot, baseline và khôi phục (srs.md, mục VER).
-
-- Snapshot gồm phases, sprints, epics, milestones, tasks, dependencies;
-  KHÔNG gồm worklog/comment/subtask/assignment và KHÔNG lưu trường CPM.
-- `create_snapshot` chạy trong transaction của caller (không commit). Khóa hàng dự án
-  (`SELECT ... FOR UPDATE` trên PostgreSQL) tuần tự hóa việc tạo phiên bản và cấp số phiên
-  bản (max+1 dưới khóa, thêm unique constraint `uq_project_version` làm chốt chặn cuối).
-- Giới hạn: khóa dự án chỉ tuần tự hóa các lần tạo phiên bản với nhau; các ghi task/phase
-  thông thường không lấy khóa này. Ở mức READ COMMITTED mặc định, mỗi câu SELECT thấy dữ liệu
-  đã commit tại thời điểm chạy câu đó, nên một ghi đồng thời commit giữa các câu SELECT có thể
-  làm snapshot lệch nhẹ giữa các bảng. Muốn tuyệt đối nhất quán cần REPEATABLE READ cho cả
-  transaction, không đổi được giữa chừng ở đây.
-- `kind` lưu trong snapshot JSON (không thêm cột) để tránh migration.
-"""
+"""Phiên bản dự án: snapshot, baseline và khôi phục. `create_snapshot` không commit, khóa hàng dự
+án để cấp số phiên bản; ghi đồng thời có thể làm snapshot lệch nhẹ giữa các bảng."""
 import hashlib
 import hmac
 import json

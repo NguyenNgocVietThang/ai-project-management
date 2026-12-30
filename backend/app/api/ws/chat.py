@@ -14,8 +14,7 @@ from app.services.chat_service import ChatService
 
 chat_ws_router = APIRouter()
 
-# Kiểm soát flood theo từng socket. Các REST endpoint đã được slowapi lo, nhưng một
-# WebSocket là một request rồi mang theo vô số tin nhắn, nên nó cần budget riêng.
+# Kiểm soát flood theo từng socket.
 MAX_MESSAGES_PER_WINDOW = 10
 RATE_WINDOW_SECONDS = 10
 # ChatMessageCreate giới hạn content ở 4000 ký tự; từ chối bất cứ thứ gì vượt quá xa
@@ -40,12 +39,8 @@ class _MessageBudget:
 
 
 async def _is_still_a_member(project_id: int, user) -> bool:
-    """Người dùng còn quyền truy cập dự án này không.
-
-    Được watchdog gọi định kỳ. Nếu không có nó, một người bị xoá khỏi dự án vẫn
-    tiếp tục nhận mọi tin nhắn của kênh cho tới khi họ tự đóng tab — có thể là
-    nhiều ngày. Chiều gửi vốn đã an toàn vì create_message kiểm tra lại mỗi lần.
-    """
+    """Người dùng còn quyền truy cập dự án không; watchdog gọi định kỳ để ngắt người đã bị xoá
+    khỏi dự án."""
     from app.services.phase2_common import get_project_context
 
     try:

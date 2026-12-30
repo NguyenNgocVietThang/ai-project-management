@@ -21,7 +21,7 @@ class ReportSource(str, enum.Enum):
 
 
 class ImpactReport(Base):
-    """Báo cáo tác động của một CR. Chỉ mang tính tư vấn, không có giá trị quyết định."""
+    """Báo cáo tác động của một CR."""
 
     __tablename__ = "impact_reports"
     __table_args__ = (

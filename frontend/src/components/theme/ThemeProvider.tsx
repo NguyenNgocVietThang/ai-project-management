@@ -14,10 +14,7 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-/** Script chạy trước lần vẽ đầu tiên để đặt class theme.
- *
- *  Không có nó, trang luôn vẽ theo sáng rồi mới nhảy sang tối khi React hydrate —
- *  một cú chớp trắng vào mặt người dùng ở chế độ tối, mỗi lần tải trang. */
+/** Script đặt class theme trước lần vẽ đầu tiên, tránh chớp trắng ở chế độ tối. */
 export const themeInitScript = `
 (function () {
   var stored;

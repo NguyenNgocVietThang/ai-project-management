@@ -77,7 +77,7 @@ const VI_ERRORS: Record<string, string> = {
   'Field required': 'Trường này là bắt buộc.',
 }
 
-/** Translate recognized API diagnostics without exposing English fallback text in Vietnamese. */
+/** Dịch các lỗi API đã biết, không để lộ câu tiếng Anh trong giao diện tiếng Việt. */
 function translateMessage(message: string): string | undefined {
   if (VI_ERRORS[message]) return VI_ERRORS[message]
   const value = message.replace(/^Value error, /, '')
@@ -91,7 +91,7 @@ function translateMessage(message: string): string | undefined {
   const limit = /^String should have at (least|most) (\d+) characters$/.exec(value)
   if (limit) return `Phải có ${limit[1] === 'least' ? 'ít nhất' : 'tối đa'} ${limit[2]} ký tự.`
   if (/^(value is not a valid email address|Input should be a valid email address)/.test(value)) return 'Địa chỉ email không hợp lệ.'
-  // Preserve Vietnamese messages already authored by the backend or caller.
+  // Giữ nguyên thông báo tiếng Việt do backend hoặc bên gọi viết sẵn.
   if (/[\u00c0-\u1ef9]/.test(message)) return message
   return undefined
 }

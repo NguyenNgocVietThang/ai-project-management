@@ -1,4 +1,4 @@
-"""Durable checkpoints and quota reservations for bounded provider attempts."""
+"""Checkpoint bền và giữ quota cho các lượt gọi provider có giới hạn."""
 import hashlib
 from contextvars import ContextVar
 from datetime import UTC, datetime, time, timedelta
@@ -15,8 +15,8 @@ active_ai_context: ContextVar[JobContext | None] = ContextVar("active_ai_context
 
 
 async def reserve_ai_call(db, job):
-    # Count every provider dispatch, including rejected attempts and retries.
-    # The counter and dispatch intent commit together in mark_dispatched().
+    # Đếm mọi lần gọi provider, kể cả lượt bị từ chối và retry. Bộ đếm và ý định gửi commit cùng
+    # nhau trong mark_dispatched().
     today = datetime.now(ZoneInfo(settings.APP_TIMEZONE)).date()
     start = datetime.combine(today, time.min, ZoneInfo(settings.APP_TIMEZONE)).astimezone(UTC)
     insert = pg_insert if db.get_bind().dialect.name == "postgresql" else sqlite_insert

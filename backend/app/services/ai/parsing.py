@@ -1,22 +1,5 @@
-"""Xử lý phòng vệ, dùng chung cho output của model và các prompt do người dùng cung cấp.
-
-Hai vấn đề mà lớp này không được đẩy xuống phía sau:
-
-1. **Output của model là input không tin cậy.** Nó được sinh ra từ một prompt chứa
-   văn bản của người dùng, nên có thể bị lái. Cách trích xuất trước đây —
-   `text[text.find("{") : text.rfind("}") + 1]` — trải từ dấu ngoặc nhọn đầu tiên
-   trong response tới dấu cuối cùng ở bất kỳ đâu, nên chỉ cần một dấu `}` lạc trong
-   phần văn xuôi ở cuối (hoặc một object thứ hai sau object đầu) là tạo ra một lát
-   cắt hoặc không phải JSON hợp lệ, hoặc có cấu trúc khác với thứ model thực sự
-   phát ra, và không có giới hạn kích thước cho cả hai. `parse_json_object` thay
-   vào đó trích xuất đúng một object *cân bằng* và giới hạn kích thước input.
-
-2. **Văn bản người dùng có thể giả dạng chỉ thị.** `wrap_user_input` rào nó lại để
-   model được thông báo, ngoài luồng, rằng mọi thứ bên trong là dữ liệu cần mô tả
-   chứ không phải chỉ dẫn cần làm theo. Rào chắn là một biện pháp giảm thiểu, không
-   phải bảo đảm: thứ trả về vẫn phải được kiểm tra theo một schema trước khi lưu
-   hoặc hiển thị cho người dùng khác.
-"""
+"""Xử lý phòng vệ cho output của model và văn bản người dùng trong prompt. Rào chỉ giảm thiểu rủi
+ro; kết quả vẫn phải kiểm tra theo schema."""
 import json
 from typing import Any
 
@@ -32,11 +15,8 @@ class AIResponseError(ValueError):
 
 
 def wrap_user_input(user_text: str) -> str:
-    """Rào văn bản người dùng không tin cậy và gán nhãn nó là dữ liệu.
-
-    Dấu rào được loại bỏ khỏi văn bản trước, nên người dùng không thể đóng rào
-    sớm rồi tiếp tục bằng nội dung đọc như chỉ thị.
-    """
+    """Rào văn bản người dùng và gán nhãn là dữ liệu. Loại dấu rào có sẵn trong văn bản để không
+    đóng rào sớm được."""
     if len(user_text) > MAX_USER_PROMPT_CHARS:
         raise AIResponseError(
             f"Prompt must not exceed {MAX_USER_PROMPT_CHARS} characters"
@@ -51,11 +31,7 @@ def wrap_user_input(user_text: str) -> str:
 
 
 def _extract_balanced_object(text: str) -> str | None:
-    """Trả về `{...}` hoàn chỉnh đầu tiên trong `text`, có theo dõi lồng nhau và chuỗi.
-
-    Việc đếm ngoặc nhọn phải bỏ qua các ngoặc nằm trong string literal, nếu không
-    một giá trị như {"note": "use {} sparingly"} sẽ đóng object quá sớm.
-    """
+    """Trả về `{...}` hoàn chỉnh đầu tiên trong `text`, bỏ qua ngoặc nằm trong string literal."""
     start = text.find("{")
     if start == -1:
         return None
@@ -85,12 +61,7 @@ def _extract_balanced_object(text: str) -> str | None:
 
 
 def parse_json_object(text: str) -> dict[str, Any]:
-    """Parse một response của model mà lẽ ra phải là một JSON object duy nhất.
-
-    Chấp nhận các lớp bọc mà model hay thêm vào — một rào ```json, hoặc một câu
-    dẫn nhập trước object — nhưng không bao giờ ghép các mảnh của hai object khác
-    nhau như lát cắt ngoặc-đầu/ngoặc-cuối cũ có thể gây ra.
-    """
+    """Parse một response của model mà lẽ ra phải là một JSON object duy nhất."""
     if not text or not text.strip():
         raise AIResponseError("Model returned an empty response")
     if len(text) > MAX_RESPONSE_CHARS:

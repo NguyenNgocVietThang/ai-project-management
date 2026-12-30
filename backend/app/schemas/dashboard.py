@@ -2,7 +2,6 @@ from datetime import date, datetime
 
 from pydantic import BaseModel
 
-# ─── Các khối dùng chung ───────────────────────────────────────────────────────
 
 class MyTaskItem(BaseModel):
     """Một task hiện được giao cho người dùng đã xác thực."""
@@ -43,8 +42,6 @@ class RecentActivityItem(BaseModel):
     created_at: datetime
 
 
-# ─── 3.1  Dashboard người dùng / trang chủ ─────────────────────────────────────
-
 class UserDashboardStats(BaseModel):
     active_projects: int
     total_tasks: int          # tổng số task trên tất cả dự án của người dùng
@@ -59,8 +56,6 @@ class UserDashboardSummary(BaseModel):
     my_tasks: list[MyTaskItem]
     recent_activity: list[RecentActivityItem]
 
-
-# ─── 3.1  Tình trạng Portfolio ─────────────────────────────────────────────────
 
 class PortfolioProjectHealth(BaseModel):
     project_id: int
@@ -81,8 +76,6 @@ class PortfolioHealthResponse(BaseModel):
     overall_progress: float
     projects: list[PortfolioProjectHealth]
 
-
-# ─── 3.2  Dashboard dự án ──────────────────────────────────────────────────────
 
 class TaskStatusCount(BaseModel):
     status: str
@@ -111,21 +104,15 @@ class ProjectDashboardStats(BaseModel):
     """Dữ liệu phản hồi cho GET /dashboards/projects/{project_id}/stats"""
     project_id: int
     project_name: str
-    # Phân bố task cho biểu đồ Donut / Stacked-bar
     task_distribution: list[TaskStatusCount]
-    # Ngân sách cho biểu đồ Donut
     budget: BudgetSummary
-    # Mức sử dụng nhân sự của nhóm cho biểu đồ Bar
     team_utilization: list[TeamMemberUtilization]
-    # Burndown / tiến độ theo thời gian
     burndown: list["BurndownPoint"]
     total_tasks: int
     completed_tasks: int
     overdue_tasks: int
     critical_tasks: int
 
-
-# ─── Legacy (giữ lại để tương thích) ──────────────────────────────────────────
 
 class ProjectStats(BaseModel):
     total_tasks: int

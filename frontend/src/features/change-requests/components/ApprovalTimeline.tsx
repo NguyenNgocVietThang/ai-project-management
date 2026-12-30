@@ -19,7 +19,6 @@ import { useApprovalChain, useDecideApproval } from '@/features/change-requests/
 
 const REASON_MAX = 2000
 
-// Ô nhập nhiều dòng cùng kiểu với Input (bo 8px, viền input, focus ring).
 const TEXTAREA_CLASSES =
   'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-destructive'
 
@@ -30,7 +29,6 @@ const STATUS_ICON: Record<ApprovalStepStatus, typeof Clock> = {
   REJECTED: XCircle,
   CANCELLED: Ban,
 }
-// Chấm trên trục thời gian: màu lấy từ token ngữ nghĩa.
 const DOT_CLASS: Record<ApprovalStepStatus, string> = {
   PENDING: 'bg-muted text-muted-foreground',
   APPROVED: 'bg-success-soft text-success',
@@ -103,7 +101,6 @@ export function ApprovalTimeline({ changeRequestId }: { changeRequestId: number 
   }
 
   if (chain.isLoading) {
-    // Khung xương mô phỏng trục thời gian: chấm tròn + 2 dòng chữ mỗi bước.
     return (
       <SkeletonRegion label={t('loading')} className="space-y-4">
         <Skeleton className="h-5 w-40" />
@@ -153,7 +150,6 @@ export function ApprovalTimeline({ changeRequestId }: { changeRequestId: number 
                 className={cn('relative flex gap-3', !isLast && 'pb-6')}
                 aria-current={isCurrent ? 'step' : undefined}
               >
-                {/* Đường dọc nối các bước (trang trí). */}
                 {!isLast && <span aria-hidden="true" className="absolute bottom-0 left-3 top-7 w-px bg-border" />}
                 <span
                   aria-hidden="true"

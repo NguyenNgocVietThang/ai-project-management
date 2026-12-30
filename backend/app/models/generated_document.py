@@ -1,10 +1,4 @@
-"""Bản ghi tài liệu SRS/BRD do AI sinh theo nhóm mục (D2).
-
-Khác bảng `documents` (tệp người dùng tải lên MinIO), bảng này theo dõi vòng đời
-sinh tài liệu: các phần nội dung đã sinh theo nhóm (lưu nguyên tử từng nhóm để
-restart không gọi lại AI), danh sách mục hồ sơ còn thiếu, khóa tệp DOCX trong bucket
-private và mã lỗi.
-"""
+"""Bản ghi tài liệu SRS/BRD do AI sinh theo nhóm mục (D2)."""
 
 from datetime import datetime
 

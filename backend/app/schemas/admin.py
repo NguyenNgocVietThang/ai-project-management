@@ -7,8 +7,6 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 from app.core.security import validate_password_policy
 from app.schemas.user import UserResponse
 
-# ─── Người dùng ─────────────────────────────────────────────────────────────
-
 
 class AdminUserCreate(BaseModel):
     email: EmailStr
@@ -57,9 +55,6 @@ class AdminUserUpdate(BaseModel):
 
 class AdminUserResponse(UserResponse):
     created_at: datetime
-
-
-# ─── Roles & Permissions ────────────────────────────────────────────────────
 
 
 class PermissionResponse(BaseModel):
@@ -124,9 +119,6 @@ class RoleOptionResponse(BaseModel):
     description: str | None = None
 
     model_config = {"from_attributes": True}
-
-
-# ─── Audit Log ──────────────────────────────────────────────────────────────
 
 
 class AuditActorSummary(BaseModel):

@@ -155,10 +155,8 @@ async def test_deactivate_user_succeeds_when_other_admins_remain():
     assert audit_call.action == "DEACTIVATE"
 
 
-# ─── Bảo vệ chống leo thang đặc quyền ─────────────────────────────────────────────
-# Các route quản lý người dùng được kiểm soát bởi permission "user:update" / "user:create",
-# thứ mà một Admin có thể cấp cho bất kỳ role tùy chỉnh nào. Các test này cố định
-# các kiểm tra bổ sung ngăn một role như vậy tự nâng mình lên superuser/Admin.
+# Chống leo thang đặc quyền: role có user:update/user:create không được tự nâng lên
+# superuser/Admin.
 
 
 @pytest.mark.asyncio

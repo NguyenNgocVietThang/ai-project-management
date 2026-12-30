@@ -21,8 +21,6 @@ SEED_ADMIN_EMAIL = os.getenv("SEED_ADMIN_EMAIL", "admin@example.com")
 SEED_ADMIN_USERNAME = os.getenv("SEED_ADMIN_USERNAME", "admin")
 
 
-# ─── Dữ liệu seed ─────────────────────────────────────────────────────────────
-
 ROLES = [
     {"name": "Admin", "description": "Quản trị hệ thống — toàn quyền"},
     {"name": "PM", "description": "Project Manager — quản lý dự án, phân công tài nguyên"},
@@ -35,52 +33,42 @@ ROLES = [
 
 # Định dạng: (resource, action, description)
 PERMISSIONS = [
-    # Danh mục dự án (Portfolio)
     ("portfolio", "create", "Tạo Portfolio"),
     ("portfolio", "read", "Xem Portfolio"),
     ("portfolio", "update", "Cập nhật Portfolio"),
     ("portfolio", "delete", "Xóa Portfolio"),
-    # Dự án (Project)
     ("project", "create", "Tạo Project"),
     ("project", "read", "Xem Project"),
     ("project", "update", "Cập nhật Project"),
     ("project", "delete", "Xóa Project"),
     ("project", "manage_members", "Quản lý thành viên Project"),
     ("project", "rollback", "Rollback phiên bản Project"),
-    # Công việc (Task)
     ("task", "create", "Tạo Task"),
     ("task", "read", "Xem Task"),
     ("task", "update", "Cập nhật Task"),
     ("task", "delete", "Xóa Task"),
     ("task", "assign", "Phân công Task"),
-    # Nhật ký công việc (Worklog)
     ("worklog", "create", "Ghi Worklog"),
     ("worklog", "read", "Xem Worklog"),
     ("worklog", "update", "Sửa Worklog của mình"),
-    # Yêu cầu thay đổi (Change Request)
     ("change_request", "create", "Tạo Change Request"),
     ("change_request", "read", "Xem Change Request"),
     ("change_request", "approve", "Duyệt Change Request"),
     ("change_request", "apply", "Áp dụng Change Request vào dự án"),
-    # Báo cáo (Report)
     ("report", "read", "Xem báo cáo"),
     ("report", "export", "Xuất báo cáo (DOCX/XLSX)"),
-    # AI
     ("ai", "generate_project", "Dùng AI tạo dự án"),
     ("ai", "analyze_impact", "Dùng AI phân tích tác động"),
     ("ai", "optimize_schedule", "Dùng AI tối ưu lịch trình"),
-    # Quản lý người dùng
     ("user", "create", "Tạo tài khoản"),
     ("user", "read", "Xem tài khoản"),
     ("user", "update", "Cập nhật tài khoản"),
     ("user", "delete", "Xóa tài khoản"),
-    # Hệ thống
     ("system", "config", "Cấu hình hệ thống (AI provider, ...)"),
     ("audit", "read", "Xem Audit Log"),
     ("dashboard", "read", "Xem Dashboard"),
 ]
 
-# Ánh xạ Role → Permissions
 ROLE_PERMISSIONS = {
     "Admin": [f"{r}:{a}" for r, a, _ in PERMISSIONS],  # Admin có tất cả quyền
     "PM": [
@@ -175,8 +163,8 @@ async def seed(db):
         await db.execute(insert(role_permissions), role_perm_rows)
 
     print("Seeding admin user...")
-    # Được sinh ra khi không được đặt, để một lần seed không giám sát không bao giờ
-    # quay về một mật khẩu ai cũng biết. In một lần, ở cuối, và không bao giờ lưu dạng plaintext.
+    # Được sinh ra khi không được đặt, để một lần seed không giám sát không bao giờ quay về một
+    # mật khẩu ai cũng biết.
     admin_password = os.getenv("SEED_ADMIN_PASSWORD")
     generated_password = admin_password is None
     if generated_password:
@@ -195,7 +183,6 @@ async def seed(db):
     db.add(admin)
     await db.flush()
 
-    # Gán role Admin cho admin user bằng cách insert trực tiếp
     await db.execute(insert(user_roles), [{"user_id": admin.id, "role_id": role_map["Admin"].id}])
 
     await db.commit()

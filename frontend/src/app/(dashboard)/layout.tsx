@@ -28,7 +28,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   useEffect(() => {
-    try { setSidebarCollapsed(localStorage.getItem('sidebar-collapsed') === 'true') } catch { /* private mode */ }
+    try { setSidebarCollapsed(localStorage.getItem('sidebar-collapsed') === 'true') } catch { /* chế độ riêng tư */ }
     const desktop = window.matchMedia('(min-width: 1024px)')
     const closeMobile = () => { if (desktop.matches) setMobileNavOpen(false) }
     desktop.addEventListener('change', closeMobile)
@@ -108,7 +108,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className={cn("min-h-dvh", sidebarCollapsed ? "lg:pl-20" : "lg:pl-64")}>
         <a href="#main-content" className="skip-link">{ts('skipContent')}</a>
 
-        {/* ===== Sidebar cố định (desktop >= 1024px) ===== */}
         <aside className={cn("dusk-sidebar fixed inset-y-0 left-0 z-30 hidden flex-col overflow-y-auto border-r px-3 py-4 lg:flex", sidebarCollapsed ? "w-20" : "w-64")}>
           <Link href="/dashboard" className="mb-6 flex h-10 shrink-0 items-center rounded-lg px-2 transition-opacity duration-150 hover:opacity-80" aria-label={t('dashboard')}>{sidebarCollapsed ? <span className="mx-auto"><Brand markOnly /></span> : <Brand />}</Link>
           <button type="button" onClick={toggleSidebar} aria-label={sidebarCollapsed ? ts('expandNavigation') : ts('collapseNavigation')} title={sidebarCollapsed ? ts('expandNavigation') : ts('collapseNavigation')} className={cn("mb-4 flex h-9 items-center gap-2.5 rounded-lg px-3 text-body-sm text-muted-foreground transition-colors duration-150 hover:bg-accent/60 hover:text-foreground", sidebarCollapsed && "justify-center px-0")}>{sidebarCollapsed ? <ChevronRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> : <><ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />{ts('collapseNavigation')}</>}</button><MainNav collapsed={sidebarCollapsed} isAdmin={isAdminUser(user)} isInvestor={canViewInvestorPortal(user)} />
@@ -122,7 +121,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </aside>
 
-        {/* ===== Header dính trên cùng: breadcrumb + tiện ích ===== */}
         <header className="dusk-topbar sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2">
             <button type="button" onClick={() => setMobileNavOpen(true)} aria-label={t('openNavigation')} aria-expanded={mobileNavOpen} className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-accent lg:hidden"><Menu className="h-5 w-5" aria-hidden="true" /></button>
@@ -141,7 +139,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </header>
         <MobileNav open={mobileNavOpen} isAdmin={isAdminUser(user)} isInvestor={canViewInvestorPortal(user)} onClose={() => setMobileNavOpen(false)} />
 
-        {/* ===== Nội dung chính ===== */}
         <main id="main-content" tabIndex={-1} className="mx-auto min-w-0 w-full max-w-[1480px] space-y-6 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8">
           {user?.email_verified === false && (
             <EmailVerificationBanner

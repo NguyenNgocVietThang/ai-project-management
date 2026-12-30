@@ -1,7 +1,6 @@
 'use client'
 
-/** SOP-AI-004 / SOP-RM-001: mutation kich hoat job goi y nhan su + query poll
- * ket qua, phong theo pattern useAIJob trong features/ai/hooks/useAIGenerator.ts. */
+/** SOP-AI-004: mutation kích hoạt job gợi ý nhân sự và query poll kết quả. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { resourceRecommendationService } from '@/services/resource-recommendation.service'
 import { useJobPollingOptions, useCancelPausedJobQuery } from '@/features/jobs/hooks/jobPolling'

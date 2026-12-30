@@ -20,20 +20,17 @@ if TYPE_CHECKING:
 class User(Base):
     __tablename__ = "users"
 
-    # ─── Các trường cốt lõi ─────────────────────────────────────────────────
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
     username: Mapped[str] = mapped_column(String(100), unique=True, index=True, nullable=False)
     full_name: Mapped[str] = mapped_column(String(255), nullable=False)
     hashed_password: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    # ─── Đăng nhập mạng xã hội / Auth Provider ──────────────────────────────
     google_id: Mapped[str | None] = mapped_column(
         String(255), unique=True, index=True, nullable=True
     )
     auth_provider: Mapped[str] = mapped_column(String(50), default="local", nullable=False)
     auth_version: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
-    # ─── Khôi phục mật khẩu ─────────────────────────────────────────────────
     password_reset_token_hash: Mapped[str | None] = mapped_column(
         String(64), unique=True, index=True, nullable=True
     )
@@ -41,7 +38,6 @@ class User(Base):
         DateTime(timezone=True), nullable=True
     )
 
-    # Xác minh email
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     email_verification_token_hash: Mapped[str | None] = mapped_column(
         String(64), unique=True, index=True, nullable=True
@@ -50,7 +46,6 @@ class User(Base):
         DateTime(timezone=True), nullable=True
     )
 
-    # ─── Hồ sơ ────────────────────────────────────────────────────────────────
     avatar_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     avatar_storage_key: Mapped[str | None] = mapped_column(Text, nullable=True)
     phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
@@ -58,12 +53,10 @@ class User(Base):
     department: Mapped[str | None] = mapped_column(String(100), nullable=True)
     hourly_rate: Mapped[float | None] = mapped_column(Float, nullable=True)
 
-    # ─── Trạng thái ───────────────────────────────────────────────────────────
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     is_superuser: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     last_login: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    # ─── Quan hệ ──────────────────────────────────────────────────────────────
     roles: Mapped[list["Role"]] = relationship(
         "Role", secondary="user_roles", back_populates="users", lazy="selectin"
     )

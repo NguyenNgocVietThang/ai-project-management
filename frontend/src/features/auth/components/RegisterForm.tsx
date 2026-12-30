@@ -15,7 +15,6 @@ import { getPasswordStrength, passwordSchema } from '@/features/auth/auth.valida
 import { useAuth } from '@/hooks/useAuth'
 import { SocialLoginButtons } from './SocialLoginButtons'
 
-// Màu thanh độ mạnh mật khẩu theo token ngữ nghĩa (chỉ số = strength.score).
 const STRENGTH_TONES = ['bg-muted', 'bg-destructive', 'bg-warning', 'bg-success'] as const
 
 const registerSchema = z

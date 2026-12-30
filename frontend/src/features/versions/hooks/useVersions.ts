@@ -45,10 +45,7 @@ export function useCreateBaseline(projectId: number) {
   })
 }
 
-/**
- * Snapshot đầy đủ của một phiên bản. Snapshot của phiên bản đã lưu không đổi nên giữ cache lâu;
- * chỉ bật khi cần, ví dụ để tra tên mục mà diff không chứa.
- */
+/** Snapshot đầy đủ của một phiên bản. */
 export function useVersionSnapshot(projectId: number, versionId: number, enabled: boolean) {
   return useQuery({
     queryKey: versionKeys.snapshot(projectId, versionId),
@@ -58,11 +55,8 @@ export function useVersionSnapshot(projectId: number, versionId: number, enabled
   })
 }
 
-/**
- * Xem trước khôi phục về phiên bản. Endpoint là POST nhưng không ghi dữ liệu, nên dùng query
- * để có trạng thái tải/lỗi và refetch khi cần xem trước lại. Không tự refetch khi focus cửa sổ:
- * bảng thay đổi phải giữ nguyên đúng bản PM đang đọc cho tới khi họ chủ động xem trước lại.
- */
+/** Xem trước khôi phục: POST nhưng không ghi dữ liệu nên dùng query. Không refetch khi focus để
+ * bảng giữ đúng bản PM đang đọc. */
 export function useRestorePreview(projectId: number, versionId: number) {
   return useQuery({
     queryKey: versionKeys.restorePreview(projectId, versionId),
@@ -76,11 +70,7 @@ export function useRestorePreview(projectId: number, versionId: number) {
   })
 }
 
-/**
- * Xác nhận khôi phục bằng preview_token. Sau khi xong làm mới danh sách phiên bản, mọi truy vấn
- * task của dự án (gồm dependency và CPM/Gantt nằm dưới taskKeys.project) và chi tiết dự án
- * (ngày của giai đoạn, mốc).
- */
+/** Xác nhận khôi phục bằng preview_token. */
 export function useRestoreVersion(projectId: number) {
   const client = useQueryClient()
   return useMutation({

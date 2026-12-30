@@ -15,14 +15,7 @@ interface ConfirmDialogProps {
   onClose: () => void
 }
 
-/**
- * Hộp thoại xác nhận dùng chung.
- *
- * Thay cho `window.confirm()`, thứ vốn nằm rải rác cùng với các Modal xác nhận
- * được thiết kế đàng hoàng ở nơi khác trong cùng ứng dụng. Hộp thoại gốc của
- * trình duyệt không style được, không khớp với phần còn lại của giao diện, chặn
- * luồng thực thi, và bị một số trình duyệt chặn hẳn trong iframe.
- */
+/** Hộp thoại xác nhận dùng chung. */
 export function ConfirmDialog({
   open,
   title,

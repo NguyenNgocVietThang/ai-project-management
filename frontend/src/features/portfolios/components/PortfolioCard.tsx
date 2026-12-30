@@ -16,7 +16,6 @@ interface PortfolioCardProps {
   portfolio: Portfolio
   onEdit: (portfolio: Portfolio) => void
   onDelete: (portfolio: Portfolio) => void
-  /** Nhận từ Reveal để gắn hiệu ứng trồi lên theo nhịp. */
   className?: string
   style?: CSSProperties
 }

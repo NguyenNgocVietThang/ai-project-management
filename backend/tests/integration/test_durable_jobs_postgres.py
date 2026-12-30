@@ -1,8 +1,5 @@
-"""Real PostgreSQL contract tests. TEST_POSTGRES_URL must point to a disposable DB.
-
-Each test creates and removes a unique schema. SQLite cannot verify SKIP LOCKED,
-transaction isolation, fencing while competing, or PostgreSQL DDL behavior.
-"""
+"""Test hợp đồng trên PostgreSQL thật. TEST_POSTGRES_URL phải trỏ tới DB dùng một lần; mỗi test
+tạo và xóa một schema riêng."""
 
 import asyncio
 import importlib.util
@@ -65,8 +62,8 @@ async def test_postgres_concurrent_dedupe_and_skip_locked_claims(postgres_factor
     assert len(set(ids)) == 1
     async with factory() as db, db.begin():
         await enqueue(db, "test", {}, "second")
-    # The first transaction intentionally holds its row lock. A competing claim
-    # must immediately return the other job instead of blocking or double claiming.
+    # Transaction đầu cố ý giữ khóa hàng. Lượt claim cạnh tranh phải trả ngay job khác thay vì chờ
+    # hoặc nhận trùng.
     async with factory() as first, first.begin():
         claimed_first = await JobService.claim(first, 1, 120)
         async with factory() as second, second.begin():
@@ -107,7 +104,7 @@ async def test_postgres_restart_recovery_fences_abandoned_worker(postgres_factor
     async with factory() as db, db.begin():
         job = (await JobService.claim(db, 1, 10, now=now))[0]
         job_id, old_token = job.id, job.lease_token
-    # Closing that session simulates the abandoned runner. A new runner recovers.
+    # Đóng session này để giả lập runner bị bỏ rơi; runner mới sẽ khôi phục.
     async with factory() as db, db.begin():
         await JobService.recover_expired(db, now=now + timedelta(seconds=11))
     async with factory() as db, db.begin():
@@ -140,8 +137,8 @@ async def test_postgres_jobs_migration_upgrade_downgrade(postgres_factory):
         assert connection.execute(
             text("SELECT relrowsecurity FROM pg_class WHERE oid='jobs'::regclass")
         ).scalar()
-        # Even an accidentally granted SELECT permission does not expose rows to
-        # a non-owner role without a policy. The backend table owner still reads.
+        # Dù lỡ cấp quyền SELECT, role không sở hữu bảng vẫn không thấy dòng nào khi thiếu policy.
+        # Chủ bảng (backend) vẫn đọc được.
         reader = f"job_reader_{uuid4().hex}"
         schema = connection.execute(text("SELECT current_schema()")).scalar()
         connection.execute(text(f'CREATE ROLE "{reader}" NOSUPERUSER NOBYPASSRLS'))
@@ -181,8 +178,8 @@ async def run():
     os._exit(23)  # No finally, heartbeat, graceful shutdown or process-local queue.
 asyncio.run(run())
 """
-    # Windows sandbox disallows asyncio's named pipes. A worker needs no IPC;
-    # inherit no output handles and wait in a thread so the event loop stays free.
+    # Sandbox Windows cấm named pipe của asyncio. Worker không cần IPC: không kế thừa handle đầu
+    # ra và chờ trong thread để không chặn event loop.
     process = await asyncio.to_thread(
         subprocess.run,
         [sys.executable, "-c", script],

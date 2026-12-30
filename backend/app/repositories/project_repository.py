@@ -198,7 +198,7 @@ class ProjectRepository(BaseRepository[Project]):
         ).scalar_one_or_none()
 
     async def set_member_role(self, project_id: int, user_id: int, role_id: int) -> None:
-        """Doi vai tro ma giu nguyen dong thanh vien - va giu nguyen `joined_at`."""
+        """Đổi vai trò nhưng giữ nguyên dòng thành viên và `joined_at`."""
         await self.db.execute(
             update(project_members)
             .where(

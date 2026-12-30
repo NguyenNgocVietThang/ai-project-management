@@ -1,8 +1,4 @@
-"""C3: API hồ sơ yêu cầu (hỏi làm rõ ý tưởng trước khi sinh dự án).
-
-Chỉ chủ sở hữu truy cập; hồ sơ của người khác trả 404. Lượt AI chạy nền: response
-trả `job_id` để frontend poll qua `GET /jobs/{job_id}`, rồi đọc lại hồ sơ.
-"""
+"""C3: API hồ sơ yêu cầu (hỏi làm rõ ý tưởng trước khi sinh dự án)."""
 
 from typing import Annotated
 

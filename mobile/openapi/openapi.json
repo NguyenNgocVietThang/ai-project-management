@@ -3,7 +3,7 @@
     "schemas": {
       "AIGenerateProjectFromBriefRequest": {
         "additionalProperties": false,
-        "description": "The confirmed methodology is separate from the seven requirement items.",
+        "description": "Phương pháp đã chốt, tách khỏi bảy mục của hồ sơ yêu cầu.",
         "properties": {
           "brief_id": {
             "exclusiveMinimum": 0.0,
@@ -120,6 +120,7 @@
           "result": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -158,6 +159,7 @@
           "constraints": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1086,6 +1088,7 @@
           "new_values": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1097,6 +1100,7 @@
           "old_values": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1173,6 +1177,7 @@
           "new_values": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1184,6 +1189,7 @@
           "old_values": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -1272,12 +1278,13 @@
                 "type": "null"
               }
             ],
+            "format": "password",
             "title": "Client Secret"
           },
           "grant_type": {
             "anyOf": [
               {
-                "pattern": "password",
+                "pattern": "^password$",
                 "type": "string"
               },
               {
@@ -1287,6 +1294,7 @@
             "title": "Grant Type"
           },
           "password": {
+            "format": "password",
             "title": "Password",
             "type": "string"
           },
@@ -1327,7 +1335,7 @@
       "Body_upload_avatar_api_v1_users_me_avatar_post": {
         "properties": {
           "file": {
-            "format": "binary",
+            "contentMediaType": "application/octet-stream",
             "title": "File",
             "type": "string"
           }
@@ -2093,31 +2101,7 @@
         "title": "DocumentGenerateRequest",
         "type": "object"
       },
-      "DocumentGenerateResponse-Input": {
-        "properties": {
-          "document": {
-            "$ref": "#/components/schemas/GeneratedDocumentResponse"
-          },
-          "job_id": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Job Id"
-          }
-        },
-        "required": [
-          "document",
-          "job_id"
-        ],
-        "title": "DocumentGenerateResponse",
-        "type": "object"
-      },
-      "DocumentGenerateResponse-Output": {
+      "DocumentGenerateResponse": {
         "properties": {
           "document": {
             "$ref": "#/components/schemas/GeneratedDocumentResponse"
@@ -2163,6 +2147,7 @@
         "properties": {
           "added": {
             "items": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Added",
@@ -2170,6 +2155,7 @@
           },
           "changed": {
             "items": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Changed",
@@ -2177,6 +2163,7 @@
           },
           "removed": {
             "items": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Removed",
@@ -2525,7 +2512,7 @@
         "type": "object"
       },
       "ImpactLevel": {
-        "description": "Mức tác động của CR. Người tạo đề xuất, AI chỉ gợi ý, PM là người chốt.",
+        "description": "Mức tác động của CR.",
         "enum": [
           "MINOR",
           "MODERATE",
@@ -2564,9 +2551,6 @@
           "advisory": {
             "const": true,
             "default": true,
-            "enum": [
-              true
-            ],
             "title": "Advisory",
             "type": "boolean"
           },
@@ -3226,6 +3210,7 @@
           "result": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -5454,6 +5439,7 @@
             "type": "string"
           },
           "model": {
+            "additionalProperties": true,
             "title": "Model",
             "type": "object"
           },
@@ -6526,6 +6512,7 @@
           "snapshot": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -9495,6 +9482,13 @@
       },
       "ValidationError": {
         "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
           "loc": {
             "items": {
               "anyOf": [
@@ -9543,6 +9537,7 @@
             "type": "integer"
           },
           "summary": {
+            "additionalProperties": true,
             "title": "Summary",
             "type": "object"
           },
@@ -9578,7 +9573,7 @@
         "type": "object"
       },
       "WBSTree": {
-        "description": "Cau truc phan ra cong viec cua mot du an.\n\nMac dinh tra ve cau truc kem so dem, KHONG kem task. Truoc day cay nay luon\nmang theo moi task cua du an da serialize day du - va trang Tasks con goi song\nsong `/tasks?page_size=200`, nen no tai toan bo du an hai lan chi de dung vai\ndropdown loc. Dat `include_tasks=true` khi thuc su can cay co task.",
+        "description": "Cấu trúc phân rã công việc của một dự án; chỉ kèm task khi `include_tasks=true`.",
         "properties": {
           "epics": {
             "items": {
@@ -12749,6 +12744,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "additionalProperties": true,
                   "title": "Response Get Oauth Providers Api V1 Oauth Providers Get",
                   "type": "object"
                 }
@@ -14241,7 +14237,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DocumentGenerateResponse-Input"
+                  "$ref": "#/components/schemas/DocumentGenerateResponse"
                 }
               }
             },
@@ -14251,7 +14247,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DocumentGenerateResponse-Output"
+                  "$ref": "#/components/schemas/DocumentGenerateResponse"
                 }
               }
             },
@@ -14650,7 +14646,7 @@
         ]
       },
       "patch": {
-        "description": "Doi vai tro cua mot thanh vien du an ma khong lam mat lich su tham gia.",
+        "description": "Đổi vai trò của một thành viên dự án mà không làm mất lịch sử tham gia.",
         "operationId": "change_project_member_role_api_v1_projects__project_id__members__user_id__patch",
         "parameters": [
           {
@@ -16116,7 +16112,7 @@
     },
     "/api/v1/projects/{project_id}/wbs": {
       "get": {
-        "description": "Cau truc WBS. Mac dinh khong kem task - xem WBSTree.",
+        "description": "Cấu trúc WBS, mặc định không kèm task (xem WBSTree).",
         "operationId": "get_wbs_api_v1_projects__project_id__wbs_get",
         "parameters": [
           {
@@ -18457,9 +18453,6 @@
             "required": true,
             "schema": {
               "const": "google",
-              "enum": [
-                "google"
-              ],
               "title": "Provider",
               "type": "string"
             }
@@ -18508,9 +18501,6 @@
             "required": true,
             "schema": {
               "const": "google",
-              "enum": [
-                "google"
-              ],
               "title": "Provider",
               "type": "string"
             }

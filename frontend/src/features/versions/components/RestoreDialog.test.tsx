@@ -88,7 +88,6 @@ describe('RestoreDialog', () => {
     expect(mocks.post).toHaveBeenCalledWith(PREVIEW_URL)
     expect(await screen.findByRole('heading', { name: '2 changes will be applied' })).toBeInTheDocument()
     const rows = within(screen.getByRole('table')).getAllByRole('row')
-    // Hàng tiêu đề + 2 hàng thay đổi.
     expect(rows).toHaveLength(3)
     expect(within(rows[1]).getByText('Design')).toBeInTheDocument()
     expect(within(rows[1]).getByText('Due date')).toBeInTheDocument()

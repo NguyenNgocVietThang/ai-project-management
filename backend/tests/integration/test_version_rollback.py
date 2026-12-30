@@ -48,9 +48,6 @@ def _no_ws_publish(monkeypatch):
     monkeypatch.setattr("app.core.ws_manager.publish_many", noop)
 
 
-# ─── Kịch bản dùng chung cho SQLite và PostgreSQL ───────────────────────────
-
-
 async def _seed(db, roles: dict[str, Role]) -> dict:
     """Tạo dự án, PM, Member, phase P1, task A (P1, assignee Member) -> B; trả về các ID."""
     users = {}
@@ -184,9 +181,6 @@ async def test_migration_matches_model_and_downgrades(engine):
         assert "archived_at" not in columns and "ix_tasks_project_archived" not in indexes
         await db.run_sync(lambda connection: migrate(connection, True))
         assert await db.run_sync(shape) == model_shape
-
-
-# ─── PostgreSQL ──────────────────────────────────────────────────────────────
 
 
 @pytest_asyncio.fixture

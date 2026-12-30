@@ -16,10 +16,7 @@ export function RevealText({ text, as: Tag = 'h1', className, suffix }: RevealTe
   return <Tag className={className}>{text}{suffix}</Tag>
 }
 
-/**
- * Khối nội dung xuất hiện một lần bằng fade-rise ngắn. Bỏ stagger từng phần tử con:
- * chỉ cần một chuyển động vào cho cả khối, các thẻ không bay vào lần lượt.
- */
+/** Khối nội dung xuất hiện một lần bằng fade-rise ngắn. */
 export function Reveal({ children, delay = 0, stagger, className }: { children: ReactNode; delay?: number; stagger?: number; className?: string }) {
   if (stagger) return <div className={className}>{children}</div>
   return <div className={cn('animate-fade-up', className)} style={delay ? { animationDelay: `${delay}ms` } : undefined}>{children}</div>

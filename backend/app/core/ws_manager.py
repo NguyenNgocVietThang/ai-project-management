@@ -1,17 +1,5 @@
-"""Registry kết nối WebSocket dùng chung + cầu nối pub/sub Redis, được dùng bởi cả
-tính năng chat (app/api/ws/chat.py) và việc đẩy notification thời gian thực
-(app/api/ws/notifications.py).
-
-Mô hình phân phối: `publish()` chỉ publish tới Redis — nó cố tình
-KHÔNG đồng thời broadcast trực tiếp tới các kết nối cục bộ của tiến trình này, vì
-`redis_listener()` (đã subscribe cùng channel) đã re-broadcast
-mọi message nó nhận được, kể cả những message do chính tiến trình này publish. Làm cả
-hai sẽ phân phối trùng lặp tới bất kỳ client nào kết nối cục bộ. Điều này nghĩa là Redis
-nằm trên đường tới hạn của mọi message chat và notification; nếu Redis
-tạm thời không khả dụng, việc phân phối qua WS thất bại âm thầm (chat vẫn được lưu qua
-DB + endpoint lịch sử REST, notification vẫn tới qua DB + fallback poll)
-thay vì ném lỗi — một soft-fail có chủ đích.
-"""
+"""Registry kết nối WebSocket và cầu nối pub/sub Redis cho chat, notification. `publish()` chỉ
+gửi qua Redis vì tự broadcast cục bộ sẽ gửi trùng; Redis lỗi thì soft-fail."""
 import asyncio
 import json
 import logging
@@ -67,13 +55,7 @@ async def publish(channel: str, payload: dict[str, Any]) -> None:
 
 
 async def publish_many(messages: list[tuple[str, dict[str, Any]]]) -> None:
-    """Publish nhiều message trong một vòng round-trip Redis.
-
-    `publish()` một lần cho mỗi người nhận nghĩa là một lần phát tán tới nhóm 50
-    người tốn 50 round-trip, tất cả nằm trong request đang chờ. Pipeline gộp chúng
-    lại thành một. Soft-fail giống publish(): thông báo real-time là tiện ích, còn
-    bản ghi trong DB mới là nguồn sự thật.
-    """
+    """Publish nhiều message trong một vòng round-trip Redis."""
     if not messages:
         return
     try:
@@ -92,15 +74,8 @@ async def publish_many(messages: list[tuple[str, dict[str, Any]]]) -> None:
 
 
 async def redis_listener() -> None:
-    """Task nền chạy dài (được khởi động trong lifespan của FastAPI): subscribe
-    mọi channel ws:* và re-broadcast từng message tới các kết nối cục bộ của
-    tiến trình này. Cần thiết để một message do một uvicorn worker publish
-    tới được các client kết nối vào một worker khác.
-
-    Retry với backoff khi kết nối thất bại (ví dụ Redis chưa lên, hoặc một
-    sự cố tạm thời) thay vì chết vĩnh viễn — trong lúc đó việc phân phối WS suy giảm về
-    "không có gì tới theo thời gian thực", đây cũng là soft-fail giống như một
-    lần publish() thất bại (xem docstring của module), không phải crash."""
+    """Task nền: nhận mọi channel ws:* và phát lại tới kết nối cục bộ. Tự retry với backoff khi
+    Redis lỗi."""
     delay = 1
     while True:
         try:

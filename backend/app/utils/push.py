@@ -1,13 +1,5 @@
-"""Adapter gửi push notification (FCM HTTP v1) với chế độ giả lập cho test.
-
-Chọn provider bằng `PUSH_PROVIDER`:
-  disabled — mặc định, không gửi gì (và NotificationService không tạo job).
-  fake     — ghi vào `fake_outbox` trong bộ nhớ, không gọi mạng. Chỉ cho test/development.
-  fcm      — gọi FCM HTTP v1, xác thực OAuth2 bằng service account (JWT RS256 qua PyJWT).
-
-Lỗi ném ra là `PushDeliveryError`, không chứa nội dung phản hồi của provider (theo mẫu
-`EmailDeliveryError`) vì thông điệp có thể bị lưu cùng job.
-"""
+"""Adapter gửi push (FCM HTTP v1), chọn bằng `PUSH_PROVIDER`: disabled, fake (chỉ
+test/development) hoặc fcm. Lỗi không chứa phản hồi của provider."""
 import json
 import time
 from dataclasses import dataclass, field
@@ -43,7 +35,6 @@ class PushMessage:
     data: dict[str, str] = field(default_factory=dict)
 
 
-# ── Provider giả lập ─────────────────────────────────────────────────────────
 fake_outbox: list[PushMessage] = []
 # token -> lỗi sẽ ném khi gửi tới token đó (để test UNREGISTERED / lỗi tạm).
 fake_failures: dict[str, PushDeliveryError] = {}
@@ -54,7 +45,6 @@ def reset_fake() -> None:
     fake_failures.clear()
 
 
-# ── Provider FCM ─────────────────────────────────────────────────────────────
 _token_cache: dict[str, float | str] = {"value": "", "expires_at": 0.0}
 
 
@@ -168,7 +158,7 @@ async def _send_fcm(message: PushMessage) -> None:
 
 
 async def send_push(message: PushMessage) -> None:
-    """Gửi một push tới một thiết bị. Ném `PushDeliveryError` khi thất bại."""
+    """Gửi một push tới một thiết bị."""
     provider = settings.PUSH_PROVIDER
     if provider == "fake":
         # Cấu hình production đã từ chối `fake` ngay lúc khởi động (xem config.py).

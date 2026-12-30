@@ -44,10 +44,7 @@ function humanizeStatus(status: string): string {
 
 const ROW_SIZE = 40
 
-/**
- * Biểu đồ cột ngang cho mức sử dụng nhân sự: tên đầy đủ đọc được trên trục Y.
- * Hover: dải ngang bo góc phía sau hàng, hàng đang hover giữ độ đậm, các hàng khác mờ đi.
- */
+/** Biểu đồ cột ngang cho mức sử dụng nhân sự: tên đầy đủ đọc được trên trục Y. */
 function TeamUtilizationChart({ data }: { data: TeamMemberUtilization[] }) {
   const t = useTranslations('projectOverview')
   const reducedMotion = usePrefersReducedMotion()
@@ -118,7 +115,6 @@ function TeamUtilizationChart({ data }: { data: TeamMemberUtilization[] }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-      {/* Bảng dữ liệu cho trình đọc màn hình. */}
       <table className="sr-only">
         <caption>{t('teamSummary')}</caption>
         <thead>
@@ -175,7 +171,6 @@ export function ProjectOverviewCharts({ stats }: { stats: ProjectDashboardStats 
   return (
     <>
       <div className="grid gap-6 xl:grid-cols-3">
-        {/* Biểu đồ vành khuyên phân bố công việc */}
         <section className="min-w-0 rounded-xl border bg-card p-4">
           <h2 className="mb-4 text-h4">{t('taskStatus')}</h2>
           <DonutChart
@@ -197,7 +192,6 @@ export function ProjectOverviewCharts({ stats }: { stats: ProjectDashboardStats 
           </div>
         </section>
 
-        {/* Biểu đồ vành khuyên ngân sách */}
         <section className="min-w-0 rounded-xl border bg-card p-4">
           <h2 className="mb-4 text-h4">{t('budget')}</h2>
           {stats.budget.budget ? (
@@ -228,7 +222,6 @@ export function ProjectOverviewCharts({ stats }: { stats: ProjectDashboardStats 
           )}
         </section>
 
-        {/* Biểu đồ vùng burndown */}
         <section className="min-w-0 rounded-xl border bg-card p-4">
           <h2 className="mb-4 text-h4">{t('burndown')}</h2>
           <BurndownChart data={stats.burndown} height={240} labels={{ ideal: t('ideal'), remaining: t('remaining'), date: t('date'), empty: t('noBurndown'), summary: t('burndownSummary') }} />

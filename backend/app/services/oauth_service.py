@@ -52,12 +52,7 @@ class OAuthService:
         mode: str = "login",
         user_id: int | None = None,
     ) -> tuple[str, str, str | None]:
-        """Bắt đầu một luồng OAuth.
-
-        Trả về `(state, browser_secret, code_challenge)`. `state` đi trên URL tới
-        provider; `browser_secret` phải được đặt vào cookie httpOnly và được trình
-        ra ở callback; `code_challenge` là phần PKCE của Google.
-        """
+        """Bắt đầu một luồng OAuth, trả về `(state, browser_secret, code_challenge)`."""
         if provider not in SUPPORTED_PROVIDERS or mode not in {"login", "link"}:
             raise BadRequestException("Unsupported OAuth request")
         if mode == "link" and user_id is None:
@@ -84,12 +79,8 @@ class OAuthService:
     async def consume_flow(
         self, state: str, browser_secret: str | None, expected_provider: str
     ) -> tuple[OAuthState, str | None]:
-        """Đổi `state` lấy luồng mà nó đại diện, đúng một lần.
-
-        Trả về `(OAuthState, code_verifier)`. Ném lỗi khi state không xác định, đã
-        hết hạn, đã được dùng, thuộc provider khác, hoặc quay lại từ một trình duyệt
-        không phải nơi đã khởi tạo luồng.
-        """
+        """Đổi `state` lấy `(OAuthState, code_verifier)`, đúng một lần. Ném lỗi nếu state không
+        hợp lệ hoặc quay lại từ trình duyệt khác."""
         try:
             payload = await consume_state(state, browser_secret)
         except Exception as exc:
@@ -201,14 +192,8 @@ class OAuthService:
         provider_id: str,
         email_provider_verified: bool,
     ) -> User:
-        """Phân giải identity của provider thành một User.
-
-        `email_provider_verified` là khẳng định của provider rằng họ đã kiểm chứng
-        quyền sở hữu địa chỉ email này. Nó quyết định việc có được phép gộp identity
-        vào một tài khoản local có sẵn hay không: nếu chỉ tin vào chuỗi email, bất kỳ
-        ai tạo được một identity mang email của nạn nhân đều chiếm được tài khoản đó
-        (kể cả tài khoản Admin) ngay ở lần đăng nhập đầu tiên.
-        """
+        """Phân giải identity của provider thành User. Chỉ gộp vào tài khoản có sẵn khi
+        `email_provider_verified`, nếu không kẻ tấn công chiếm được tài khoản chỉ bằng email."""
         user = await self.users.get_by_google_id(provider_id)
         if user:
             if user.is_active is False:

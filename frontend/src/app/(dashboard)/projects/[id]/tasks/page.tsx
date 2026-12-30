@@ -49,7 +49,6 @@ export default function TasksPage() {
   const page = query.data?.page || 1
   const totalPages = query.data?.total_pages || 1
   return <div className="min-w-0 space-y-3 rounded-xl border bg-card p-3 sm:p-4">
-    {/* ===== Đồng hồ bấm giờ đang chạy ===== */}
     {timer.data && <div role="status" className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-accent p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
         <span className="relative flex h-3 w-3" aria-hidden="true"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75 motion-reduce:animate-none" /><span className="relative inline-flex h-3 w-3 rounded-full bg-primary" /></span>
@@ -58,7 +57,6 @@ export default function TasksPage() {
       <Button fullWidth={false} variant="outline" onClick={() => actions.stopTimer.mutate(timer.data!.id)}><Timer className="h-4 w-4" aria-hidden="true" />{t('stopTimer')}</Button>
     </div>}
 
-    {/* ===== Tiêu đề khu vực + chuyển chế độ xem + CTA tạo task ===== */}
     <header className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="text-h4">{t('title')}</h2>
       <div className="flex max-w-full flex-wrap items-center gap-2">
@@ -84,7 +82,7 @@ export default function TasksPage() {
         }} />}
       </>}
 
-    {/* Keep sprint selection mounted across uncached filter loads; hide stale detail while loading. */}
+    {/* Giữ ô chọn sprint khi tải bộ lọc chưa có cache; ẩn chi tiết cũ trong lúc tải. */}
     {view === 'sprint' && <div hidden={query.isLoading || wbs.isLoading || query.isError}><SprintWorkspace key={projectId} tasks={tasks} sprints={sprints} onOpen={setSelectedTask} /></div>}
 
     <div className="flex flex-wrap items-center justify-between gap-3 text-caption text-muted-foreground">

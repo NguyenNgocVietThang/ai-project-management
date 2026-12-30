@@ -1,17 +1,5 @@
-"""C2: AI hỏi làm rõ hồ sơ yêu cầu, chạy như một job AI bền (`ai.requirement_clarify`).
-
-Luồng một lượt:
-1. `enqueue_clarify_turn` (trong transaction của request) kiểm tra hồ sơ, trần lượt,
-   job đang chờ và quota ngày, rồi tạo AIRequest + Job và gắn `pending_job_id`.
-2. Worker gọi `run_requirement_clarification` NGOÀI transaction: dựng prompt từ ảnh
-   chụp hồ sơ, gọi provider, kiểm tra output chặt bằng Pydantic. Output sai schema
-   hoặc có nhiều câu hỏi => `AIResponseError` (job thất bại, hồ sơ không bị ghi).
-3. `apply_clarify_result` chạy trong transaction có fence của job: khóa hàng hồ sơ,
-   chống áp một lượt hai lần bằng `last_ai_request_id`, áp cập nhật mục nguồn `ai`,
-   thêm câu hỏi mới vào `qa_history`, tăng `turn_count`, xóa `pending_job_id`.
-
-Hồ sơ KHÔNG tự chuyển sang `ready`: kết quả lượt có cờ `complete` để C3 quyết định.
-"""
+"""C2: AI hỏi làm rõ hồ sơ yêu cầu qua job bền `ai.requirement_clarify`. Gọi provider NGOÀI
+transaction; áp kết quả trong transaction có fence, đúng một lần."""
 
 import hashlib
 import json
@@ -216,11 +204,7 @@ async def _lock_brief(db, brief_id: int) -> RequirementBrief | None:
 
 
 async def apply_clarify_result(db, *, request: AIRequest, brief_id: int, result: dict[str, Any]) -> dict[str, Any] | None:
-    """Áp một lượt vào hồ sơ trong transaction có fence.
-
-    Trả về None nếu lượt này đã được áp trước đó (retry/restart): bên gọi bỏ qua.
-    Vi phạm trạng thái/chủ sở hữu ném `ValueError` để bên gọi đổi thành lỗi job.
-    """
+    """Áp một lượt vào hồ sơ trong transaction có fence. Trả None nếu lượt đã được áp trước đó."""
     brief = await _lock_brief(db, brief_id)
     if brief is None:
         raise LookupError("brief_not_found")
@@ -267,15 +251,8 @@ async def _quota_exhausted(db) -> bool:
 
 
 async def enqueue_clarify_turn(db, brief: RequirementBrief, user, *, max_turns: int = CLARIFY_MAX_TURNS) -> tuple[AIRequest, Job]:
-    """Tạo một lượt hỏi làm rõ trong transaction của bên gọi (không commit).
-
-    Ngoại lệ (hồ sơ giữ nguyên trong mọi trường hợp):
-    - ForbiddenException("brief_forbidden"): người dùng không sở hữu hồ sơ.
-    - ConflictException("brief_not_clarifying"): hồ sơ không còn ở trạng thái clarifying.
-    - ConflictException("clarify_turn_pending"): đang có job hỏi làm rõ chưa kết thúc.
-    - ConflictException("clarify_turn_limit"): đã đạt trần lượt.
-    - TooManyRequestsException("ai_quota_exceeded"): đã hết quota AI trong ngày.
-    """
+    """Tạo một lượt hỏi làm rõ, không commit. Ném lỗi khi sai chủ sở hữu, sai trạng thái, đang có
+    lượt chờ, đạt trần lượt hoặc hết quota."""
     brief = await _lock_brief(db, brief.id) or brief
     if brief.owner_id != user.id:
         raise ForbiddenException("brief_forbidden")

@@ -85,7 +85,6 @@ export default function ProcessPage() {
     <div className="space-y-6">
       {header}
 
-      {/* ===== Khối sinh quy trình bằng AI (CTA chính) ===== */}
       <Card as="section" aria-labelledby="process-generate">
         <CardHeader>
           <div className="min-w-0">

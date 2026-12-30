@@ -1,11 +1,4 @@
-"""
-DashboardService – tổng hợp dữ liệu cho Phase 3 dashboards.
-
-Cung cấp:
-  • get_user_summary()       – Home Dashboard (3.1)
-  • get_portfolio_health()   – Portfolio health card (3.1)
-  • get_project_stats()      – Project Dashboard charts (3.2)
-"""
+"""Tổng hợp dữ liệu cho các dashboard Phase 3."""
 from datetime import date, timedelta
 from typing import Annotated
 
@@ -56,10 +49,7 @@ def _iso_week_bounds(today: date) -> tuple[date, date]:
 
 
 async def project_task_counts(db: AsyncSession, project_ids: list[int], today: date):
-    """Đếm task theo dự án trong một câu GROUP BY (tổng, xong, quá hạn).
-
-    Dùng chung cho dashboard và cổng nhà đầu tư để số liệu quá hạn khớp nhau.
-    """
+    """Đếm task theo dự án trong một câu GROUP BY (tổng, xong, quá hạn)."""
     if not project_ids:
         return []
     result = await db.execute(
@@ -81,29 +71,23 @@ class DashboardService:
 
     def __init__(self, db: AsyncSession):
         self.db = db
-    #  3.1  Trang tổng quan – tóm tắt cho người dùng
     async def get_user_summary(self, user: User) -> UserDashboardSummary:
         today = date.today()
         admin = _is_admin(user)
 
-        # ── 1. Danh sách id dự án mà người dùng nhìn thấy ──────────────────────────────────────────
         project_ids = await self._visible_project_ids(user.id, admin)
 
-        # ── 2. Số lượng task theo từng dự án (một truy vấn duy nhất) ───────────────────────
         task_rows = await self._project_task_counts(project_ids, today)
         task_map: dict[int, dict] = {r.project_id: r for r in task_rows}
 
-        # ── 3. Các dự án đang hoạt động ──────────────────────────────────────────────
         projects = await self._active_projects(project_ids, task_map, today)
 
-        # ── 4. Thống kê tổng thể ─────────────────────────────────────────────────
         total_tasks = sum(r.total for r in task_rows)
         overdue_tasks = sum(r.overdue for r in task_rows)
         active_project_count = sum(
             1 for p in projects if p.status == ProjectStatus.ACTIVE.value
         )
 
-        # ── 5. Số giờ trong tuần này (lấy từ worklog) ──────────────────────────────
         week_start, week_end = _iso_week_bounds(today)
         hours_result = await self.db.scalar(
             select(func.coalesce(func.sum(Worklog.hours), 0.0)).where(
@@ -114,10 +98,8 @@ class DashboardService:
         )
         hours_this_week = float(hours_result or 0.0)
 
-        # ── 6. Task của tôi (được giao cho tôi, chưa hoàn thành) ──────────────────────────
         my_tasks = await self._my_tasks(user.id, project_ids, today)
 
-        # ── 7. Hoạt động gần đây (trên tất cả dự án nhìn thấy được) ─────────────────
         recent_activity = await self._recent_activity(project_ids, limit=15)
 
         return UserDashboardSummary(
@@ -131,7 +113,6 @@ class DashboardService:
             my_tasks=my_tasks,
             recent_activity=recent_activity,
         )
-    #  3.1  Sức khỏe danh mục
     async def get_portfolio_health(
         self, portfolio_id: int, user: User
     ) -> PortfolioHealthResponse:
@@ -148,7 +129,6 @@ class DashboardService:
         if not admin and portfolio.owner_id != user.id:
             raise ForbiddenException("Access denied")
 
-        # Tất cả dự án chưa bị xóa trong portfolio này
         proj_result = await self.db.execute(
             select(Project).where(
                 Project.portfolio_id == portfolio_id,
@@ -197,7 +177,6 @@ class DashboardService:
             overall_progress=overall_progress,
             projects=portfolio_projects,
         )
-    #  3.2  Thống kê Dashboard dự án
     async def get_project_stats(
         self, project_id: int, user: User
     ) -> ProjectDashboardStats:
@@ -207,7 +186,6 @@ class DashboardService:
 
         today = date.today()
 
-        # ── Phân bố task theo trạng thái ───────────────────────────────────────────────
         dist_result = await self.db.execute(
             select(Task.status, func.count().label("cnt"))
             .where(Task.project_id == project_id, Task.archived_at.is_(None))
@@ -228,7 +206,6 @@ class DashboardService:
             (r.count for r in task_distribution if r.status == TaskStatus.DONE.value), 0
         )
 
-        # Số task quá hạn
         overdue_tasks = await self.db.scalar(
             select(func.count()).where(
                 Task.project_id == project_id, Task.archived_at.is_(None),
@@ -237,7 +214,6 @@ class DashboardService:
             )
         ) or 0
 
-        # Task nằm trên đường găng
         critical_tasks = await self.db.scalar(
             select(func.count()).where(
                 Task.project_id == project_id, Task.archived_at.is_(None),
@@ -246,7 +222,6 @@ class DashboardService:
             )
         ) or 0
 
-        # ── Ngân sách ──────────────────────────────────────────────────────────
         remaining = None
         utilization = None
         if project.budget is not None:
@@ -262,7 +237,6 @@ class DashboardService:
             currency=project.currency,
         )
 
-        # ── Mức độ sử dụng nhân sự trong nhóm ────────────────────────────────────────────────
         team_utilization = await self._team_utilization(project_id, project.pm_id)
 
         # ── Burndown (đơn giản: theo dõi số task hoàn thành mỗi ngày trong 14 ngày gần nhất)
@@ -280,7 +254,6 @@ class DashboardService:
             overdue_tasks=int(overdue_tasks),
             critical_tasks=int(critical_tasks),
         )
-    #  Hàm hỗ trợ nội bộ
     async def _visible_project_ids(self, user_id: int, admin: bool) -> list[int]:
         """Trả về danh sách ID dự án mà người dùng này nhìn thấy được."""
         if admin:
@@ -425,7 +398,6 @@ class DashboardService:
     async def _team_utilization(
         self, project_id: int, pm_id: int
     ) -> list[TeamMemberUtilization]:
-        # Lấy id thành viên từ project_members + PM
         members_result = await self.db.execute(
             select(
                 User.id,
@@ -441,8 +413,7 @@ class DashboardService:
             return []
         member_ids = [m.id for m in members]
 
-        # Ba truy vấn gộp thay vì ba truy vấn CHO MỖI thành viên. Dự án 30 người
-        # trước đây tốn 91 round-trip mỗi lần mở dashboard, tất cả tuần tự.
+        # Ba truy vấn gộp thay vì ba truy vấn CHO MỖI thành viên.
         task_counts = dict(
             (
                 await self.db.execute(
@@ -560,8 +531,6 @@ class DashboardService:
             )
         return points
 
-
-# ── Khai báo dependency injection cho FastAPI ──────────────────────────────────────────────
 
 async def get_dashboard_service(db: Annotated[AsyncSession, Depends(get_db)]) -> DashboardService:
     return DashboardService(db)

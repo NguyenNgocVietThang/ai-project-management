@@ -4,8 +4,8 @@ import { useTranslations } from 'next-intl'
 import { FileQuestion, LayoutDashboard } from 'lucide-react'
 import { ButtonLink } from '@/components/common/Button'
 
-// Trang 404 dùng bố cục kiểu EmptyState: ô biểu tượng, tiêu đề rõ ràng, mô tả và CTA về dashboard.
-// Văn bản tiếng Anh cố định được giữ nguyên như trước.
+// Trang 404 dùng bố cục kiểu EmptyState: ô biểu tượng, tiêu đề rõ ràng, mô tả và CTA về
+// dashboard.
 export default function NotFound() {
   const tw = useTranslations('workspaceUi')
   return (

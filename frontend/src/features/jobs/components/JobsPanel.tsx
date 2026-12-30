@@ -45,7 +45,6 @@ function ResultValue({ value, depth = 0 }: { value: unknown; depth?: number }) {
   return <dl className="space-y-2">{Object.entries(value).slice(0, 50).map(([key, item]) => <div key={key} className="border-l pl-3"><dt className="text-caption font-medium capitalize text-muted-foreground">{key.replace(/_/g, ' ')}</dt><dd className="mt-1"><ResultValue value={item} depth={depth + 1} /></dd></div>)}</dl>
 }
 
-// Tông Badge theo trạng thái job (token ngữ nghĩa, không hard-code màu).
 const STATUS_TONE: Record<DurableJob['status'], BadgeTone> = {
   queued: 'neutral',
   running: 'info',

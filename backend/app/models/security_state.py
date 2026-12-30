@@ -1,4 +1,4 @@
-"""Server-only, expiring auth state; Redis loss cannot restore revoked credentials."""
+"""Auth state chỉ phía server, có hạn; mất Redis không làm sống lại credential đã thu hồi."""
 
 from datetime import datetime
 

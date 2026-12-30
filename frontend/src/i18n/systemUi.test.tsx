@@ -9,8 +9,8 @@ import { TeamBarChart } from '@/components/charts/TeamBarChart'
 import en from '../../messages/en.json'
 import vn from '../../messages/vi.json'
 
-// Responsive chart drawing needs browser layout; the accessible tables and text
-// remain real so this test exercises locale changes without pretending to draw.
+// Vẽ biểu đồ cần layout của trình duyệt; bảng và chữ cho trình đọc màn hình vẫn là thật nên test
+// kiểm tra được việc đổi ngôn ngữ.
 vi.mock('recharts', async (importOriginal) => ({
   ...await importOriginal<typeof import('recharts')>(), ResponsiveContainer: () => null,
 }))

@@ -1,4 +1,4 @@
-"""AI provider work is outside transactions; business writes are fenced and atomic."""
+"""Gọi provider AI ngoài transaction; ghi dữ liệu nghiệp vụ có fence và atomic."""
 from datetime import UTC, datetime
 
 from sqlalchemy import func, select
@@ -153,7 +153,7 @@ async def run_ai(ctx):
                 raise PermanentJobError("handler_missing")
         finally:
             active_ai_context.reset(token)
-            # Report services only flushed here: undo until fenced final write.
+            # Service báo cáo mới chỉ flush: hoàn tác cho tới lần ghi cuối có fence.
             await db.rollback()
 
     async def apply(db, job):

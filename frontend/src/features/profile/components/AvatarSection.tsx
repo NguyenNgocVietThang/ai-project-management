@@ -72,7 +72,6 @@ export function AvatarSection({ user, onUpload, isLoading, error, success }: Ava
 
   return (
     <SectionCard title={tAccount('profilePhoto')} description={tAccount('uploadASquarePhotoSoTeammatesCanRecognizeYou')}>
-      {/* Bố cục dọc, căn giữa: vừa với cột phụ 320px trên desktop */}
       <div className="space-y-4">
         {(localError || error) && <Alert>{localError ? tAccount(localError) : error}</Alert>}
         {success && <Alert variant="success"> {tAccount('profilePhotoUpdated')} </Alert>}

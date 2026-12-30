@@ -1,18 +1,5 @@
-"""Renderer XLSX thuần cho báo cáo dự án (task X1, Phase 4).
-
-Hàm `render_project_xlsx` chỉ nhận dữ liệu đã chuẩn bị sẵn (`ProjectReportData`)
-và trả về bytes của tệp .xlsx; không truy cập DB, không gọi mạng. Tầng job (X2)
-chịu trách nhiệm nạp dữ liệu từ dashboard_service / scheduling_service / CR.
-
-Các nguyên tắc định dạng:
-- Mỗi sheet có 2 dòng thông tin dự án, 1 dòng trống, rồi hàng tiêu đề in đậm
-  tại `HEADER_ROW`; freeze pane ngay dưới hàng tiêu đề.
-- Ngày ghi dưới dạng date/datetime thật (có number_format), số ghi dạng số.
-- Task găng được đánh dấu bằng cột chữ "Có/Yes" (màu nền chỉ là phụ trợ).
-- Danh sách rỗng vẫn có hàng tiêu đề và một dòng "Không có dữ liệu".
-- Chống formula injection: chuỗi bắt đầu bằng = + - @ (và tab/CR) luôn được
-  ghi với kiểu dữ liệu chuỗi, không bao giờ thành công thức.
-"""
+"""Renderer XLSX thuần cho báo cáo dự án (X1). Chống formula injection: chuỗi bắt đầu bằng = + -
+@ luôn được ghi kiểu chuỗi."""
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
@@ -52,9 +39,6 @@ _FMT_2 = "0.00"
 _FMT_MONEY = "#,##0.00"
 
 
-# ─── Cấu trúc dữ liệu đầu vào ───────────────────────────────────────────────────
-
-
 @dataclass(frozen=True)
 class ProjectInfo:
     """Thông tin dự án in ở đầu mỗi sheet."""
@@ -67,7 +51,7 @@ class ProjectInfo:
 
 @dataclass(frozen=True)
 class TaskRow:
-    """Một task. Tên field khớp model Task / CPMTask để X2 nạp trực tiếp."""
+    """Một task."""
 
     id: int
     name: str
@@ -149,7 +133,7 @@ class EVAData:
 
 @dataclass(frozen=True)
 class BurndownRow:
-    """Một điểm burndown. `date` nhận date hoặc chuỗi ISO như BurndownPoint."""
+    """Một điểm burndown."""
 
     date: date | str
     ideal: float | None = None
@@ -170,8 +154,6 @@ class ProjectReportData:
     eva: EVAData | None = None
     burndown: Sequence[BurndownRow] = ()
 
-
-# ─── Nhãn theo ngôn ngữ ─────────────────────────────────────────────────────────
 
 _LABELS: dict[str, dict[str, Any]] = {
     "vi": {
@@ -270,9 +252,6 @@ def _labels(language: str) -> dict[str, Any]:
     return _LABELS[language]
 
 
-# ─── Ghi ô an toàn ──────────────────────────────────────────────────────────────
-
-
 class _SheetWriter:
     """Bọc Worksheet: ghi ô có kiểu, theo dõi độ rộng cột."""
 
@@ -362,9 +341,6 @@ def _coerce_date(value: date | str | None) -> date | None:
         return date.fromisoformat(value[:10])
     except ValueError:
         return None
-
-
-# ─── Từng sheet ─────────────────────────────────────────────────────────────────
 
 
 def _write_tasks_sheet(w: _SheetWriter, data: ProjectReportData) -> None:
@@ -499,9 +475,6 @@ def burndown_header_row(data: ProjectReportData) -> int:
     """Hàng tiêu đề bảng burndown trong sheet EVA (tiện cho X2 và test)."""
     n_eva_rows = 1 if data.eva is None else len(_LABELS["vi"]["eva_metrics"])
     return HEADER_ROW + n_eva_rows + 3
-
-
-# ─── API công khai ──────────────────────────────────────────────────────────────
 
 
 def render_project_xlsx(data: ProjectReportData, *, language: Language = "vi") -> bytes:

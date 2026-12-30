@@ -1,11 +1,7 @@
 'use client'
 
-/**
- * TeamBarChart – biểu đồ cột dọc (Recharts BarChart)
- * Hiển thị mức sử dụng nhân sự: giờ ước tính so với giờ đã ghi nhận của từng thành viên.
- * Hover: cột nền bo góc phía sau nhóm cột, nhóm đang hover giữ độ đậm, các nhóm khác mờ đi.
- * Có bảng sr-only để thông tin không chỉ nằm trong hình.
- */
+/** TeamBarChart – biểu đồ cột dọc (Recharts BarChart) Hiển thị mức sử dụng nhân sự: giờ ước tính
+ * so với giờ đã ghi nhận của từng thành viên. */
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
@@ -37,14 +33,12 @@ export interface TeamBarChartLabels {
   logged: string
   member: string
   empty: string
-  /** Chú thích bảng sr-only. */
   summary: string
 }
 
 interface TeamBarChartProps {
   data: TeamMemberUtilization[]
   height?: number
-  /** Ghi đè nhãn; mặc định theo ngôn ngữ đang chọn. */
   labels?: Partial<TeamBarChartLabels>
 }
 
@@ -139,7 +133,6 @@ export function TeamBarChart({ data, height = 220, labels }: TeamBarChartProps) 
           </BarChart>
         </ResponsiveContainer>
       </div>
-      {/* Bảng dữ liệu cho trình đọc màn hình. */}
       <table className="sr-only">
         <caption>{text.summary}</caption>
         <thead>

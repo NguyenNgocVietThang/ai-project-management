@@ -1,21 +1,5 @@
-"""Schema cấu trúc quy trình nghiệp vụ (BPMN rút gọn) và các hàm tiện ích thuần.
-
-Cấu trúc này do AI sinh (B2), được vẽ thành SVG ở frontend (B3) và PNG để chèn
-DOCX (B4). Vì output của model là input không tin cậy, schema kiểm tra chặt:
-
-- `extra="forbid"` ở mọi cấp: key lạ bị từ chối thay vì lặng lẽ bỏ qua.
-- Id duy nhất trên toàn bộ mô hình (lane, node, flow dùng chung một không gian
-  tên) để renderer có thể dùng thẳng làm id phần tử SVG mà không đụng nhau.
-- Flow trỏ node tồn tại, node trỏ lane tồn tại, không có flow tự vòng.
-- Có ít nhất một start và một end; start không có flow vào, end không có flow ra.
-- Mọi node đến được từ một start (không có node mồ côi) và từ mọi node đều đi
-  được tới một end (không có ngõ cụt hay vòng lặp không lối ra).
-- Trần kích thước để chống output AI phình to.
-
-Quyết định thiết kế: nhánh ra của exclusive gateway thiếu nhãn điều kiện chỉ là
-CẢNH BÁO (xem `lint_process_model`), không phải lỗi. Sơ đồ vẫn vẽ và đọc được,
-còn từ chối sẽ buộc gọi lại AI tốn chi phí chỉ vì thiếu một chú thích.
-"""
+"""Schema quy trình nghiệp vụ (BPMN rút gọn) và hàm tiện ích thuần. Output AI không tin cậy nên
+kiểm tra chặt; gateway thiếu nhãn nhánh chỉ là cảnh báo."""
 
 from collections import deque
 from typing import Annotated, Any, Literal
@@ -220,11 +204,7 @@ def _reach(roots: list[str], edges: dict[str, list[str]]) -> set[str]:
 
 
 def lint_process_model(model: ProcessModel) -> list[str]:
-    """Các cảnh báo không chặn (mô hình vẫn hợp lệ và vẽ được).
-
-    - Exclusive gateway có >= 2 nhánh ra nhưng có nhánh thiếu nhãn điều kiện.
-    - Lane không chứa node nào.
-    """
+    """Các cảnh báo không chặn (mô hình vẫn hợp lệ và vẽ được)."""
     warnings: list[str] = []
     outgoing, _ = _adjacency(model)
     for node in model.nodes:
@@ -245,13 +225,7 @@ def lint_process_model(model: ProcessModel) -> list[str]:
 
 
 def process_steps_table(model: ProcessModel) -> list[dict[str, Any]]:
-    """Bảng các bước tuần tự, dùng làm dự phòng trong DOCX khi vẽ sơ đồ lỗi.
-
-    Duyệt BFS từ các start theo thứ tự khai báo node; nhánh ra theo thứ tự khai
-    báo flow, nên kết quả ổn định với cùng một input. Mỗi dòng gồm: `order` (bắt
-    đầu từ 1), `node_id`, `lane`, `step`, `type`, `type_label`, `next` (chuỗi
-    các bước tiếp theo, kèm nhãn điều kiện trong ngoặc vuông, ngăn cách bằng "; ").
-    """
+    """Bảng các bước tuần tự, dùng làm dự phòng trong DOCX khi vẽ sơ đồ lỗi."""
     lane_names = {lane.id: lane.name for lane in model.lanes}
     node_by_id = {node.id: node for node in model.nodes}
     outgoing, _ = _adjacency(model)
@@ -290,12 +264,7 @@ def process_steps_table(model: ProcessModel) -> list[dict[str, Any]]:
 
 
 def parse_process_model(raw: str | dict[str, Any]) -> ProcessModel:
-    """Parse output của model thành `ProcessModel`, mọi lỗi quy về `AIResponseError`.
-
-    Chuỗi được trích xuất JSON object qua `parse_json_object` (chịu được rào
-    ```json và câu dẫn nhập). Lỗi schema được tóm tắt ngắn gọn để B2 coi là lỗi
-    provider và có thể thử lại.
-    """
+    """Parse output của model thành `ProcessModel`, mọi lỗi quy về `AIResponseError`."""
     data: Any = parse_json_object(raw) if isinstance(raw, str) else raw
     if not isinstance(data, dict):
         raise AIResponseError("Process model must be a JSON object")

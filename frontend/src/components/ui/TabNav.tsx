@@ -13,10 +13,7 @@ export interface TabNavItem {
   active: boolean
 }
 
-/**
- * Thanh tab điều hướng dạng gạch chân, cuộn ngang được khi hẹp (mép mờ báo còn
- * nội dung). Tab đang mở luôn được cuộn vào tầm nhìn khi đổi trang.
- */
+/** Thanh tab điều hướng dạng gạch chân, cuộn ngang được khi hẹp (mép mờ báo còn nội dung). */
 export function TabNav({ items, label, className }: { items: TabNavItem[]; label: string; className?: string }) {
   const activeRef = useRef<HTMLAnchorElement>(null)
   const activeHref = items.find(item => item.active)?.href

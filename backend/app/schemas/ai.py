@@ -10,7 +10,7 @@ class AIGenerateProjectRequest(BaseModel):
 
 
 class AIGenerateProjectFromBriefRequest(BaseModel):
-    """The confirmed methodology is separate from the seven requirement items."""
+    """Phương pháp đã chốt, tách khỏi bảy mục của hồ sơ yêu cầu."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -19,7 +19,7 @@ class AIGenerateProjectFromBriefRequest(BaseModel):
 
 
 class AIProjectPlanMethodology(BaseModel):
-    """Legacy plans may omit the choice; supplied values must be canonical."""
+    """Kế hoạch cũ có thể thiếu lựa chọn này; nếu có thì phải đúng giá trị chuẩn."""
 
     methodology: ProjectMethodology = ProjectMethodology.AGILE
 
@@ -27,7 +27,7 @@ class AIProjectPlanMethodology(BaseModel):
 def validated_project_methodology(
     plan: dict, confirmed: ProjectMethodology | None = None,
 ) -> ProjectMethodology:
-    # Validate the model response before applying the authoritative user choice.
+    # Kiểm tra phản hồi của model trước khi áp lựa chọn đã chốt của người dùng.
     supplied = AIProjectPlanMethodology.model_validate(plan).methodology
     return ProjectMethodology(confirmed) if confirmed is not None else supplied
 

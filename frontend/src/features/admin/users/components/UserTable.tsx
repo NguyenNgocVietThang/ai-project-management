@@ -25,7 +25,6 @@ export function UserTable({
   onEdit: (user: AdminUser) => void
   onDeactivate: (user: AdminUser) => void
   onReactivate: (user: AdminUser) => Promise<void>
-  /** CTA hiển thị khi danh sách rỗng (tạo mới hoặc xoá bộ lọc). */
   emptyAction?: ReactNode
 }) {
   const locale = useLocale()
@@ -43,7 +42,6 @@ export function UserTable({
 
   return (
     <Card flush className="overflow-hidden">
-      {/* Bảng tự cuộn ngang bên trong wrapper, trang không bị cuộn ngang trên mobile */}
       <div className="max-h-[70vh] overflow-auto">
         <table className="w-full min-w-[820px] text-left text-body-sm">
           {/* thead dính: nền card đặc bên dưới để hàng cuộn qua không lộ chữ */}

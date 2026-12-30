@@ -1,4 +1,4 @@
-"""Transactional outbox and durable leases for bounded application workers."""
+"""Outbox trong transaction và lease bền cho worker có giới hạn."""
 
 from datetime import datetime
 

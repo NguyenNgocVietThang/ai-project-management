@@ -1,4 +1,3 @@
-// Service đọc phân tích đường găng (chỉ đọc) của một dự án.
 import { api } from '@/services/api'
 import { getApiErrorMessage } from '@/types/api.types'
 import type { CPMError, CPMErrorKind, CPMResponse } from '@/types/cpm.types'

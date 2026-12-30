@@ -10,10 +10,8 @@ export const API_BASE_URL =
 export const WS_BASE_URL = process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8000'
 
 /** API client chính được mọi service dùng. Tự động đính kèm access token. */
-/** Không request nào được phép treo vô hạn. Nếu không có mốc này, một backend
- *  không phản hồi khiến giao diện kẹt ở spinner mãi mãi — không lỗi, không toast,
- *  không có gì để người dùng làm ngoài việc tải lại trang. */
-const REQUEST_TIMEOUT_MS = 90_000 // Render Free cold start can take about a minute.
+/** Không request nào được phép treo vô hạn. */
+const REQUEST_TIMEOUT_MS = 90_000 // Render Free khởi động lạnh có thể mất khoảng một phút.
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
@@ -39,22 +37,22 @@ api.interceptors.request.use((config: RetriableConfig) => {
   }
   config._authSessionId = sessionId
   const token = authStore.getState().accessToken
-  // Logout already captured the token whose server session must be revoked.
+  // Logout đã giữ token của phiên cần thu hồi trên server.
   if (token && config.headers && config.url !== '/auth/logout') {
     config.headers.Authorization = `Bearer ${token}`
   }
   return config
 })
 
-// Cookie bootstraps and 401 retries share one refresh for the current session.
-// A replacement account starts its own refresh even while the previous one settles.
+// Khởi động bằng cookie và retry 401 dùng chung một lần refresh cho phiên hiện tại. Tài khoản
+// thay thế tự refresh riêng dù lần trước chưa xong.
 let refreshPromise: { sessionId: number; promise: Promise<string> } | null = null
 
 function refreshAccessToken(): Promise<string> {
   const sessionId = authStore.getState().sessionId
   if (refreshPromise?.sessionId === sessionId) return refreshPromise.promise
   const pending = (async () => {
-    // The browser sends the httpOnly refresh cookie; no credential body is needed.
+    // Trình duyệt tự gửi cookie refresh httpOnly; không cần credential trong body.
     const { data } = await refreshClient.post<AccessTokenResponse>('/auth/refresh')
     if (authStore.getState().sessionId !== sessionId) throw new Error('Session changed during refresh')
     authStore.getState().setTokens(data)
@@ -66,11 +64,7 @@ function refreshAccessToken(): Promise<string> {
   return pending
 }
 
-/** Đổi cookie phiên lấy một access token mới lúc khởi động ứng dụng.
- *
- * Access token chỉ sống trong bộ nhớ, nên sau mỗi lần tải lại trang nó biến mất và
- * phải được lấy lại từ cookie refresh trước khi render bất cứ thứ gì cần xác thực.
- * Trả về false khi không có phiên hợp lệ — nơi gọi sẽ đưa người dùng tới trang đăng nhập. */
+/** Đổi cookie phiên lấy access token mới khi khởi động. Trả về false khi không có phiên hợp lệ. */
 export async function bootstrapSession(): Promise<boolean> {
   const sessionId = authStore.getState().sessionId
   try {
@@ -82,7 +76,7 @@ export async function bootstrapSession(): Promise<boolean> {
       authStore.getState().clear()
       return false
     }
-    // Sleep, network loss and database outages do not invalidate the cookie.
+    // Máy ngủ, mất mạng hay DB gián đoạn không làm cookie mất hiệu lực.
     throw error
   }
 }

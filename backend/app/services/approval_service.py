@@ -1,27 +1,6 @@
-"""Quyết định từng bước trong chuỗi duyệt CR BA -> PO -> PM (A2).
-
-Quy tắc:
-- Chỉ bước hiện hành (bước PENDING đầu tiên theo step_order) được quyết định.
-- Chỉ thành viên có vai trò dự án đúng `required_role` được quyết định, kể cả người tạo CR.
-  Admin hệ thống KHÔNG được quyết định: `get_project_context` trả role "Admin" cho họ, không
-  phải BA/PO/PM, và A1 cũng không tính admin là người duyệt hợp lệ (tách bạch trách nhiệm).
-  Admin vẫn xem được chuỗi duyệt.
-- Sai vai trò => 403; bước không phải bước hiện hành, bước không PENDING, hoặc CR không ở
-  SUBMITTED/UNDER_REVIEW => 409.
-- Kiểm soát theo mức tác động (KH-CR, `docs/thesis/change-control-design.md` §2), kiểm tra sau
-  các điều kiện trên:
-  G1. PM phải chốt mức trước khi bất kỳ bước nào được quyết định (duyệt hoặc từ chối) => 422
-      `impact_level_unconfirmed`.
-  G2–G4 (chỉ khi DUYỆT CR MAJOR): phải có báo cáo tác động (`impact_report_required`); người
-      duyệt xác nhận đúng revision báo cáo đã đọc (`acknowledgement_required` /
-      `impact_report_changed`); phải ghi nhận xét (`comment_required`). Từ chối là hướng an toàn
-      nên không cần G2–G4.
-  AI không có đường nào ghi vào bảng approvals: mọi quyết định đều đến từ người dùng đúng vai trò.
-- Khóa hàng CR (`SELECT ... FOR UPDATE` trên PostgreSQL) trước khi đọc các bước, nên hai
-  người cùng vai trò quyết định đồng thời thì người thứ hai thấy bước đã xong và nhận 409.
-- Quyết định đầu tiên chuyển CR SUBMITTED -> UNDER_REVIEW; từ chối => các bước sau CANCELLED
-  và CR REJECTED; duyệt bước cuối (PM) => CR APPROVED và gọi `on_change_request_approved`.
-"""
+"""Quyết định từng bước trong chuỗi duyệt CR BA -> PO -> PM (A2). Chỉ người đúng vai trò dự án
+được quyết định bước hiện hành; Admin hệ thống thì không. Cổng G1-G4:
+docs/thesis/change-control-design.md §2. Khóa hàng CR trước khi đọc các bước."""
 from datetime import UTC, datetime
 from typing import Annotated
 
@@ -53,11 +32,8 @@ DECIDABLE_CR_STATUSES = (CRStatus.SUBMITTED, CRStatus.UNDER_REVIEW)
 
 
 async def on_change_request_approved(db: AsyncSession, cr: ChangeRequest, user: User) -> None:
-    """Điểm móc khi PM duyệt bước cuối, chạy trong CÙNG transaction với quyết định.
-
-    Chụp snapshot phiên bản dự án (V1) gắn `change_request_id`: mọi thay đổi ghi qua `db`
-    được commit cùng lúc CR chuyển APPROVED, hoặc rollback cùng nếu có lỗi.
-    """
+    """Điểm móc khi PM duyệt bước cuối: chụp snapshot phiên bản trong CÙNG transaction với quyết
+    định."""
     # Import trễ để tránh vòng import giữa các service.
     from app.services.versioning_service import KIND_CHANGE_REQUEST, create_snapshot
 
@@ -113,11 +89,8 @@ def _check_impact_gates(
 
 
 async def reopen_approved_steps(db: AsyncSession, cr: ChangeRequest) -> list[int]:
-    """Mở lại các bước đã duyệt khi PM nâng mức tác động giữa chừng.
-
-    Caller phải giữ khóa hàng CR. Bước APPROVED quay về PENDING (xóa người duyệt, thời điểm,
-    nhận xét, xác nhận đọc), CR về SUBMITTED. Trả về danh sách step_order được mở lại.
-    """
+    """Mở lại các bước đã duyệt khi PM nâng mức tác động; trả về step_order được mở lại. Caller
+    phải giữ khóa hàng CR."""
     steps = list(
         (
             await db.scalars(
@@ -166,8 +139,6 @@ class ApprovalService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    # --- Đọc -------------------------------------------------------------------
-
     async def list_chain(self, change_request_id: int, user: User) -> ApprovalChainResponse:
         cr = await self.db.get(ChangeRequest, change_request_id)
         if cr is None:
@@ -176,8 +147,6 @@ class ApprovalService:
         steps = await self._steps(cr.id)
         report = await get_impact_report(self.db, cr.id)
         return await self._build_response(cr, steps, context, report)
-
-    # --- Quyết định ------------------------------------------------------------
 
     async def approve(
         self,
@@ -280,8 +249,6 @@ class ApprovalService:
         await self._notify(cr, next_step)
         return await self._build_response(cr, steps, context, report)
 
-    # --- Thông báo -------------------------------------------------------------
-
     async def _notify(self, cr: ChangeRequest, next_step: Approval | None) -> None:
         link = f"/projects/{cr.project_id}/change-requests/{cr.id}"
         if next_step is not None:
@@ -306,8 +273,6 @@ class ApprovalService:
             ntype=NotificationType.CR_APPROVED if approved else NotificationType.CR_REJECTED,
             link=link, entity_type="ChangeRequest", entity_id=cr.id,
         )
-
-    # --- Tiện ích --------------------------------------------------------------
 
     async def _steps(self, change_request_id: int) -> list[Approval]:
         return list(
@@ -371,11 +336,8 @@ class ApprovalService:
 
 
 async def role_member_ids(db: AsyncSession, project_id: int, role: str) -> list[int]:
-    """Id các thành viên hoạt động, không phải admin hệ thống, giữ `role` trong dự án.
-
-    PM còn tính qua `project.pm_id` khi người đó không có dòng thành viên với vai trò khác,
-    khớp với `get_project_context`.
-    """
+    """Id các thành viên hoạt động, không phải admin hệ thống, giữ `role` trong dự án. PM tính cả
+    `project.pm_id`."""
     admin_role = (
         select(user_roles.c.user_id)
         .join(Role, Role.id == user_roles.c.role_id)

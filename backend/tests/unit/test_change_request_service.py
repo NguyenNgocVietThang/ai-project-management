@@ -1,7 +1,4 @@
-"""Change Request CRUD tối giản — nền cho AI Impact Analysis (SOP-AI-002).
-
-Submit tạo chuỗi duyệt BA -> PO -> PM (A1); phần cuối file kiểm tra trên SQLite thật và migration.
-"""
+"""CRUD Change Request, chuỗi duyệt BA -> PO -> PM (A1) và migration."""
 import importlib.util
 from datetime import UTC, datetime
 from pathlib import Path
@@ -32,8 +29,7 @@ from app.services.phase2_common import ProjectContext
 
 
 def _simulate_db_defaults(item):
-    # Mo phong RETURNING cua asyncpg: mot INSERT that se dien id/created_at khi
-    # flush; fake db o day khong cham DB nen phai tu gan.
+    # Mô phỏng RETURNING của asyncpg: tự gán id/created_at khi flush vì fake db không chạm DB.
     if getattr(item, "id", None) is None:
         item.id = 999
     if getattr(item, "created_at", None) is None:
@@ -141,9 +137,6 @@ async def test_other_member_cannot_submit_someone_elses_change_request():
     ):
         with pytest.raises(ForbiddenException):
             await service.submit(3, user(user_id=2))
-
-
-# ─── Chuỗi duyệt trên SQLite thật (A1) ─────────────────────────────────────────
 
 
 async def _project_with_roles(session, make_user, seed_roles, roles=("BA", "PO", "PM")):
@@ -269,9 +262,6 @@ async def test_project_pm_id_counts_as_pm(session, make_user, seed_roles):
         select(func.count()).select_from(Approval).where(Approval.change_request_id == item.id)
     )
     assert count == 3
-
-
-# ─── Migration chuỗi duyệt ─────────────────────────────────────────────────────
 
 
 def _load_approval_migration():

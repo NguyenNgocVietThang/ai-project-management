@@ -1,4 +1,4 @@
-"""Job metadata only: payloads, delivery links and lease secrets stay server-side."""
+"""Chỉ metadata của job: payload, link gửi và bí mật lease ở lại phía server."""
 from datetime import datetime
 from typing import Annotated
 

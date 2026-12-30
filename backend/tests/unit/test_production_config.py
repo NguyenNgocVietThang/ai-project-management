@@ -1,9 +1,4 @@
-"""Cấu hình không an toàn phải chặn khởi động, không phải chỉ được ghi chú trong docs.
-
-Không mục nào dưới đây tự bộc lộ khi hỏng: một ALLOWED_HOSTS mở toang trông y hệt
-một cái đã cấu hình đúng, và CORS_ORIGINS trỏ về localhost chỉ lặng lẽ chặn frontend
-thật. Thất bại ngay tại thời điểm import là cách đáng tin cậy duy nhất để bắt chúng.
-"""
+"""Cấu hình không an toàn phải chặn khởi động, không phải chỉ được ghi chú trong docs."""
 import pytest
 
 from app.core.config import INSECURE_SECRET_KEY, Settings
@@ -41,7 +36,7 @@ FREE_SAFE = {
 
 
 def test_render_free_settings_accept_complete_local_mock_credentials():
-    # Instantiation validates configuration only and performs no provider request.
+    # Khởi tạo chỉ kiểm tra cấu hình, không gọi tới provider.
     configured = Settings(_env_file=None, **FREE_SAFE)
     assert configured.SECURITY_STATE_BACKEND == "database"
     assert configured.JOBS_ENABLED is True
@@ -69,11 +64,7 @@ def test_development_is_never_blocked():
 
 
 def test_env_file_may_carry_keys_that_are_not_settings(tmp_path):
-    """backend/.env còn chứa biến của công cụ khác (SEED_ADMIN_* cho script seed).
-
-    Biến môi trường thừa vốn được bỏ qua; khoá thừa trong tệp .env cũng phải vậy,
-    nếu không ứng dụng sập ngay lúc import.
-    """
+    """backend/.env còn chứa biến của công cụ khác (SEED_ADMIN_* cho script seed)."""
     env_file = tmp_path / ".env"
     env_file.write_text("SEED_ADMIN_PASSWORD=not-a-setting\n", encoding="utf-8")
     Settings(_env_file=env_file, APP_ENV="development")

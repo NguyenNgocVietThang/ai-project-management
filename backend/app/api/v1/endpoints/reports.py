@@ -1,7 +1,4 @@
-"""X2: xuất báo cáo XLSX của dự án (job bền `report.xlsx`) và tải qua proxy có kiểm tra quyền.
-
-Theo dõi tiến độ job qua `GET /jobs/{job_id}` (người yêu cầu là owner của job).
-"""
+"""X2: xuất báo cáo XLSX của dự án (job bền `report.xlsx`) và tải qua proxy có kiểm tra quyền."""
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Response, status

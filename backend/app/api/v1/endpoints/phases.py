@@ -53,5 +53,5 @@ async def get_wbs(
     current_user: CurrentUser,
     include_tasks: Annotated[bool, Query()] = False,
 ):
-    """Cau truc WBS. Mac dinh khong kem task - xem WBSTree."""
+    """Cấu trúc WBS, mặc định không kèm task (xem WBSTree)."""
     return await service.tree(project_id, current_user, include_tasks=include_tasks)

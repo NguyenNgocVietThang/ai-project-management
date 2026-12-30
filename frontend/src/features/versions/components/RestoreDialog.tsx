@@ -31,11 +31,7 @@ function isUnsupportedSnapshot(error: unknown): boolean {
   return response?.status === 422 && response.data?.detail === 'Unsupported snapshot schema version'
 }
 
-/**
- * Bảng tra tên thực thể theo id. API khôi phục chỉ trả id, nên lấy tên từ diff phiên bản -> hiện trạng
- * (mục đổi trường ở `changed`, mục mới ở `added`, mục đã xóa ở `removed`), bổ sung từ snapshot của
- * phiên bản cho các mục không đổi trường nào (ví dụ task đã bắt đầu). Không có tên thì hiện `#id`.
- */
+/** Tên thực thể theo id, lấy từ diff rồi bổ sung từ snapshot; không có tên thì hiện `#id`. */
 function buildNames(diff: VersionDiff | undefined, snapshot: Record<string, unknown> | null | undefined) {
   const names = new Map<string, string>()
   if (snapshot) {

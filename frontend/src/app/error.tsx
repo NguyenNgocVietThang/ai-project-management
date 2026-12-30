@@ -5,13 +5,7 @@ import { AlertCircle, LayoutDashboard, RotateCcw } from 'lucide-react'
 import { useEffect } from 'react'
 import { Button, ButtonLink } from '@/components/common/Button'
 
-/**
- * Error boundary cho toàn bộ ứng dụng.
- *
- * Trước đây không tồn tại file nào như thế này, nên một lỗi render bất kỳ trong
- * client component cho ra màn hình trắng: không thông báo, không nút thử lại,
- * không dấu hiệu nào cho biết đã có chuyện gì.
- */
+/** Error boundary cho toàn bộ ứng dụng. */
 export default function GlobalError({
   error,
   reset,

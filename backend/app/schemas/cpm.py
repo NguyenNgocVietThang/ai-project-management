@@ -1,10 +1,4 @@
-"""Schema cho phân tích đường găng.
-
-Engine CPM (app/utils/cpm.py) đã hoàn chỉnh từ lâu và chạy nội bộ ở mỗi thao tác
-ghi, nhưng chưa từng được expose — client không có cách nào lấy đường găng ngoài
-việc đọc các trường `is_critical` / `early_start` lẫn trong TaskResponse, và
-không có cách nào biết tổng thời gian dự án hay độ trễ cho phép của từng công việc.
-"""
+"""Schema cho phân tích đường găng."""
 from datetime import date
 
 from pydantic import BaseModel

@@ -1,9 +1,4 @@
-"""CPM engine và cách nó được lên lịch chạy.
-
-`utils/cpm.py` là 329 dòng số học lịch trình mà trước đây chỉ có phần phát hiện
-chu trình được kiểm thử — forward/backward pass, ES/EF/LS/LF, float và cả bốn loại
-quan hệ đều không có test nào.
-"""
+"""CPM engine và cách nó được lên lịch chạy."""
 
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
@@ -15,7 +10,7 @@ from app.utils.cpm import CPMEdge, CPMNode, run_cpm, topological_sort
 
 
 def _chain() -> tuple[dict[int, CPMNode], list[CPMEdge]]:
-    """A(3) -> B(2) -> D(4), và A -> C(1) -> D. Đường găng là A,B,D = 9 ngày."""
+    """A(3) -> B(2) -> D(4), và A -> C(1) -> D."""
     nodes = {
         1: CPMNode(id=1, duration=3.0),
         2: CPMNode(id=2, duration=2.0),
@@ -320,8 +315,7 @@ async def test_cpm_resource_cap_fails_visibly_before_calculating(
 
 @pytest.mark.asyncio
 async def test_the_cpm_endpoint_reports_float_and_the_critical_chain():
-    """Engine da hoan chinh tu Phase 2 nhung chua tung duoc expose: client khong co
-    cach nao lay duong gang, do tre cho phep, hay tong thoi gian du an."""
+    """Đường găng, độ trễ cho phép và tổng thời gian dự án phải được expose qua API."""
     from datetime import date as _date
 
     from app.services.scheduling_service import SchedulingService

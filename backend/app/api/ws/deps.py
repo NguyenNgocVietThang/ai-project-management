@@ -1,13 +1,5 @@
-"""Xác thực và giám sát vòng đời cho các WebSocket endpoint.
-
-Handshake trình ra một vé dùng một lần chứ không phải JWT trên query string —
-xem app/core/ws_tickets.py để biết vì sao.
-
-Hai điều một socket sống lâu phải liên tục chứng minh lại, vì cả hai đều có thể
-thay đổi sau khi kết nối đã mở và một socket có thể mở nhiều ngày:
-  * token/tài khoản còn hợp lệ (đổi mật khẩu, vô hiệu hoá tài khoản)
-  * người dùng vẫn còn là thành viên của dự án mà kênh này thuộc về
-"""
+"""Xác thực và giám sát vòng đời WebSocket: vé dùng một lần, kiểm tra lại token và tư cách thành
+viên định kỳ."""
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
@@ -29,13 +21,8 @@ class WSAuthError(Exception):
 
 
 async def authenticate_ws(ticket: str) -> User:
-    """Phân giải một vé handshake thành một User đang active.
-
-    Dùng session DB riêng, tồn tại đúng bằng thời gian truy vấn. Trước đây endpoint
-    WS nhận session qua `Depends(get_db)`, khiến mỗi socket đang mở giữ một
-    connection trong pool suốt vòng đời của nó — với pool_size 10 + overflow 20 thì
-    khoảng 30 socket đồng thời là làm cạn pool và mọi request HTTP đứng chờ.
-    """
+    """Phân giải vé handshake thành User đang active. Dùng session DB ngắn hạn để socket không
+    giữ connection trong pool."""
     payload = await _redeem(ticket)
     if payload is None:
         raise WSAuthError("Invalid or expired connection ticket")
@@ -77,19 +64,8 @@ async def enforce_connection_validity(
     still_allowed: Callable[[], Awaitable[bool]] | None = None,
     interval: int = REAUTH_INTERVAL_SECONDS,
 ) -> None:
-    """Watchdog: đóng `websocket` khi nó không còn được phép mở.
-
-    Chạy song song với vòng lặp receive của endpoint, vì notification socket không
-    bao giờ nhận gì từ client — một kiểm tra dựa trên tin nhắn đến sẽ không bao giờ
-    được kích hoạt ở đó.
-
-    `still_allowed` là kiểm tra bổ sung theo từng kênh (ví dụ: người dùng còn là
-    thành viên dự án không). Nếu không có nó, một người bị xoá khỏi dự án vẫn tiếp
-    tục nhận mọi tin nhắn của kênh cho tới khi họ tự đóng tab.
-
-    Đóng socket làm cho lời gọi receive() đang chờ của endpoint ném lỗi, từ đó đi
-    vào luồng ngắt kết nối bình thường.
-    """
+    """Watchdog: đóng `websocket` khi nó không còn được phép mở. `still_allowed` là kiểm tra bổ
+    sung theo kênh."""
     from app.repositories.user_repository import UserRepository
 
     while True:

@@ -14,7 +14,7 @@ from app.services.ai_service import AIService
 
 @pytest.fixture(autouse=True)
 def authorized_project_context():
-    # These unit tests isolate response formatting; HTTP integration tests exercise RBAC.
+    # Unit test ở đây chỉ kiểm tra định dạng phản hồi; RBAC do test tích hợp HTTP đảm nhiệm.
     with patch("app.services.ai_service.get_project_context", AsyncMock()) as context:
         yield context
 

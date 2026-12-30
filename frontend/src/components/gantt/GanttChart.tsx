@@ -1,14 +1,6 @@
 'use client'
 
-/**
- * GanttChart: biểu đồ Gantt chỉ đọc vẽ bằng SVG từ kết quả CPM.
- * - Đường găng phân biệt bằng hoa văn sọc + viền đậm + nhãn chữ, không chỉ dựa màu.
- * - Ảo hóa theo hàng: chỉ dựng các hàng (và mũi tên) nằm trong khung nhìn.
- * - Màu lấy từ token theme (primary, destructive, border...) nên tự theo light/dark.
- * Chuỗi hiển thị nhận qua `labels` để trang gọi tự lo i18n.
- * - Hover thanh/mốc hoặc tên task: tô dải ngang mờ cho cả hàng, thanh sáng hơn và có hai
- *   đường dóng dọc tại điểm bắt đầu/kết thúc chạy suốt chiều cao biểu đồ.
- */
+/** GanttChart: biểu đồ Gantt chỉ đọc vẽ bằng SVG từ kết quả CPM. */
 import { useId, useMemo, useState, type UIEvent } from 'react'
 import { cn } from '@/lib/utils'
 import type { CPMResponse } from '@/types/cpm.types'
@@ -22,27 +14,20 @@ import {
 } from '@/features/gantt/lib/layout'
 
 export interface GanttChartLabels {
-  /** aria-label cho toàn bộ biểu đồ. */
   chart: string
-  /** Nhãn nhóm nút zoom. */
   zoom: string
   zoomDay: string
   zoomWeek: string
   zoomMonth: string
-  /** Tiêu đề cột tên task. */
   task: string
-  /** Nhãn đường găng (hiển thị thành chữ cạnh tên task và trong chú giải). */
   critical: string
-  /** Nhãn task không thuộc đường găng (chú giải). */
   nonCritical: string
   milestone: string
   float: string
   /** Mô tả số ngày dự trữ, ví dụ "Float 2 days". */
   floatDays: (days: number) => string
-  /** Tiêu đề nhóm task chưa có ngày. */
   unscheduledTitle: string
   unscheduledHint: string
-  /** Nội dung khi dự án không có task. */
   empty: string
   timeline: string
   scrollHint: string
@@ -102,7 +87,7 @@ export function GanttChart({
   const [scrollTop, setScrollTop] = useState(0)
   const [nameWidth, setNameWidth] = useState(320)
   const [selectedId, setSelectedId] = useState<number | null>(null)
-  // Leave space for the timeline even when Gantt is chosen on a narrow screen.
+  // Chừa chỗ cho trục thời gian kể cả khi xem Gantt trên màn hình hẹp.
   const nameColumnWidth = `clamp(144px, 40vw, ${nameWidth}px)`
   // Task đang được rê chuột (thanh, mốc hoặc tên ở cột trái).
   const [hoveredId, setHoveredId] = useState<number | null>(null)
@@ -283,7 +268,6 @@ export function GanttChart({
           style={{ height: viewportHeight }}
         >
           <div className="relative" style={{ width: `calc(${nameColumnWidth} + ${timelineWidth}px)` }}>
-            {/* Hàng tiêu đề: cột tên + trục thời gian, dính trên cùng khi cuộn dọc. */}
             <div className="sticky top-0 z-20 flex border-b border-border bg-card" style={{ height: HEADER_HEIGHT }}>
               <div
                 className="sticky left-0 z-30 flex items-center border-r border-border bg-card px-3 text-sm font-medium text-muted-foreground"
@@ -355,7 +339,6 @@ export function GanttChart({
               </div>
 
               <svg width={timelineWidth} height={layout.height} className="shrink-0" aria-hidden="true">
-                {/* Lưới dọc theo vạch trục. */}
                 {ticks.map((tick) => (
                   <line
                     key={tick.date}
@@ -367,7 +350,6 @@ export function GanttChart({
                   />
                 ))}
 
-                {/* Vạch hôm nay xuyên suốt các hàng */}
                 {showToday && (
                   <line data-testid="gantt-today" x1={todayX!} x2={todayX!} y1={0} y2={layout.height} className="stroke-primary" strokeWidth={1} />
                 )}

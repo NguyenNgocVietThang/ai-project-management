@@ -324,12 +324,7 @@ class ProjectService:
     async def change_member_role(
         self, project_id: int, user_id: int, role_id: int, actor: User
     ) -> ProjectMemberResponse:
-        """Doi vai tro cua mot thanh vien tai cho.
-
-        Truoc day khong co duong nao lam viec nay: doi BA thanh PM phai xoa roi
-        them lai, lam mat `joined_at` va de lai mot cap ADD/REMOVE gia trong audit
-        trail nhu the nguoi do da roi du an.
-        """
+        """Đổi vai trò của một thành viên tại chỗ."""
         project, _, _, _ = await self._require_manager(project_id, actor)
         member_row = await self.repo.get_member(project_id, user_id)
         if member_row is None:
@@ -340,8 +335,7 @@ class ProjectService:
         if role is None or role.name not in PROJECT_ROLES:
             raise BadRequestException("Role is not assignable to a project")
         if user_id == project.pm_id and role.name != "PM":
-            # `pm_id` va `project_members` phai noi cung mot dieu - xem
-            # phase2_common.get_project_context, noi ca hai duoc doc.
+            # `pm_id` và `project_members` phải khớp nhau; xem phase2_common.get_project_context.
             raise BadRequestException(
                 "Transfer project ownership before changing the owner's role"
             )

@@ -1,8 +1,4 @@
-"""Hồ sơ yêu cầu: ý tưởng gốc được AI hỏi làm rõ từng mục trước khi sinh dự án.
-
-Cấu trúc JSON của cột `items` và `qa_history` được kiểm soát bởi
-`app.schemas.requirement_brief`; model chỉ lưu trữ, không tự kiểm tra nội dung.
-"""
+"""Hồ sơ yêu cầu: ý tưởng gốc được AI hỏi làm rõ từng mục trước khi sinh dự án."""
 
 from sqlalchemy import JSON, CheckConstraint, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column

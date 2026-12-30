@@ -13,11 +13,7 @@ export interface TimelineRow {
   href?: string
 }
 
-/**
- * Lịch trình dự án: mỗi dự án là một hàng, trục ngang tính từ hôm nay tới hạn chót xa nhất.
- * "Vạch hôm nay" (đường dọc màu mực + nhãn ngày) là chi tiết nhận diện riêng của sản phẩm.
- * Thanh nền là khoảng thời gian còn lại; phần tô mực bên trong là tỷ lệ hoàn thành.
- */
+/** Lịch trình dự án: mỗi dự án là một hàng, trục ngang tính từ hôm nay tới hạn chót xa nhất. */
 export function ProjectTimeline({ rows, today = new Date(), className }: { rows: TimelineRow[]; today?: Date; className?: string }) {
   const t = useTranslations('home')
   const format = useFormatter()
@@ -48,7 +44,6 @@ export function ProjectTimeline({ rows, today = new Date(), className }: { rows:
       </div>
 
       <div className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)_2.5rem] items-center gap-x-4 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_3rem]">
-        {/* Trục ngày phía trên */}
         <span aria-hidden="true" />
         <div aria-hidden="true" className="relative h-6 font-mono text-[11px] leading-4 text-muted-foreground">
           <span className="absolute inset-y-0 w-px bg-primary" style={{ left: `${todayPos}%` }} />
@@ -74,7 +69,6 @@ export function ProjectTimeline({ rows, today = new Date(), className }: { rows:
                 <span className={cn('block text-caption', overdue ? 'text-destructive' : 'text-muted-foreground')}>{label}</span>
               </div>
               <div className="relative min-h-10 self-stretch" role="img" aria-label={`${row.name}: ${label}, ${Math.round(progress)}%`}>
-                {/* Lưới tuần mờ */}
                 {ticks.map(d => <span key={d} aria-hidden="true" className="absolute inset-y-0 w-px bg-border/60" style={{ left: `${pos(d)}%` }} />)}
                 <div
                   className={cn('absolute top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-sm', overdue ? 'bg-destructive/25' : 'bg-muted')}
@@ -84,7 +78,6 @@ export function ProjectTimeline({ rows, today = new Date(), className }: { rows:
                 </div>
                 {/* Đoạn vạch hôm nay của hàng này; các đoạn nối liền thành một đường */}
                 <span aria-hidden="true" className="absolute inset-y-0 w-px bg-primary" style={{ left: `${todayPos}%` }} />
-                {/* Mốc hạn chót */}
                 <span aria-hidden="true" className={cn('absolute top-1/2 h-3 w-px -translate-y-1/2', overdue ? 'bg-destructive' : 'bg-foreground/60')} style={{ left: `${pos(end)}%` }} />
               </div>
               <span className="text-right font-mono text-body-sm tabular-nums text-muted-foreground">{Math.round(progress)}%</span>
@@ -92,7 +85,6 @@ export function ProjectTimeline({ rows, today = new Date(), className }: { rows:
           )
         })}
 
-        {/* Nhãn vạch hôm nay ở chân trục */}
         <span aria-hidden="true" />
         <div className="relative h-6" aria-hidden="true">
           <span className="absolute inset-y-0 h-2 w-px bg-primary" style={{ left: `${todayPos}%` }} />

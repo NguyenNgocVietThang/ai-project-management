@@ -2,11 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 
-/**
- * BudgetVsEacChart – thanh ngang so sánh ngân sách (BAC) với chi phí dự báo (EAC)
- * theo dự án. Chỉ vẽ dự án được tính vào tổng (cùng tiền tệ, có ngân sách); có bảng
- * sr-only để thông tin không chỉ nằm trong hình.
- */
+/** BudgetVsEacChart – thanh ngang so sánh ngân sách (BAC) với chi phí dự báo (EAC) theo dự án. */
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ChartTooltip } from '@/components/charts/ChartTooltip'
 import { animationProps, axisProps, chartColors, gridProps, usePrefersReducedMotion } from '@/components/charts/chartTheme'

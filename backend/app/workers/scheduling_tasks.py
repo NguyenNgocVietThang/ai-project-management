@@ -1,15 +1,5 @@
-"""Tính lại đường găng ngoài request, có gộp trùng.
-
-`recalculate_project` là thao tác toàn dự án: nạp mọi task và mọi dependency, chạy
-CPM, rồi ghi lại sáu cột trên từng dòng. Chi phí tăng theo kích thước dự án, nhưng
-những thao tác kích hoạt nó — đổi tên một task, kéo một thẻ sang cột khác — thì
-không. Với dự án vài nghìn task, một lần kéo thả kéo theo hàng nghìn lệnh UPDATE
-trong khi người dùng đang chờ.
-
-Trên ngưỡng cấu hình được, việc tính lại chuyển sang đây. Các yêu cầu được gộp qua
-một khoá Redis: chỉnh sửa liên tiếp trên cùng một dự án chỉ tạo ra một lần tính,
-vì chỉ kết quả cuối cùng mới có ý nghĩa.
-"""
+"""Tính lại đường găng ngoài request. Khoá Redis gộp các yêu cầu liên tiếp của cùng dự án thành
+một lần tính."""
 import asyncio
 import logging
 
@@ -29,12 +19,8 @@ def _pending_key(project_id: int) -> str:
 
 
 async def schedule_recalculation(project_id: int) -> bool:
-    """Xếp hàng một lần tính lại cho `project_id` nếu chưa có lần nào đang chờ.
-
-    Trả về True nếu lần này thực sự được xếp hàng. Nếu không đặt được khoá gộp
-    (Redis gián đoạn) thì vẫn xếp hàng: thà tính thừa còn hơn để dữ liệu lịch trình
-    cũ nằm im.
-    """
+    """Xếp hàng một lần tính lại cho `project_id` nếu chưa có lần nào đang chờ. Không đặt được
+    khoá gộp thì vẫn xếp hàng."""
     from app.core.redis_client import get_redis
 
     try:

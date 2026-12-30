@@ -1,9 +1,4 @@
-"""Chỉ số Earned Value Management (EVM) và ROI kỳ vọng.
-
-Hàm thuần, không truy cập DB: nhận số liệu của dự án và trả về chỉ số. Chỉ số nào
-thiếu dữ liệu thì là None, thay vì chia cho 0 hoặc trả một con số vô nghĩa.
-Công thức và ngưỡng: docs/specs/system-architecture/srs.md §11 (INV-05 đến INV-07).
-"""
+"""Chỉ số Earned Value Management (EVM) và ROI kỳ vọng. Chỉ số nào thiếu dữ liệu thì là None."""
 from dataclasses import dataclass
 from datetime import date
 
@@ -133,10 +128,7 @@ def compute_project_metrics(
 
 
 def aggregate_metrics(items: list[Metrics]) -> Metrics:
-    """Cộng dồn BAC/AC/EV/PV rồi tính lại tỷ số từ tổng, không lấy trung bình tỷ số.
-
-    Bên gọi chịu trách nhiệm lọc dự án khác tiền tệ trước khi truyền vào.
-    """
+    """Cộng dồn BAC/AC/EV/PV rồi tính lại tỷ số từ tổng, không lấy trung bình tỷ số."""
     included = [item for item in items if item.bac is not None]
     if not included:
         return _build(

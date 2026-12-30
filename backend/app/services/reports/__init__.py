@@ -1,8 +1,4 @@
-"""Các renderer báo cáo thuần (không truy cập DB).
-
-Tầng job/endpoint (X2) chịu trách nhiệm nạp dữ liệu từ DB/dịch vụ rồi đổ vào
-các dataclass ở đây; renderer chỉ biến dữ liệu thành bytes của tệp.
-"""
+"""Các renderer báo cáo thuần (không truy cập DB)."""
 from app.services.reports.xlsx_renderer import (
     BurndownRow,
     ChangeRequestRow,

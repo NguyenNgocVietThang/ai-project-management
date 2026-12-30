@@ -27,10 +27,7 @@ const REASON_MAX = 2000
 const TEXTAREA_CLASSES =
   'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-destructive'
 
-/**
- * Mức tác động của CR: hiển thị mức hiện hành, trạng thái PM chốt, gợi ý của AI (chỉ tham khảo).
- * Chỉ PM của dự án (`canManage`) thấy ô chốt/đổi mức; hạ từ MAJOR bắt buộc lý do.
- */
+/** Mức tác động của CR: hiển thị mức hiện hành, trạng thái PM chốt, gợi ý của AI (chỉ tham khảo). */
 export function ImpactLevelPanel({
   changeRequest,
   report,

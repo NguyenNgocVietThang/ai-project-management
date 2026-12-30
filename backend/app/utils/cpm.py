@@ -107,12 +107,7 @@ def build_graph(
 
 
 def topological_sort(nodes: dict[int, CPMNode]) -> list[int]:
-    """Thuật toán Kahn cho topological sort. Ném ValueError nếu có chu trình.
-
-    Dùng deque chứ không phải list: `list.pop(0)` phải dịch chuyển toàn bộ phần
-    còn lại, biến vòng lặp này thành O(n²). Với dự án vài nghìn task — đúng nhóm
-    mà việc tính lại lịch trình vốn đã tốn kém — chi phí đó là thừa.
-    """
+    """Topological sort (Kahn). Ném ValueError nếu có chu trình."""
     in_degree: dict[int, int] = {nid: 0 for nid in nodes}
     for node in nodes.values():
         for succ_id in node.successors:

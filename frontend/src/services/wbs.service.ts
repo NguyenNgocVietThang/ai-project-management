@@ -2,8 +2,7 @@ import { api } from '@/services/api'
 import type { Epic, EpicInput, Milestone, MilestoneInput, Phase, PhaseDeleteImpact, PhaseInput, Sprint, SprintInput, WBSTree } from '@/types/wbs.types'
 
 export const wbsService = {
-  /** Cấu trúc WBS. Mặc định KHÔNG kèm task: cây đầy đủ mang theo mọi task của dự
-   *  án đã serialize, và cả trang Tasks lẫn trang WBS đều chỉ cần cấu trúc + số đếm. */
+  /** Cấu trúc WBS, mặc định KHÔNG kèm task. */
   async tree(projectId: number, includeTasks = false) {
     return (await api.get<WBSTree>(`/projects/${projectId}/wbs`, {
       params: includeTasks ? { include_tasks: true } : undefined,

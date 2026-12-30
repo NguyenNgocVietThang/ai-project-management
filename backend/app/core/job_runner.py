@@ -1,4 +1,4 @@
-"""Bounded durable job execution, with short transactions around external work."""
+"""Chạy job bền có giới hạn, transaction ngắn bao quanh việc gọi ra ngoài."""
 
 import asyncio
 import logging
@@ -53,7 +53,7 @@ class JobContext:
         self.generation = job.generation
 
     async def mark_dispatched(self, before_dispatch: ApplyResult | None = None) -> None:
-        """Persist dispatch intent before sending; optional quota reservation is atomic."""
+        """Lưu ý định gửi trước khi gửi; việc giữ quota (tùy chọn) là atomic."""
         async with self.session_factory() as db, db.begin():
             owned = await JobService.lock_owned(db, self.job_id, self.lease_token)
             if before_dispatch is not None:
@@ -65,7 +65,7 @@ class JobContext:
             self.job.request_dispatched_at = owned.request_dispatched_at
 
     async def stage_result(self, result: dict) -> None:
-        """Save provider response before generating business rows; safe to resume."""
+        """Lưu phản hồi của provider trước khi tạo dữ liệu nghiệp vụ, để chạy tiếp an toàn."""
         async with self.session_factory() as db, db.begin():
             owned = await JobService.lock_owned(db, self.job_id, self.lease_token)
             owned.staged_result = result
@@ -125,16 +125,16 @@ class JobRunner:
                 task.cancel()
             if pending:
                 await asyncio.wait(pending, timeout=min(1, self.shutdown_timeout))
-        # A poll already in progress can claim jobs after stop() begins. Snapshot
-        # active tasks only after stopping that poll so those tasks also drain.
+        # Lượt poll đang chạy vẫn có thể nhận job sau stop(), nên chỉ chụp danh sách task sau khi
+        # poll đã dừng.
         if not self._active:
             return
         remaining = max(0, deadline - asyncio.get_running_loop().time())
         _, pending = await asyncio.wait(set(self._active), timeout=remaining)
         for task in pending:
             task.cancel()
-        # Cancellation may happen in external work. Leave its durable lease for
-        # recovery; no shutdown path republishes unverified business results.
+        # Có thể bị hủy giữa lúc gọi ra ngoài. Giữ nguyên lease để khôi phục sau; khi tắt không
+        # phát hành lại kết quả chưa kiểm chứng.
         if pending:
             await asyncio.wait(pending, timeout=min(1, self.shutdown_timeout))
 
@@ -143,7 +143,7 @@ class JobRunner:
             await self.on_transition(db, job)
 
     async def poll_once(self) -> int:
-        """Recover and claim only free execution slots; useful for deterministic tests."""
+        """Khôi phục và chỉ nhận job cho các slot còn trống; tiện cho test tất định."""
         free = self.concurrency - len(self._active)
         async with self.session_factory() as db, db.begin():
             recovered = await JobService.recover_expired(db)
@@ -152,7 +152,7 @@ class JobRunner:
             jobs = await JobService.claim(db, max(0, free), self.lease_seconds)
             for job in jobs:
                 await self._transition(db, job)
-            # Context snapshots remain valid even with expire_on_commit=True.
+            # Bản chụp context vẫn dùng được kể cả khi expire_on_commit=True.
             for job in jobs:
                 db.expunge(job)
         for job in jobs:
@@ -170,7 +170,7 @@ class JobRunner:
             except asyncio.CancelledError:
                 raise
             except Exception:
-                # SQL errors can include payload parameters; never log exc text.
+                # Lỗi SQL có thể chứa tham số payload; không bao giờ log nội dung exception.
                 logger.warning("Durable job poll failed (database_unavailable)")
             try:
                 await asyncio.wait_for(self._stop.wait(), timeout=self.poll_interval)
@@ -193,8 +193,7 @@ class JobRunner:
             raise PermanentJobError("handler_failed")
         async with self.session_factory() as db, db.begin():
             owned = await JobService.lock_owned(db, ctx.job_id, ctx.lease_token)
-            # New CPM edits already committed while computation was running. Do
-            # not overwrite those edits with an obsolete generation's schedule.
+            # CPM đã bị sửa và commit trong lúc tính. Không ghi đè bằng lịch của lần tính cũ.
             current_generation = owned.generation == ctx.generation
             if result.apply is not None and current_generation:
                 await result.apply(db, owned)
@@ -206,8 +205,8 @@ class JobRunner:
         try:
             await asyncio.wait_for(self._perform(ctx), timeout=self.task_timeout)
         except (asyncio.CancelledError, LeaseLostError):
-            # A crashed/stopped worker leaves the recovery rules to decide whether
-            # another external call is safe. A stale worker can never finish.
+            # Worker sập/dừng thì quy tắc khôi phục quyết định có được gọi ra ngoài lần nữa không.
+            # Worker cũ không bao giờ kết thúc được job.
             return
         except Exception as exc:
             code = "task_timeout" if isinstance(exc, asyncio.TimeoutError) else "handler_failed"

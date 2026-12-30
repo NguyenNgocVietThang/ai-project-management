@@ -1,7 +1,7 @@
 'use client'
 
-// Gộp Risk Analysis (SOP-AI-005), Schedule Optimization (SOP-AI-003) và Resource Recommendation
-// (SOP-AI-004). AI Impact Analysis (SOP-AI-002) có trang riêng ở /change-requests.
+// Gộp phân tích rủi ro (SOP-AI-005), tối ưu lịch trình (SOP-AI-003) và gợi ý nhân sự
+// (SOP-AI-004).
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Users } from 'lucide-react'
@@ -34,7 +34,6 @@ export default function AIInsightsPage() {
   )
 
   if (tasksQuery.isLoading) {
-    // Khung xương theo bố cục thật: 2 card AI cạnh nhau + card đề xuất nhân sự.
     return (
       <div className="space-y-6">
         {header}
@@ -69,7 +68,6 @@ export default function AIInsightsPage() {
         <SchedulePanel projectId={projectId} tasks={tasks.map((task) => ({ id: task.id, name: task.name }))} />
       </div>
 
-      {/* ===== Đề xuất nhân sự theo công việc ===== */}
       <Card as="section" aria-labelledby="resource-recommendation-title">
         <CardHeader>
           <div className="flex min-w-0 items-start gap-3">

@@ -4,8 +4,8 @@ const isDev = process.env.NODE_ENV !== 'production'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000/api/v1'
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8000'
-// API proxy preserves first-party httpOnly cookies across distinct Render sites.
-// This origin is server-only and is fixed at build time by Next rewrites.
+// Proxy API giữ cookie httpOnly là first-party khi các site Render khác nhau. Origin này chỉ phía
+// server và cố định lúc build.
 const backendOrigin = process.env.BACKEND_PROXY_ORIGIN
 if (backendOrigin) {
   const url = new URL(backendOrigin)
@@ -26,17 +26,11 @@ function originOf(value) {
 const apiOrigin = originOf(API_URL)
 const wsOrigin = originOf(WS_URL)
 
-// Ảnh đại diện của social-login. OAuthService lưu URL avatar tuyệt đối của
-// provider trên user (xem backend app/services/oauth_service.py), và
-// components/common/Avatar.tsx render nguyên trạng, nên origin này phải
-// được cho phép, nếu không mọi user Google sẽ hiển thị ảnh hỏng.
+// Ảnh đại diện social-login: avatar Google là URL tuyệt đối nên origin này phải được cho phép.
 const avatarOrigins = 'https://lh3.googleusercontent.com'
 
-// 'unsafe-inline' / 'unsafe-eval' trong script-src: App Router khởi động qua
-// các inline script và, ở môi trường dev, dùng HMR dựa trên eval. Siết chặt
-// thành policy dựa trên nonce đòi hỏi sinh một nonce cho mỗi request trong
-// middleware.ts và đáng để làm như một việc tiếp theo — policy bên dưới vẫn
-// chặn các origin script bên ngoài, framing, chiếm quyền form và chèn base-tag.
+// 'unsafe-inline'/'unsafe-eval': App Router cần inline script và HMR cần eval. Siết thành nonce
+// đòi hỏi sinh nonce mỗi request trong middleware.ts.
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -80,8 +74,7 @@ const nextConfig = {
     return backendOrigin ? [{ source: '/api/v1/:path*', destination: `${backendOrigin.replace(/\/$/, '')}/api/v1/:path*` }] : []
   },
   images: {
-    // remotePatterns chu khong phai domains: `domains` da deprecated o Next 15, va
-    // no khong the gioi han theo duong dan - `remotePatterns` thi co the.
+    // Dùng remotePatterns vì `domains` đã deprecated và không giới hạn được theo đường dẫn.
     remotePatterns: [
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],

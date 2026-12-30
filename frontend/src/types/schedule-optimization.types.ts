@@ -1,5 +1,4 @@
 // SOP-AI-003: kiểu dữ liệu cho tính năng tối ưu lịch trình bằng AI.
-// File tách biệt, không đụng vào types/ai.types.ts dùng chung cho pillar khác.
 
 export type ScheduleOptimizationAction = 'CRASH' | 'FAST_TRACK' | 'REASSIGN' | 'OTHER'
 

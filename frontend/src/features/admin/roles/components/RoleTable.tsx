@@ -21,7 +21,6 @@ export function RoleTable({
   roles: Role[]
   onEdit: (role: Role) => void
   onDelete: (role: Role) => void
-  /** CTA hiển thị khi chưa có vai trò nào. */
   emptyAction?: ReactNode
 }) {
   const tAccount = useTranslations('accountUi')

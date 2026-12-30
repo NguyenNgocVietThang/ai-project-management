@@ -63,7 +63,6 @@ function ErrorNotice({ error }: { error: unknown }) {
   return <Alert>{known ? t(`errors.${known}`) : t('errors.generic')}</Alert>
 }
 
-// Ô nhập nhiều dòng cùng kiểu với Input (bo 8px, viền input, focus ring).
 const TEXTAREA_CLASSES =
   'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
@@ -255,7 +254,6 @@ function BriefView({ brief, onGenerated }: { brief: RequirementBriefDetail; onGe
         </p>
       )}
       {running && (
-        // Bong bóng AI dạng khung xương trong lúc chờ câu hỏi tiếp theo.
         <div role="status" className="max-w-[90%] space-y-2 rounded-xl rounded-tl-sm bg-muted px-3 py-2">
           <p className="text-body-sm text-muted-foreground">{t('analyzing')}</p>
           <SkeletonText lines={2} className="w-56 max-w-full" />
@@ -548,7 +546,6 @@ function OwnerClarifier({ onViewProject, ownerId, sessionId }: RequirementClarif
     )
   }
   if (!brief.data) {
-    // Khung xương hội thoại trong lúc tải hồ sơ đã lưu.
     return (
       <SkeletonRegion label={t('conversation')} className="space-y-3 py-2">
         <Skeleton className="ml-auto h-10 w-2/3 rounded-xl" />

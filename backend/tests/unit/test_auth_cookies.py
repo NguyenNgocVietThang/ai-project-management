@@ -1,9 +1,4 @@
-"""Credential phiên phải nằm ngoài tầm với của JavaScript.
-
-Trước đây frontend giữ cả access lẫn refresh token trong localStorage và sao access
-token vào một cookie JS đọc được, hạn 7 ngày cho một token sống 30 phút. Một lỗ hổng
-XSS duy nhất là đủ để chiếm phiên kéo dài nhiều ngày.
-"""
+"""Credential phiên phải nằm ngoài tầm với của JavaScript."""
 from types import SimpleNamespace
 
 from fastapi import Response

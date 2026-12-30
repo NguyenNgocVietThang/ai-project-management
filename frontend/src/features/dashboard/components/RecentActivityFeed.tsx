@@ -1,8 +1,5 @@
 'use client'
 
-/**
- * RecentActivityFeed – dòng thời gian các sự kiện audit log mới nhất
- */
 import { formatDistanceToNow, parseISO } from 'date-fns'
 import { useLocale, useTranslations } from 'next-intl'
 import { vi, enUS } from 'date-fns/locale'
@@ -11,7 +8,6 @@ import { Card, CardTitle } from '@/components/ui/Card'
 import { localizeActivityAction, localizeEntityType, localizeSystemText } from '@/i18n/systemMessages'
 import type { RecentActivityItem } from '@/features/dashboard/types/dashboard.types'
 
-// Số dòng hiển thị trước khi bấm "Xem tất cả"
 const PREVIEW_COUNT = 8
 
 function timeAgo(dateStr: string, locale: string): string {

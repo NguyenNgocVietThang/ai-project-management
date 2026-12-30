@@ -73,7 +73,7 @@ class PortfolioUpdate(BaseModel):
 
     @model_validator(mode="after")
     def dates_are_ordered(self):
-        """Cung rang buoc nhu khi tao - xem ghi chu o ProjectUpdate."""
+        """Áp cùng ràng buộc như khi tạo; xem ProjectUpdate."""
         if self.start_date and self.end_date and self.end_date < self.start_date:
             raise ValueError("End date must be on or after start date")
         return self

@@ -1,18 +1,5 @@
-"""D2: yêu cầu sinh tài liệu SRS/BRD và job bền `document.generate`.
-
-Thiết kế chuỗi job: mỗi job `document.generate` làm ĐÚNG MỘT bước rồi xếp job kế tiếp
-trong cùng transaction có fence:
-- còn nhóm mục chưa sinh: gọi provider một lần cho nhóm kế tiếp (ngoài transaction),
-  rồi ghi nguyên tử nội dung nhóm vào `sections[<chỉ số nhóm>]` và xếp job tiếp theo;
-- đủ mọi nhóm: dựng DOCX (assumptions sinh từ hồ sơ, không từ AI), lưu bucket private
-  qua storage adapter với key không đoán được, đặt bản ghi `ready`.
-Vì mỗi job chỉ một lượt provider nên cơ chế checkpoint/quota sẵn có (mark_dispatched +
-reserve_ai_call, staged_result) áp dụng nguyên vẹn cho từng lượt. Restart giữa chừng
-chạy tiếp từ nhóm chưa lưu; nhóm đã lưu không bao giờ được gọi lại.
-
-Lỗi vĩnh viễn (provider, storage...) đặt bản ghi `failed` kèm `error_code`; gọi lại
-`request_document` sẽ dùng lại bản ghi đó, giữ các nhóm đã sinh.
-"""
+"""D2: sinh tài liệu SRS/BRD qua job bền `document.generate`. Mỗi job làm ĐÚNG MỘT bước rồi xếp
+job kế tiếp; nhóm đã lưu không bao giờ gọi AI lại."""
 
 from __future__ import annotations
 
@@ -85,11 +72,7 @@ async def find_project_brief(db, project_id: int) -> RequirementBrief | None:
 
 
 def blocking_missing_items(doc_type: str, brief: RequirementBrief) -> list[str]:
-    """Mục hồ sơ bắt buộc còn `missing`.
-
-    Mục `skipped` được coi là đã xử lý (người dùng chủ động bỏ qua): không chặn sinh
-    tài liệu, chỉ xuất hiện ở "Giả định và vấn đề mở" như vấn đề mở.
-    """
+    """Mục hồ sơ bắt buộc còn `missing`; mục `skipped` không chặn sinh tài liệu."""
     items = validate_items(brief.items)
     skipped = set(items.keys_with_status("skipped"))
     return [key for key in missing_brief_items(get_template(doc_type), items.to_json()) if key not in skipped]
@@ -121,20 +104,8 @@ async def _enqueue_step(db, document: GeneratedDocument, owner_id: int | None) -
 async def request_document(
     db, project_id: int, user: User, doc_type: str, language: str = "vi"
 ) -> tuple[GeneratedDocument, Job | None]:
-    """Yêu cầu sinh tài liệu trong transaction của bên gọi (không commit).
-
-    Trả (bản ghi, job). Job là None khi bản ghi ở `needs_clarification`.
-    Ngoại lệ:
-    - BadRequestException("invalid_doc_type" | "invalid_language")
-    - NotFound/Forbidden: không phải thành viên, hoặc vai trò không thuộc PM/BA/PO.
-    - ConflictException("document_generation_pending"): đang có job sinh cùng loại/ngôn ngữ.
-    - TooManyRequestsException("ai_quota_exceeded"): hết quota AI trong ngày.
-    Hành vi khi thiếu dữ liệu (không gọi AI, không xếp job):
-    - dự án không có hồ sơ: `needs_clarification`, missing_items = ["no_brief"];
-    - hồ sơ còn mục bắt buộc `missing`: `needs_clarification` với danh sách mục; hồ sơ
-      đang `ready`/`consumed` được đưa về `clarifying` để mở lại vòng hỏi (project_id
-      giữ nguyên nên không thể sinh dự án thứ hai từ hồ sơ này).
-    """
+    """Yêu cầu sinh tài liệu, không commit; trả (bản ghi, job). Thiếu dữ liệu thì bản ghi là
+    `needs_clarification`, job là None và hồ sơ được đưa về `clarifying`."""
     doc_type = doc_type.upper() if isinstance(doc_type, str) else ""
     if doc_type not in GENERATED_DOC_TYPES:
         raise BadRequestException("invalid_doc_type")
@@ -223,10 +194,7 @@ async def list_documents(db, project_id: int, user: User) -> list[GeneratedDocum
 
 
 async def read_document_file(db, document_id: int, user: User, storage=None) -> tuple[bytes, str, str]:
-    """Đọc bytes DOCX để endpoint proxy tải về: (data, content_type, tên tệp gợi ý).
-
-    Chỉ dùng sau khi người dùng là thành viên dự án; ném ConflictException khi chưa ready.
-    """
+    """Đọc bytes DOCX để endpoint proxy tải về: (data, content_type, tên tệp gợi ý)."""
     document = await get_document(db, document_id, user)
     if document.status != "ready" or not document.storage_key:
         raise ConflictException("document_not_ready")
@@ -250,11 +218,6 @@ def next_group_index(document: GeneratedDocument) -> int | None:
         if str(index) not in done:
             return index
     return None
-
-
-# ---------------------------------------------------------------------------
-# Job bền
-# ---------------------------------------------------------------------------
 
 
 async def _mark_failed(ctx, document_id: int, code: str) -> None:
@@ -356,12 +319,7 @@ def process_model_steps(model: ProcessModel) -> list[dict[str, str]]:
 async def prepare_process_section(
     model: ProcessModel | None, fallback_steps: list[dict[str, str]]
 ) -> tuple[bytes | None, list[dict[str, str]], list[str]]:
-    """Trả (PNG sơ đồ hoặc None, bảng bước dự phòng, cảnh báo).
-
-    Không có quy trình: giữ bảng bước lấy từ phase dự án. Có quy trình: luôn chuẩn
-    bị bảng bước từ quy trình; vẽ PNG (trong thread vì tốn CPU), lỗi thì bỏ PNG và
-    thêm cảnh báo `process_render_failed` để DOCX dùng bảng các bước.
-    """
+    """Trả (PNG sơ đồ hoặc None, bảng bước dự phòng, cảnh báo). Vẽ lỗi thì DOCX dùng bảng bước."""
     from app.services.documents.process_png import ProcessRenderError, render_process_png
 
     if model is None:

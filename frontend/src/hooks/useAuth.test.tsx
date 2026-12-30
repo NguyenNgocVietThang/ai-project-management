@@ -184,7 +184,7 @@ describe('current session identity', () => {
     vi.mocked(authService.me).mockResolvedValue(beforeUpdate)
     const original = mountAuth()
     await waitFor(() => expect(useAuthStore.getState().user).toEqual(beforeUpdate))
-    // Existing profile and verification success paths update store plus the legacy cache key.
+    // Các luồng cập nhật hồ sơ và xác minh phải cập nhật cả store lẫn cache key cũ.
     act(() => {
       useAuthStore.getState().setUser(updated)
       original.client.setQueryData(['auth', 'me'], updated)

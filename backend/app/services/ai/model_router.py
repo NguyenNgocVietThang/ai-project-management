@@ -1,11 +1,4 @@
-"""Định tuyến model xKiro theo từng loại tác vụ AI.
-
-xKiro cho phép gọi hàng trăm model qua 1 API key, nên thay vì dùng cố định
-1 model cho mọi việc, mỗi loại tác vụ được gán một model miễn phí phù hợp
-nhất (model mạnh về reasoning cho việc phức tạp, model độ trễ thấp cho việc
-đơn giản/nhanh...). Việc gán này đọc từ config nên có thể đổi qua biến môi
-trường mà không cần sửa code hay deploy lại.
-"""
+"""Định tuyến model xKiro theo từng loại tác vụ AI."""
 from enum import Enum
 
 from app.core.config import settings

@@ -1,21 +1,5 @@
-"""Bộ đếm đăng nhập thất bại theo TỪNG TÀI KHOẢN, tách khỏi rate limit theo IP.
-
-`LOGIN_LIMIT` của slowapi khoá theo IP của bên gọi. Điều đó chặn được một máy thử
-nhiều mật khẩu, nhưng không chặn được kiểu tấn công thực tế hơn: một botnet thử
-cùng một tài khoản từ hàng nghìn địa chỉ, mỗi địa chỉ chỉ vài lần và không bao giờ
-chạm ngưỡng của riêng nó. Nhìn từ phía tài khoản, số lần thử là không giới hạn.
-
-Ở đây khoá đi theo email, nên mọi lần thử vào một tài khoản đều cộng dồn vào cùng
-một ngân sách bất kể chúng đến từ đâu. Thời gian khoá tăng dần theo số lần thất bại
-để một người dùng gõ nhầm mật khẩu chỉ phải chờ vài giây, còn một cuộc tấn công
-kéo dài thì nhanh chóng trở nên vô ích.
-
-Database mode giữ counter/khóa trong Postgres và fail closed khi DB lỗi.
-Nhánh Redis development giữ đánh đổi cũ: Redis không dùng được thì
-hệ thống fail OPEN. Fail closed sẽ khoá toàn bộ người dùng khỏi ứng dụng trong một
-cú gián đoạn cache — biến sự cố cache thành sự cố toàn hệ thống, trong khi rate
-limit theo IP vẫn còn đó như một lớp phòng thủ thứ hai.
-"""
+"""Bộ đếm đăng nhập thất bại theo TỪNG TÀI KHOẢN, chặn botnet thử từ nhiều IP. Database mode fail
+closed khi DB lỗi; nhánh Redis development fail open."""
 import hashlib
 import logging
 

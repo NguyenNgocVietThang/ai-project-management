@@ -44,7 +44,6 @@ export default function ProjectLayout({ children }: { children: React.ReactNode 
 
   return (
     <div className={compactTasks ? 'min-w-0 space-y-2' : 'min-w-0 space-y-4'}>
-      {/* ===== Đầu trang dự án: trạng thái, phương pháp, tên, danh mục ===== */}
       {compactTasks ? <header className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         <h1 title={project.name} className="min-w-0 break-words text-lg font-medium [overflow-wrap:anywhere]">{project.name}</h1>
         <div className="flex flex-wrap items-center gap-2"><ProjectStatusBadge status={project.status} /><Badge>{t.has(`methodologies.${project.methodology}`) ? t(`methodologies.${project.methodology}`) : formatStatus(project.methodology, locale)}</Badge></div>

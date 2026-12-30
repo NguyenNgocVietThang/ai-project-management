@@ -60,7 +60,7 @@ describe('GroupedTaskList', () => {
     const onBulkStatus = vi.fn()
     const readonly = task(3)
     readonly.capabilities.can_update = false
-    // Assigned Members can change individual statuses but the bulk API requires PM/BA/admin.
+    // Member được giao đổi được trạng thái từng task, nhưng API hàng loạt cần PM/BA/admin.
     readonly.capabilities.can_change_status = true
     render(<GroupedTaskList tasks={[task(1, { phase_id: 1 }), task(2), readonly]} phases={phases} onOpen={vi.fn()} onBulkStatus={onBulkStatus} />, { wrapper })
     await user.click(within(screen.getByRole('region', { name: 'Discovery' })).getByRole('button', { expanded: true }))

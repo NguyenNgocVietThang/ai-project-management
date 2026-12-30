@@ -13,7 +13,6 @@ import { formatDate, formatStatus } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { MyTaskItem } from '@/features/dashboard/types/dashboard.types'
 
-// Mức ưu tiên -> tông màu ngữ nghĩa của Badge
 const PRIORITY_TONE: Record<string, BadgeTone> = {
   critical: 'danger',
   high: 'warning',
@@ -21,7 +20,6 @@ const PRIORITY_TONE: Record<string, BadgeTone> = {
   low: 'neutral',
 }
 
-// Trạng thái task -> màu chấm tròn theo token
 const STATUS_DOT: Record<string, string> = {
   todo: 'bg-muted-foreground',
   in_progress: 'bg-info',

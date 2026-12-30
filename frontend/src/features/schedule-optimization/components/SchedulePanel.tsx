@@ -1,7 +1,6 @@
 'use client'
 
-// SOP-AI-003: panel tối ưu lịch trình bằng AI (fast-track / crash / cân bằng workload). Nhận
-// `tasks` từ component cha để tra tên task theo task_id.
+// SOP-AI-003: panel tối ưu lịch trình bằng AI (fast-track / crash / cân bằng workload).
 import { useId, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { CalendarClock } from 'lucide-react'
@@ -20,7 +19,6 @@ import { useApiErrorMessage } from '@/i18n/useApiErrorMessage'
 import { JobConnectionNotice } from '@/features/jobs/components/JobConnectionNotice'
 import type { ScheduleSuggestion } from '@/types/schedule-optimization.types'
 
-// Loại hành động -> tông Badge (token ngữ nghĩa).
 const ACTION_TONE: Record<ScheduleSuggestion['action'], BadgeTone> = {
   CRASH: 'warning',
   FAST_TRACK: 'info',
@@ -28,7 +26,6 @@ const ACTION_TONE: Record<ScheduleSuggestion['action'], BadgeTone> = {
   OTHER: 'neutral',
 }
 
-// Ô nhập nhiều dòng cùng kiểu với Input (bo 8px, viền input, focus ring).
 const TEXTAREA_CLASSES =
   'w-full rounded-lg border border-input bg-card px-3 py-2 text-body sm:text-body-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
@@ -43,9 +40,7 @@ export interface SchedulePanelProps {
   className?: string
 }
 
-/** Panel tự chứa (dạng Card): nút chạy tối ưu, ô nhập ràng buộc tự do, khung
- * xương khi đang chạy, và bảng đề xuất khi có kết quả. PM xem xét rồi tự áp dụng thủ công
- * qua các API chỉnh sửa task đã có — panel này không ghi gì cả. */
+/** Panel tối ưu lịch trình. Chỉ đề xuất, không ghi gì; PM tự áp dụng. */
 export function SchedulePanel({ projectId, tasks = [], className }: SchedulePanelProps) {
   const t = useTranslations('insightsUi')
   const getApiErrorMessage = useApiErrorMessage()
@@ -125,7 +120,6 @@ export function SchedulePanel({ projectId, tasks = [], className }: SchedulePane
         )}
 
         {jobId && !job.isError && isRunning && (
-          // Khung xương có hình dạng kết quả: thông báo tóm tắt + bảng đề xuất.
           <div role="status" className="space-y-4">
             <p className="text-body-sm text-muted-foreground">{t(job.data?.status === 'PROCESSING' ? 'scheduleProcessing' : 'queued')}</p>
             <div aria-hidden="true" className="space-y-3">

@@ -1,14 +1,5 @@
-"""SOP-AI-002: Phân tích tác động (impact analysis) của một Change Request bằng AI.
-
-Cùng khuôn mẫu với app/services/ai/project_generator.py (SOP-AI-001): một
-SYSTEM_PROMPT cố định + `wrap_user_input` rào phần văn bản người dùng cung cấp,
-rồi gọi provider qua `generate_json`. Khác biệt chính là hàm `run_impact_analysis`
-ở đây tự nạp dữ liệu (ChangeRequest, Project, Task, CPM) thay vì nhận sẵn từ caller.
-
-Báo cáo chỉ mang tính TƯ VẤN: AI gợi ý mức tác động (`suggested_impact_level`) nhưng hệ thống
-không bao giờ tự đổi `change_requests.impact_level` hay ghi vào chuỗi duyệt; PM chốt mức và
-con người quyết định từng bước (KH-CR, docs/thesis/change-control-design.md).
-"""
+"""SOP-AI-002: Phân tích tác động Change Request bằng AI. Chỉ tư vấn: không bao giờ tự đổi
+`impact_level` hay chuỗi duyệt."""
 from typing import Any
 
 from sqlalchemy import select
@@ -111,13 +102,7 @@ async def generate_impact_analysis(
     tasks: list[dict[str, Any]],
     cpm_summary: dict[str, Any],
 ) -> dict[str, Any]:
-    """Gọi AI để phân tích tác động của một change request.
-
-    Trả về dict thô, CHƯA được kiểm tra hợp lệ nội dung — bên gọi
-    (`run_impact_analysis`) phải làm việc đó trước khi lưu. Toàn bộ prompt (kể cả
-    phần mô tả CPM/task do hệ thống dựng) được rào qua `wrap_user_input` vì nó
-    nhúng thẳng văn bản change request do người dùng nhập.
-    """
+    """Gọi AI phân tích tác động. Trả dict thô, CHƯA kiểm tra; bên gọi phải kiểm tra trước khi lưu."""
     provider = await get_ai_provider()
     prompt = _build_prompt(change_request, project, tasks, cpm_summary)
     return await provider.generate_json(
@@ -126,12 +111,7 @@ async def generate_impact_analysis(
 
 
 def _summarize_cpm(tasks: list[Task], dependencies: list[Dependency]) -> dict[str, Any]:
-    """Tính CPM hiện tại của dự án để làm bối cảnh lịch trình thật cho AI.
-
-    Cùng cách gọi `compute_cpm_for_project` như SchedulingService.critical_path,
-    nhưng không cần permission/context vì đây là tác vụ nền, không phải request
-    của một user cụ thể.
-    """
+    """Tính CPM hiện tại của dự án để làm bối cảnh lịch trình thật cho AI."""
     if not tasks:
         return {"project_duration_days": 0.0, "critical_path_ids": [], "critical_path_names": []}
 
@@ -192,12 +172,7 @@ def _validate_ai_output(
     project_duration_days: float | None = None,
     budget: float | None = None,
 ) -> dict[str, Any]:
-    """Chuẩn hoá output AI trước khi lưu — không tin bất kỳ trường nào của nó.
-
-    Cùng triết lý phòng vệ với `_persist_plan` trong app/workers/ai_tasks.py: dữ
-    liệu sai định dạng/ngoài khoảng được kẹp về giá trị an toàn thay vì làm hỏng
-    bản ghi hoặc để lỗi 500 lộ ra ngoài.
-    """
+    """Chuẩn hoá output AI trước khi lưu — không tin bất kỳ trường nào của nó."""
     if not isinstance(raw, dict):
         raw = {}
 
@@ -277,11 +252,8 @@ def _validate_ai_output(
 
 
 async def run_impact_analysis(db: AsyncSession, change_request_id: int) -> ImpactReport:
-    """Chạy toàn bộ SOP-AI-002 cho một change request và trả về ImpactReport.
-
-    KHÔNG commit — theo đúng pattern của _run_generation trong app/workers/ai_tasks.py,
-    bên gọi (worker/task) sở hữu transaction và tự quyết định khi nào commit/rollback.
-    """
+    """Chạy SOP-AI-002 cho một change request và trả về ImpactReport. KHÔNG commit; bên gọi sở
+    hữu transaction."""
     change_request = await db.get(ChangeRequest, change_request_id)
     if change_request is None:
         raise ValueError(f"Change request {change_request_id} not found")
@@ -312,7 +284,7 @@ async def run_impact_analysis(db: AsyncSession, change_request_id: int) -> Impac
 
     from app.services.ai.job_context import active_ai_context
     if active_ai_context.get() is not None:
-        await db.commit()  # Release read transaction before the provider call.
+        await db.commit()  # Nhả transaction đọc trước khi gọi provider.
     raw = await generate_impact_analysis(change_request, project, task_brief, cpm_summary)
     validated = _validate_ai_output(
         raw,

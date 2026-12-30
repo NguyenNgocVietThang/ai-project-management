@@ -1,12 +1,4 @@
-"""Ba lỗi ở tầng WebSocket, kiểm tra cùng nhau vì chúng nằm chung một đường.
-
-  * JWT trên query string rơi vào access log của mọi proxy ở giữa.
-  * `Depends(get_db)` giữ một connection DB suốt vòng đời socket — với
-    pool_size 10 + overflow 20, khoảng 30 socket đồng thời là cạn pool và mọi
-    request HTTP đứng chờ.
-  * Watchdog chỉ xác thực lại token, không xác thực lại tư cách thành viên, nên
-    người bị xoá khỏi dự án vẫn nhận tin nhắn cho tới khi tự đóng tab.
-"""
+"""Ba lỗi ở tầng WebSocket, kiểm tra cùng nhau vì chúng nằm chung một đường."""
 import inspect
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch

@@ -1,7 +1,4 @@
-/** SOP-AI-004 / SOP-RM-001: goi API goi y nhan su cho mot Task.
- *
- * Khong dung `ai.service.ts` (dang duoc agent khac chinh sua song song) - goi
- * `api` truc tiep va tu khai bao lai hinh dang response job giong `AIJobResponse`. */
+/** SOP-AI-004: gọi API gợi ý nhân sự cho một Task. */
 import { api } from '@/services/api'
 import type {
   ResourceRecommendationJobStatus,

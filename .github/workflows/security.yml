@@ -1,9 +1,4 @@
-# Kiểm tra bảo mật tĩnh, quét lỗ hổng phụ thuộc, và các cổng chất lượng.
-#
-# Được bổ sung sau đợt rà soát phát hiện hai thư viện ghim phiên bản có lỗ hổng
-# tồn tại trong dự án mà không được chú ý (python-jose 3.3.0, next 15.0.0 — bản thân npm
-# đã đánh dấu bản sau là deprecated vì cảnh báo bảo mật). Khi không có công cụ giám sát tự động,
-# các vấn đề này sẽ không được phát hiện cho đến khi kiểm tra thủ công.
+# Kiểm tra bảo mật tĩnh, quét lỗ hổng phụ thuộc và các cổng chất lượng.
 
 name: Security
 
@@ -43,12 +38,12 @@ jobs:
           # lint đổi kết quả mà không có thay đổi mã nào.
           pip install pip-audit ruff==0.6.9
 
+      # CVE-2026-137940 (Pillow ImageMath): 13.0.0 chưa có bản vá, mã nguồn không dùng ImageMath.
+      # Bỏ --ignore-vuln khi Pillow phát hành bản vá.
       - name: Audit dependencies for known CVEs
-        run: pip-audit --requirement requirements.txt --strict
+        run: pip-audit --requirement requirements.txt --strict --ignore-vuln CVE-2026-137940
 
-      # Trước đây bước này là continue-on-error vì có 909 vi phạm tồn đọng. Chúng
-      # đã được dọn (1000 lỗi sửa tự động, phần còn lại là forward-reference của
-      # SQLAlchemy nay được ignore theo phạm vi file), nên nó là cổng chặn thật.
+      # Cổng chặn thật; forward reference của SQLAlchemy được ignore theo phạm vi file.
       - name: Lint
         run: ruff check app tests
 
@@ -99,8 +94,6 @@ jobs:
         run: python scripts/export_openapi.py --check
 
   frontend:
-    # Trước đây CI hoàn toàn không chạm tới frontend: không typecheck, không lint,
-    # không build, không test. Một thay đổi làm vỡ biên dịch vẫn merge được sạch sẽ.
     name: Frontend checks
     runs-on: ubuntu-latest
     defaults:

@@ -115,7 +115,7 @@ class MilestoneResponse(BaseModel):
 
 
 class SprintNode(SprintResponse):
-    # Rong khi include_tasks=false; task_count van luon co nghia.
+    # Rỗng khi include_tasks=false; task_count luôn có nghĩa.
     tasks: list[TaskResponse] = Field(default_factory=list)
     task_count: int = 0
 
@@ -127,13 +127,7 @@ class PhaseNode(PhaseResponse):
 
 
 class WBSTree(BaseModel):
-    """Cau truc phan ra cong viec cua mot du an.
-
-    Mac dinh tra ve cau truc kem so dem, KHONG kem task. Truoc day cay nay luon
-    mang theo moi task cua du an da serialize day du - va trang Tasks con goi song
-    song `/tasks?page_size=200`, nen no tai toan bo du an hai lan chi de dung vai
-    dropdown loc. Dat `include_tasks=true` khi thuc su can cay co task.
-    """
+    """Cấu trúc phân rã công việc của một dự án; chỉ kèm task khi `include_tasks=true`."""
     project_id: int
     phases: list[PhaseNode]
     unphased_sprints: list[SprintNode]

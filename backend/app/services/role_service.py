@@ -17,8 +17,7 @@ PROTECTED_ROLE_NAME = "Admin"
 
 
 class RoleService:
-    """Quản lý role và role-permission chỉ dành cho Admin. Bản thân các permission là một
-    catalog cố định, được seed sẵn — chỉ việc gán role <-> permission là có thể chỉnh sửa."""
+    """Quản lý role và role-permission chỉ dành cho Admin."""
 
     def __init__(self, db: AsyncSession):
         self.db = db

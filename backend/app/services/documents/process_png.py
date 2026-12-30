@@ -1,23 +1,5 @@
-"""Vẽ sơ đồ quy trình (`ProcessModel`) thành ảnh PNG phía server để chèn vào DOCX (B4).
-
-Hàm thuần, không I/O mạng; chỉ đọc tệp font hệ thống (nếu có). Bố cục:
-
-- Mỗi lane là một dải ngang có nhãn ở cột bên trái.
-- Cột của node theo hạng BFS từ các start: node được thăm lần đầu có hạng = hạng
-  nguồn + 1; cạnh ngược (vòng lặp) trỏ về node đã thăm nên không làm tăng hạng.
-- Nhiều node cùng (lane, hạng) xếp chồng theo chiều dọc trong lane.
-- Hình: sự kiện tròn (end viền dày, sự kiện trung gian viền đôi), công việc là chữ
-  nhật bo góc, gateway hình thoi có dấu X (exclusive) hoặc + (parallel).
-- Cạnh tiến vẽ thẳng/gấp khúc từ phải nguồn sang trái đích; cạnh ngược đi vòng
-  bên dưới hai node. Nhãn flow đặt gần đầu cạnh.
-
-Để giới hạn bộ nhớ (Render Free 512 MB), ảnh được vẽ trực tiếp ở tỉ lệ đã thu nhỏ
-thay vì vẽ to rồi resize; kích thước cuối luôn <= max_width x max_height.
-
-Font: ưu tiên font TTF hệ thống có glyph tiếng Việt (DejaVu Sans trên Linux,
-Arial/Segoe UI/Tahoma/DejaVu trên Windows). Nếu không tìm thấy, dùng font mặc
-định của Pillow (không có glyph tiếng Việt) và bỏ dấu để chữ vẫn đọc được.
-"""
+"""Vẽ sơ đồ quy trình (`ProcessModel`) thành PNG để chèn vào DOCX (B4). Vẽ thẳng ở tỉ lệ đã thu
+nhỏ để giới hạn bộ nhớ; không có font tiếng Việt thì bỏ dấu."""
 
 from __future__ import annotations
 
@@ -205,7 +187,7 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font, max_width: float, max_line
 
 
 def render_process_png(model: ProcessModel, *, max_width: int = 2400, max_height: int = 1600) -> bytes:
-    """Vẽ quy trình thành PNG (bytes). Ném `ProcessRenderError` nếu không vẽ được."""
+    """Vẽ quy trình thành PNG (bytes)."""
     if max_width < 100 or max_height < 100:
         raise ProcessRenderError("Kích thước tối đa của ảnh quá nhỏ")
     try:
@@ -256,11 +238,9 @@ def _render(model: ProcessModel, max_width: int, max_height: int) -> bytes:
     image = Image.new("RGB", (width, height), _COLORS["bg"])
     draw = ImageDraw.Draw(image)
 
-    # Tiêu đề quy trình.
     title = _wrap(draw, label(model.name), title_font, width - s(2 * _PAD), 1)[0]
     draw.text((s(_PAD), s(_TITLE_H / 2)), title, fill=_COLORS["text"], font=title_font, anchor="lm")
 
-    # Dải lane và nhãn lane.
     lane_top: list[float] = []
     y = _TITLE_H
     for i, lane in enumerate(model.lanes):
@@ -309,7 +289,6 @@ def _render(model: ProcessModel, max_width: int, max_height: int) -> bytes:
             draw.rectangle(bbox, fill=_COLORS["bg"])
             draw.text(label_at, text, fill=_COLORS["edge_label"], font=small, anchor=anchor)
 
-    # Node.
     for node in model.nodes:
         box = boxes[node.id]
         kind = node_type[node.id]

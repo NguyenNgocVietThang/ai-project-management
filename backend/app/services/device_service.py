@@ -1,7 +1,4 @@
-"""Đăng ký và thu hồi token thiết bị cho push.
-
-Mọi thao tác chỉ trên token của chính người gọi.
-"""
+"""Đăng ký và thu hồi token thiết bị cho push."""
 from datetime import UTC, datetime
 from typing import Annotated
 
@@ -27,8 +24,7 @@ class DeviceService:
         self.db = db
 
     async def register(self, user_id: int, data: DeviceRegisterRequest) -> DeviceToken:
-        """Upsert theo token. Token đang thuộc người khác (đổi tài khoản trên cùng máy)
-        được chuyển cho người gọi."""
+        """Upsert theo token."""
         now = _utcnow()
         device = await self.db.scalar(
             select(DeviceToken).where(DeviceToken.token == data.token).with_for_update()
@@ -61,8 +57,7 @@ class DeviceService:
         await self.db.flush()
 
     async def unregister(self, user_id: int, token: str) -> None:
-        """Thu hồi token của chính người gọi. Token không tồn tại hoặc của người khác
-        được xử lý như nhau (không lộ sự tồn tại)."""
+        """Thu hồi token của chính người gọi."""
         device = await self.db.scalar(
             select(DeviceToken).where(
                 DeviceToken.token == token,

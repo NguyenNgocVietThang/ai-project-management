@@ -1,14 +1,4 @@
-"""Context theo từng request mà code ở tầng service cần nhưng không được truyền xuống cho nó.
-
-Service nhận một `db` session và các domain object, không nhận `Request`, nên không có
-cách nào luồn IP của caller vào một dòng audit qua chuỗi lời gọi mà không
-đụng vào mọi signature. Một ContextVar được đặt một lần (middleware trong app/main.py cho IP, và
-get_project_context() cho project id) rồi đọc tại thời điểm INSERT AuditLog
-(xem app/models/audit_log.py) bao phủ mọi nơi ghi, kể cả những nơi được thêm về sau.
-
-Ngoài phạm vi một request — Celery worker, script seed — biến này đơn giản là chưa được đặt và
-các dòng audit nhận ip_address / project_id là NULL, đó là câu trả lời trung thực.
-"""
+"""Context theo từng request mà code ở tầng service cần nhưng không được truyền xuống cho nó."""
 from contextvars import ContextVar
 
 from fastapi import Request
@@ -43,12 +33,8 @@ def get_current_project_id() -> int | None:
 
 
 def resolve_client_ip(request: Request, *, trust_proxy_headers: bool) -> str | None:
-    """Địa chỉ của caller, chỉ tôn trọng X-Forwarded-For khi chạy sau một proxy đáng tin.
-
-    X-Forwarded-For do client cung cấp và dễ dàng bị giả mạo khi ứng dụng có thể
-    truy cập trực tiếp, điều đó sẽ làm hỏng audit trail — nên nó chỉ được dùng
-    khi người vận hành đã khai báo rằng có một reverse proxy đặt nó (TRUST_PROXY_HEADERS).
-    """
+    """Địa chỉ của caller. Chỉ tin X-Forwarded-For khi bật TRUST_PROXY_HEADERS, vì client giả mạo
+    được header này."""
     if trust_proxy_headers:
         forwarded = request.headers.get("x-forwarded-for")
         if forwarded:

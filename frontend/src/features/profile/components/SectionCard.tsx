@@ -11,7 +11,6 @@ interface SectionCardProps {
   className?: string
 }
 
-/** Khối cài đặt hồ sơ dựng trên primitive Card (tiêu đề + mô tả + nội dung). */
 export function SectionCard({ title, description, children, danger = false, className }: SectionCardProps) {
   const titleId = useId()
 

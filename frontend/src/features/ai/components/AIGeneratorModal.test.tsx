@@ -295,7 +295,7 @@ describe('confirmed project methodology', () => {
     expect(selector).toHaveAccessibleDescription('Confirm the approach before creating your project. AI will keep this choice.')
     expect(within(selector).getAllByRole('option').map(option => option.textContent)).toEqual(['Agile', 'Waterfall', 'Hybrid'])
     await user.selectOptions(selector, 'waterfall')
-    // The seven brief items remain unchanged; methodology is confirmed separately.
+    // Bảy mục hồ sơ giữ nguyên; phương pháp được chốt riêng.
     expect(screen.getAllByTestId(/^item-/)).toHaveLength(7)
     expect(mocks.post).not.toHaveBeenCalled()
     await user.click(screen.getByRole('button', { name: mode === 'skip' ? 'Skip, generate now' : 'Create project' }))

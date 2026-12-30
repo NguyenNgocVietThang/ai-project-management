@@ -86,12 +86,8 @@ def create_refresh_token(data: dict) -> str:
 
 
 def decode_token(token: str) -> dict[str, Any] | None:
-    """Decode và xác thực một JWT. Trả về None với bất kỳ token nào không hợp lệ/hết hạn/sai định dạng.
-
-    `algorithms` được ghim vào đúng thuật toán được cấu hình và `exp`/`iat` là
-    bắt buộc, nên một token thiếu chúng (hoặc khai một alg khác) sẽ bị
-    từ chối thay vì được chấp nhận âm thầm.
-    """
+    """Decode và xác thực JWT; trả None nếu không hợp lệ. Thuật toán được ghim và `exp`/`iat` là
+    bắt buộc."""
     if not token:
         return None
     try:

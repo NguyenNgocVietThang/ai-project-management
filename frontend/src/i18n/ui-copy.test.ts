@@ -4,7 +4,7 @@ import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 
 const sourceRoot = path.resolve(process.cwd(), 'src')
-// Brand names, identifiers and standard time units are language independent.
+// Tên thương hiệu, định danh và đơn vị thời gian chuẩn không phụ thuộc ngôn ngữ.
 const identifiers = new Set(['AI.', 'AI Project', 'Google', 'CR #', 'h', 'd)'])
 const examples = new Set(['name@example.com', 'https://example.com'])
 

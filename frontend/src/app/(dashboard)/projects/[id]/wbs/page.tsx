@@ -69,7 +69,6 @@ export default function WBSPage() {
       onStartSprint={sprint => actions.startSprint.mutate(sprint.id)}
       onCompleteSprint={sprint => actions.completeSprint.mutate(sprint.id)} />
 
-    {/* ===== Epic và mốc (milestone) dạng danh sách trong card ===== */}
     <div className="grid gap-6 xl:grid-cols-2">
       <Card flush as="section" className="overflow-hidden" aria-labelledby="wbs-epics">
         <div className="border-b px-4 py-3"><BlockTitle id="wbs-epics" icon={<Flag className="h-5 w-5" aria-hidden="true" />}>{t('epics')}</BlockTitle></div>
@@ -182,9 +181,7 @@ const TEXTAREA_CLASS = 'min-h-24 w-full rounded-lg border border-input bg-card p
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) { return <label className="block space-y-2 text-body-sm font-medium"><span>{label}</span>{children}</label> }
 function Empty({ label }: { label: string }) { return <p className="rounded-lg border border-dashed bg-card/60 p-4 text-center text-body-sm text-muted-foreground">{label}</p> }
-/** Tiêu đề khối (H3) kèm biểu tượng nhấn màu primary. */
 function BlockTitle({ id, icon, children }: { id: string; icon?: React.ReactNode; children: React.ReactNode }) { return <h3 id={id} className="flex items-center gap-2 text-h4">{icon && <span className="text-primary">{icon}</span>}{children}</h3> }
-/** Ánh xạ trạng thái WBS sang tông Badge ngữ nghĩa (không hard-code màu). */
 function statusTone(status: string): BadgeTone {
   if (['COMPLETED', 'DONE', 'CLOSED'].includes(status)) return 'success'
   if (['IN_PROGRESS', 'ACTIVE', 'OPEN'].includes(status)) return 'primary'
@@ -193,7 +190,6 @@ function statusTone(status: string): BadgeTone {
   return 'neutral'
 }
 function IconButton({ label, children, onClick, destructive = false }: { label: string; children: React.ReactNode; onClick: () => void; destructive?: boolean }) { return <button type="button" title={label} aria-label={label} onClick={event => { event.preventDefault(); event.stopPropagation(); onClick() }} className={cn('inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', destructive ? 'text-destructive hover:bg-destructive/10' : 'text-muted-foreground hover:text-foreground')}>{children}</button> }
-/** Khung xương trang WBS: tiêu đề, 2 phase, 2 card epic/milestone. */
 function WBSSkeleton() {
   const t = useTranslations('wbs')
   return <SkeletonRegion label={t('loading')} className="space-y-4">

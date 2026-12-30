@@ -40,12 +40,8 @@ PUSH_JOB_TTL = timedelta(hours=6)
 
 
 async def enqueue_push_jobs(db: AsyncSession, notifications: Sequence[Notification]) -> None:
-    """Xếp hàng push cho thiết bị của người nhận, CÙNG transaction với thông báo.
-
-    Mỗi (thông báo × thiết bị) một job: retry một thiết bị không gửi trùng sang thiết bị khác.
-    Không làm gì khi `PUSH_PROVIDER=disabled` (hành vi mặc định) và không bao giờ làm hỏng
-    nghiệp vụ gọi nó: lỗi hàng đợi chỉ mất push, còn thông báo trong app vẫn còn.
-    """
+    """Xếp hàng push, mỗi (thông báo × thiết bị) một job, CÙNG transaction với thông báo. Lỗi
+    hàng đợi chỉ mất push, không làm hỏng nghiệp vụ."""
     if settings.PUSH_PROVIDER == "disabled" or not notifications:
         return
     from app.services.job_service import enqueue
@@ -97,13 +93,7 @@ class NotificationService:
         entity_type: str | None = None,
         entity_id: int | None = None,
     ) -> list[Notification]:
-        """Cùng nội dung, nhiều người nhận — một lần INSERT, một lần publish.
-
-        Gọi `push()` trong vòng lặp tốn một `flush()` và một round-trip Redis cho
-        MỖI thành viên, tất cả nằm trong request đang chờ. Với một dự án 50 người,
-        mỗi lần đổi trạng thái task phải trả giá đó. Ở đây tất cả các dòng được
-        flush cùng nhau và các payload WS đi trong một pipeline.
-        """
+        """Cùng nội dung, nhiều người nhận — một lần INSERT, một lần publish."""
         if not user_ids:
             return []
 
@@ -150,7 +140,6 @@ class NotificationService:
             ]
         )
         return notifications
-    #  Danh sách
     async def list(
         self,
         user_id: int,
@@ -185,7 +174,6 @@ class NotificationService:
             page_size=page_size,
             total_pages=total_pages,
         )
-    #  Số lượng chưa đọc (nhẹ, được gọi thường xuyên cho badge)
     async def unread_count(self, user_id: int) -> UnreadCountResponse:
         count = await self._unread_count(user_id)
         return UnreadCountResponse(unread_count=count)
@@ -200,7 +188,6 @@ class NotificationService:
             )
             or 0
         )
-    #  Đánh dấu một notification là đã đọc
     async def mark_read(self, notification_id: int, user_id: int) -> NotificationResponse:
         notification = await self.db.scalar(
             select(Notification).where(Notification.id == notification_id)
@@ -216,7 +203,6 @@ class NotificationService:
             await self.db.flush()
 
         return self._to_response(notification)
-    #  Đánh dấu tất cả là đã đọc
     async def mark_all_read(self, user_id: int) -> MarkReadResponse:
         now = datetime.now(UTC)
         result = await self.db.execute(
@@ -229,7 +215,6 @@ class NotificationService:
         )
         updated = result.rowcount
         return MarkReadResponse(updated=updated, unread_count=0)
-    #  Xóa notification
     async def delete(self, notification_id: int, user_id: int) -> None:
         notification = await self.db.scalar(
             select(Notification).where(Notification.id == notification_id)
@@ -240,7 +225,6 @@ class NotificationService:
             raise ForbiddenException("Access denied")
         await self.db.delete(notification)
         await self.db.flush()
-    #  Hàm hỗ trợ static: đẩy một notification (được gọi từ các service khác)
     @staticmethod
     async def push(
         db: AsyncSession,
@@ -253,13 +237,7 @@ class NotificationService:
         entity_type: str | None = None,
         entity_id: int | None = None,
     ) -> Notification:
-        """Tạo, lưu và phát real-time một notification.
-
-        Gọi flush ngay lập tức (cần thiết để lấy id/created_at do server sinh ra
-        cho payload WS) — đây là thay đổi hành vi so với hợp đồng trước đây
-        "chỉ add, caller tự flush", nhưng flush() chỉ gửi các câu SQL đang chờ
-        mà không commit, nên an toàn khi gọi giữa transaction.
-        """
+        """Tạo, lưu và phát real-time một notification. Có flush nhưng không commit."""
         notification = Notification(
             user_id=user_id,
             title=title,
@@ -291,7 +269,6 @@ class NotificationService:
             },
         )
         return notification
-    #  Bộ chuyển đổi (serialiser)
     @staticmethod
     def _to_response(n: Notification) -> NotificationResponse:
         return NotificationResponse(
@@ -307,8 +284,6 @@ class NotificationService:
             created_at=n.created_at,
         )
 
-
-# ── Khai báo dependency injection cho FastAPI ──────────────────────────────────────────────
 
 async def get_notification_service(
     db: Annotated[AsyncSession, Depends(get_db)],

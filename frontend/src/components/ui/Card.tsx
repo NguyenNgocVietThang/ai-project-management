@@ -27,7 +27,6 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 )
 Card.displayName = 'Card'
 
-/** Đầu card: tiêu đề + mô tả bên trái, hành động bên phải. */
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('mb-4 flex flex-wrap items-start justify-between gap-3', className)} {...props} />
 }

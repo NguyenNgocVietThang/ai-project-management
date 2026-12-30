@@ -57,7 +57,7 @@ async def pg_factory():
 
 
 async def _seed(factory):
-    """Dự án có hai BA, một PO, một PM; CR đã submit. Trả về (cr_id, id theo khóa)."""
+    """Dự án có hai BA, một PO, một PM; CR đã submit."""
     async with factory() as db, db.begin():
         roles = {name: Role(name=name, description=name) for name in ("BA", "PO", "PM")}
         db.add_all(roles.values())

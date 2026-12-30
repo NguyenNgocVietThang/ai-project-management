@@ -1,9 +1,7 @@
 version: '3.8'
 
-# Môi trường Development. Tệp này mount trực tiếp cây mã nguồn và chạy uvicorn/next với
-# hot reload, do đó KHÔNG dùng cho triển khai production — vui lòng xem docs/deploy-render-supabase.md.
-# Các thông tin bảo mật (SECRET_KEY, SMTP, OAuth, AI keys) được đọc từ
-# backend/.env (được gitignore); sao chép backend/.env.example để tạo tệp này.
+# Môi trường Development (hot reload), KHÔNG dùng cho production: xem
+# docs/deploy-render-supabase.md. Bí mật đọc từ backend/.env, sao chép từ backend/.env.example.
 
 services:
   # ─── Hạ tầng (Infrastructure) ──────────────────────────────────────────

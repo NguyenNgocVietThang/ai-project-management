@@ -20,8 +20,7 @@ celery_app.conf.update(
     task_serializer="json",
     accept_content=["json"],
     result_serializer="json",
-    # Lay tu cung mot nguon voi phan con lai cua ung dung. Hai chuoi mui gio
-    # viet tay o hai file la mot cach rat de tao ra lech gio.
+    # Dùng chung nguồn múi giờ với phần còn lại của ứng dụng để tránh lệch giờ.
     timezone=settings.APP_TIMEZONE,
     enable_utc=True,
     task_track_started=True,
@@ -47,8 +46,8 @@ celery_app.conf.beat_schedule = {
         "task": "notifications.sweep_task_dates",
         "schedule": crontab(hour=8, minute=0),  # 08:00 theo APP_TIMEZONE
     },
-    # SOP-AI-005: quet rui ro dinh ky cho tung project ACTIVE, sau gio sweep task
-    # dates de risk_analyzer thay duoc so lieu qua-han moi nhat trong ngay.
+    # SOP-AI-005: quét rủi ro định kỳ cho dự án ACTIVE, sau lượt quét ngày của task để có số liệu
+    # quá hạn mới nhất.
     "sweep-risk-analysis-daily": {
         "task": "ai.sweep_active_projects_for_risk",
         "schedule": crontab(hour=8, minute=30),

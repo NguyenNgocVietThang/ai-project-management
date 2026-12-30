@@ -149,8 +149,8 @@ function ProfilePageContent() {
         }
       />
 
-      {/* Hai cột trên desktop: biểu mẫu chính bên trái, ảnh đại diện + tài khoản liên kết bên phải.
-          Trên mobile cột phụ (ảnh đại diện) hiển thị trước. */}
+      {/* Hai cột trên desktop: biểu mẫu chính bên trái, ảnh đại diện + tài khoản liên kết bên
+         phải. */}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <aside className="space-y-6 lg:sticky lg:top-24 lg:order-last lg:self-start">
           <AvatarSection

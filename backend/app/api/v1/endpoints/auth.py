@@ -56,11 +56,7 @@ def _session_response(
     *,
     as_mobile: bool | None = None,
 ) -> SessionResponse:
-    """Trả phiên theo đúng loại client.
-
-    Trình duyệt: refresh token vào cookie httpOnly, body chỉ có access token (như trước đây).
-    App di động (`X-Client: android`): không đặt cookie, refresh token nằm trong body.
-    """
+    """Trả phiên theo đúng loại client."""
     if is_mobile_client(request) if as_mobile is None else as_mobile:
         return MobileTokenResponse(access_token=access_token, refresh_token=refresh_token)
     set_session_cookies(response, refresh_token, access_token)

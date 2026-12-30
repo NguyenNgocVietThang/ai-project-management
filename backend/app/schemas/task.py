@@ -117,8 +117,8 @@ class SubtaskResponse(BaseModel):
 class DependencyCreate(BaseModel):
     depends_on_task_id: int
     dependency_type: Literal["FS", "SS", "FF", "SF"] = "FS"
-    # Co gioi han: timedelta tran o khoang 2.7 trieu ngay, va mot do tre vuot qua
-    # vai nam thi du nao cung la du lieu nhap sai chu khong phai lich trinh that.
+    # Có giới hạn: timedelta tràn ở khoảng 2,7 triệu ngày, và độ trễ quá vài năm là dữ liệu nhập
+    # sai.
     lag_days: int = Field(default=0, ge=-3650, le=3650)
 
 

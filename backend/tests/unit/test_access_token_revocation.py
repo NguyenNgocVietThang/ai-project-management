@@ -1,10 +1,4 @@
-"""Đăng xuất phải chấm dứt phiên ngay, không phải sau khi access token hết hạn.
-
-`jti` vẫn luôn được sinh cho access token đúng vì mục đích thu hồi riêng lẻ,
-nhưng danh sách thu hồi chỉ được tra ở /auth/refresh. Hệ quả: sau khi nạn nhân
-bấm đăng xuất, một access token bị đánh cắp vẫn dùng được thêm 30 phút — đúng
-khoảng thời gian mà việc đăng xuất lẽ ra phải đóng lại.
-"""
+"""Đăng xuất phải chấm dứt phiên ngay, không phải sau khi access token hết hạn."""
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 

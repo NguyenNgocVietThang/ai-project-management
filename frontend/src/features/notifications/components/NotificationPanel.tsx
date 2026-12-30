@@ -27,7 +27,6 @@ export function NotificationPanel({ onClose: _onClose }: Props) {
 
   return (
     <div className="flex max-h-[min(540px,calc(100vh-6rem))] w-full flex-col">
-      {/* Phần đầu */}
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
           <Bell className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -39,7 +38,6 @@ export function NotificationPanel({ onClose: _onClose }: Props) {
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          {/* Nút bật/tắt lọc chưa đọc */}
           <button
             id="notif-toggle-unread"
             type="button"
@@ -53,7 +51,6 @@ export function NotificationPanel({ onClose: _onClose }: Props) {
           >
             {t('unreadOnly')}
           </button>
-          {/* Đánh dấu tất cả đã đọc */}
           {data && data.unread_count > 0 && (
             <button
               id="notif-mark-all-read"
@@ -70,7 +67,6 @@ export function NotificationPanel({ onClose: _onClose }: Props) {
         </div>
       </div>
 
-      {/* Danh sách */}
       <div className="flex-1 divide-y overflow-y-auto">
         {isLoading && (
           <SkeletonRegion label={tCommon('loading')} className="divide-y">
@@ -106,7 +102,6 @@ export function NotificationPanel({ onClose: _onClose }: Props) {
         ))}
       </div>
 
-      {/* Chân trang */}
       {/* Dropdown chỉ giữ được vài mục gần nhất; đường dẫn tới lịch sử đầy đủ. */}
       <div className="border-t px-4 py-2 text-center">
         <Link

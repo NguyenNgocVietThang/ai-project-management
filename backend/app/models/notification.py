@@ -38,7 +38,6 @@ class Notification(Base):
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     link: Mapped[str | None] = mapped_column(Text, nullable=True)  # Route frontend VD: "/projects/5"
 
-    # Liên kết đến entity gây ra notification
     related_entity_type: Mapped[str | None] = mapped_column(String(100), nullable=True)  # VD: "Task", "ChangeRequest"
     related_entity_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 

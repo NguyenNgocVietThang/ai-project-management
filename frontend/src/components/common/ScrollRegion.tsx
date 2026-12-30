@@ -4,7 +4,7 @@ import { useId, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 
-/** Keeps wide content locally scrollable and reachable with a keyboard. */
+/** Nội dung rộng tự cuộn trong khung và dùng được bằng bàn phím. */
 export function ScrollRegion({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   const t = useTranslations('remainingUi')
   const hintId = useId()

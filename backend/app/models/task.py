@@ -56,7 +56,6 @@ class Task(Base):
         Index("ix_tasks_project_archived", "project_id", "archived_at"),
     )
 
-    # ─── Thông tin cơ bản ───────────────────────────────────────────────────
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[TaskStatus] = mapped_column(Enum(TaskStatus), default=TaskStatus.TODO, nullable=False)
@@ -98,14 +97,12 @@ class Task(Base):
     float_days: Mapped[float | None] = mapped_column(Float, nullable=True) # Slack = LS - ES
     is_critical: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
-    # ─── Khóa ngoại ─────────────────────────────────────────────────────────
     project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
     phase_id: Mapped[int | None] = mapped_column(ForeignKey("phases.id", ondelete="SET NULL"), nullable=True)
     sprint_id: Mapped[int | None] = mapped_column(ForeignKey("sprints.id", ondelete="SET NULL"), nullable=True)
     epic_id: Mapped[int | None] = mapped_column(ForeignKey("epics.id", ondelete="SET NULL"), nullable=True)
     assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
-    # ─── Quan hệ ──────────────────────────────────────────────────────────────
     project: Mapped["Project"] = relationship("Project", back_populates="tasks")
     phase: Mapped[Optional["Phase"]] = relationship("Phase", back_populates="tasks")
     sprint: Mapped[Optional["Sprint"]] = relationship("Sprint", back_populates="tasks")

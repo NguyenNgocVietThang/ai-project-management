@@ -1,11 +1,6 @@
 'use client'
 
-/** SOP-AI-004 / SOP-RM-001: panel gợi ý nhân sự cho một Task cụ thể.
- *
- * Chỉ mang tính tham khảo - component này KHÔNG tạo Assignment, chỉ hiển thị
- * xếp hạng của AI để PM tự quyết định và tự tạo Assignment qua màn hình assignment
- * hiện có. Panel không tự vẽ khung Card: trang cha đặt nó bên trong Card của mục
- * "Đề xuất nhân sự" để tránh card lồng card. */
+/** SOP-AI-004: gợi ý nhân sự cho một Task. Chỉ tham khảo, KHÔNG tạo Assignment. */
 import { User as UserIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'

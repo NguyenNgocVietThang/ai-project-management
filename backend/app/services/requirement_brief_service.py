@@ -1,11 +1,4 @@
-"""C3: nghiệp vụ hồ sơ yêu cầu cho API (chỉ chủ sở hữu truy cập).
-
-Quy ước lỗi:
-- Hồ sơ không tồn tại hoặc của người khác => 404 `brief_not_found` (không lộ tồn tại).
-- Hồ sơ đã `ready`/`consumed` mà vẫn sửa/trả lời => 409 `brief_not_clarifying`.
-- Đang có lượt AI chưa kết thúc mà trả lời tiếp => 409 `clarify_turn_pending`.
-Mọi hàm chạy trong transaction của request (get_db commit/rollback), không tự commit.
-"""
+"""C3: nghiệp vụ hồ sơ yêu cầu, chỉ chủ sở hữu truy cập (của người khác trả 404). Không tự commit."""
 
 from datetime import UTC, datetime
 from typing import Any
@@ -128,11 +121,8 @@ def _apply_user_updates(brief: RequirementBrief, updates: list[dict[str, Any]], 
 
 
 async def create_brief(db: AsyncSession, idea: str, user: User) -> tuple[RequirementBrief, AIRequest, Job]:
-    """Tạo hồ sơ và enqueue lượt đầu trong cùng transaction.
-
-    Kiểm tra quota TRƯỚC khi tạo hồ sơ để lỗi 429 không để lại hồ sơ rác (get_db cũng
-    rollback khi có ngoại lệ, đây là lớp bảo vệ thứ hai).
-    """
+    """Tạo hồ sơ và enqueue lượt đầu trong cùng transaction. Kiểm tra quota TRƯỚC để lỗi 429
+    không để lại hồ sơ rác."""
     if await _quota_exhausted(db):
         raise TooManyRequestsException("ai_quota_exceeded")
     brief = RequirementBrief(
@@ -156,11 +146,8 @@ async def list_briefs(db: AsyncSession, user: User, limit: int) -> list[Requirem
 async def answer(
     db: AsyncSession, brief_id: int, user: User, answer_text: str | None, item_updates: list[RequirementItemPatch],
 ) -> tuple[RequirementBrief, AIRequest, Job]:
-    """Ghi câu trả lời cho câu hỏi mở mới nhất, áp sửa mục của người dùng, enqueue lượt kế.
-
-    Khóa hàng hồ sơ trước khi kiểm tra lượt đang chạy, nên hai request đồng thời không
-    thể cùng tạo job (request sau thấy `pending_job_id` và nhận 409).
-    """
+    """Ghi câu trả lời, áp sửa mục, enqueue lượt kế. Khóa hàng hồ sơ để hai request đồng thời
+    không cùng tạo job."""
     brief = await get_owned(db, brief_id, user, lock=True)
     _require_clarifying(brief)
     if await _has_running_turn(db, brief):
@@ -216,10 +203,7 @@ async def patch_item(db: AsyncSession, brief_id: int, key: str, user: User, patc
 
 
 async def skip_and_finish(db: AsyncSession, brief_id: int, user: User) -> RequirementBrief:
-    """"Bỏ qua, tạo luôn": mục `missing` thành `skipped`, hồ sơ chuyển `ready`.
-
-    Lượt AI đang chạy (nếu có) sẽ thất bại khi áp vì hồ sơ không còn `clarifying`.
-    """
+    """"Bỏ qua, tạo luôn": mục `missing` thành `skipped`, hồ sơ chuyển `ready`."""
     brief = await get_owned(db, brief_id, user, lock=True)
     _require_clarifying(brief)
     missing = validate_items(brief.items).keys_with_status("missing")

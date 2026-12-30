@@ -1,10 +1,4 @@
-"""Mẫu tài liệu SRS và BRD có cấu trúc cố định.
-
-Mẫu là nguồn sự thật duy nhất về các mục của tài liệu: key ổn định, tiêu đề tiếng
-Việt/tiếng Anh, cấp tiêu đề, mục bắt buộc hay không, kiểu nội dung và (với bảng)
-danh sách cột. AI chỉ được sinh nội dung JSON theo đúng các key này; server dựng
-DOCX từ mẫu (xem ``docx_renderer``). Không gọi AI trong mô-đun này.
-"""
+"""Mẫu tài liệu SRS và BRD có cấu trúc cố định."""
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -113,7 +107,6 @@ class DocumentTemplate:
         }
 
 
-# Cột bảng dùng chung.
 _COL_ID = Column("id", "Mã", "ID")
 _COL_NAME = Column("name", "Tên", "Name")
 _COL_DESCRIPTION = Column("description", "Mô tả", "Description")
@@ -269,12 +262,7 @@ def _brief_item_usable(item: Any) -> bool:
 def missing_brief_items(
     template: DocumentTemplate, brief_items: Mapping[str, Any]
 ) -> list[str]:
-    """Trả về các key hồ sơ còn thiếu mà các mục bắt buộc của mẫu cần.
-
-    ``brief_items`` là dict key -> {status, value}. Một key được coi là có dữ liệu khi
-    status là ``clear`` hoặc ``assumed``; ``missing``, ``skipped`` hay vắng mặt đều
-    là thiếu. Kết quả không trùng lặp, theo thứ tự chuẩn của ``BRIEF_KEYS``.
-    """
+    """Trả về các key hồ sơ còn thiếu mà mục bắt buộc của mẫu cần; ``skipped`` cũng tính là thiếu."""
     needed: set[str] = set()
     for keys in template.required_brief_map().values():
         needed.update(keys)

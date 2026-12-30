@@ -1,8 +1,4 @@
-"""Mức tác động CR và cổng duyệt G1–G4 (KH-CR, bước B1) trên SQLite thật.
-
-Kịch bản theo docs/thesis/change-control-design.md §2. Nguyên tắc được kiểm chứng: AI chỉ gợi ý,
-PM chốt mức, con người quyết định từng bước; CR MAJOR cần báo cáo, xác nhận đã đọc và nhận xét.
-"""
+"""Mức tác động CR và cổng duyệt G1–G4 (KH-CR, bước B1) trên SQLite thật."""
 
 import pytest
 import pytest_asyncio
@@ -98,9 +94,6 @@ async def _add_report(session, cr_id, revision=1, source="AI"):
     return report
 
 
-# --- Tạo CR và chốt mức ------------------------------------------------------------
-
-
 @pytest.mark.asyncio
 async def test_pm_created_cr_is_confirmed_ba_created_cr_is_not(session, make_user, seed_roles):
     project, users = await _project(session, make_user, seed_roles)
@@ -177,9 +170,6 @@ async def test_lowering_major_requires_reason_and_is_audited(session, make_user,
     assert audit.new_values["reason"] == "Chỉ đổi nhãn nút"
 
 
-# --- Cổng G2–G4 với CR MAJOR -------------------------------------------------------
-
-
 @pytest.mark.asyncio
 async def test_major_without_report_cannot_be_approved_but_can_be_rejected(session, make_user, seed_roles):
     project, users = await _project(session, make_user, seed_roles)
@@ -246,9 +236,6 @@ async def test_non_major_acknowledgement_is_optional_but_must_match(session, mak
     assert chain.steps[1].status == "APPROVED"
 
 
-# --- Đổi mức giữa chừng ------------------------------------------------------------
-
-
 @pytest.mark.asyncio
 async def test_raising_level_reopens_approved_steps_and_notifies(session, make_user, seed_roles):
     project, users = await _project(session, make_user, seed_roles)
@@ -310,9 +297,6 @@ async def test_level_cannot_change_after_cr_is_closed(session, make_user, seed_r
         await ChangeRequestService(session).set_impact_level(
             cr_id, ImpactLevelUpdateRequest(level="MAJOR"), users["PM"]
         )
-
-
-# --- Báo cáo tác động: đọc và nhập thủ công ----------------------------------------
 
 
 @pytest.mark.asyncio
@@ -402,9 +386,6 @@ async def test_ai_job_records_suggestion_bumps_revision_and_never_changes_cr_lev
     # AI gợi ý MAJOR nhưng mức của CR vẫn là mức PM đã chốt.
     assert cr.impact_level == "MINOR" and cr.status == CRStatus.SUBMITTED
     assert await session.scalar(select(Approval.id).where(Approval.approver_id.is_not(None))) is None
-
-
-# --- Endpoint ----------------------------------------------------------------------
 
 
 @pytest_asyncio.fixture

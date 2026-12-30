@@ -66,7 +66,6 @@ export function SkeletonTable({ rows = 6, cols = 4 }: { rows?: number; cols?: nu
   )
 }
 
-/** Khung đầu trang: eyebrow, H1, mô tả. */
 export function SkeletonPageHeader() {
   return (
     <div aria-hidden="true" className="space-y-3">

@@ -1,10 +1,4 @@
-"""SOP-AI-005: Phân tích rủi ro dự án bằng AI.
-
-Nguyên tắc thiết kế: mọi con số (task trễ hạn, % ngân sách đã dùng, quá tải nhân
-sự, ...) được HỆ THỐNG tự tính từ dữ liệu thật trước, rồi mới đưa cho AI diễn giải
-thành điểm số + gợi ý giảm thiểu. AI không được giao việc tự đếm/tự cộng — việc đó
-dễ sai và không tái lập được; AI chỉ giỏi ở việc lập luận trên các tín hiệu đã có sẵn.
-"""
+"""SOP-AI-005: Phân tích rủi ro dự án bằng AI. Hệ thống tự tính mọi con số; AI chỉ diễn giải."""
 import logging
 from collections import defaultdict
 from datetime import date, timedelta
@@ -60,15 +54,8 @@ Respond with a single JSON object and nothing else."""
 
 
 async def generate_risk_analysis(project: Project, signals: dict[str, Any]) -> dict[str, Any]:
-    """Gọi AI để diễn giải các tín hiệu đã tính sẵn (`signals`) thành điểm rủi ro,
-    risk_factors và mitigation_suggestions.
-
-    `signals` là dữ liệu xác định do hệ thống tự tính (đáng tin cậy), nên KHÔNG đi
-    qua `wrap_user_input`. Chỉ `project.description` — văn bản người dùng nhập —
-    mới là input không tin cậy và phải được rào lại. Bên gọi (`run_risk_analysis`)
-    vẫn phải kiểm tra hợp lệ dict trả về trước khi lưu, y hệt mọi provider AI khác
-    trong hệ thống (xem app/services/ai/parsing.py).
-    """
+    """Gọi AI diễn giải `signals` thành điểm rủi ro. Chỉ `project.description` cần rào; bên gọi
+    phải kiểm tra dict trả về trước khi lưu."""
     provider = await get_ai_provider()
     lines = [f"Project: {project.name}", "Signals (computed by the system, trusted):"]
     for key, value in signals.items():
@@ -84,11 +71,7 @@ async def generate_risk_analysis(project: Project, signals: dict[str, Any]) -> d
 async def _compute_signals(
     db: AsyncSession, project: Project, tasks: list[Task], dependencies: list[Dependency]
 ) -> dict[str, Any]:
-    """Tính bộ tín hiệu xác định (deterministic) dùng làm input cho AI.
-
-    Đây là những sự thật đo được, không phải nhận định — AI chỉ lập luận trên
-    chúng, không tự tính lại.
-    """
+    """Tính bộ tín hiệu xác định (deterministic) dùng làm input cho AI."""
     today = date.today()
 
     total_task_count = len(tasks)
@@ -154,13 +137,8 @@ async def _compute_signals(
 
 
 async def _count_overloaded_user_days(db: AsyncSession, tasks: list[Task], today: date) -> int:
-    """Đếm số cặp (người dùng, ngày) quá tải trong `WORKLOAD_LOOKAHEAD_DAYS` ngày tới.
-
-    Bản tổng hợp cấp dự án của `ResourceService.workload_warnings` (vốn chạy theo
-    từng người dùng): một ngày được tính là "quá tải" nếu tổng giờ được phân bổ
-    trong ngày đó vượt `MAX_DAILY_WORK_HOURS`, hoặc người đó đang nghỉ phép đã
-    duyệt nhưng vẫn có việc được giao đè lên.
-    """
+    """Đếm số cặp (người dùng, ngày) quá tải trong `WORKLOAD_LOOKAHEAD_DAYS` ngày tới, gồm cả
+    việc giao đè lên ngày nghỉ phép."""
     task_ids = [task.id for task in tasks]
     if not task_ids:
         return 0
@@ -257,9 +235,8 @@ def _normalize_level(raw_level: Any, score: float) -> RiskLevel:
 
 
 def _as_list(raw_value: Any) -> list:
-    """Model đôi khi trả một chuỗi thay vì list (vd mitigation_suggestions là một
-    đoạn văn thay vì mảng các gợi ý). Bọc lại thành list 1 phần tử thay vì để
-    hỏng shape đã cam kết với schema/frontend."""
+    """Model đôi khi trả một chuỗi thay vì list (vd mitigation_suggestions là một đoạn văn thay
+    vì mảng các gợi ý)."""
     if isinstance(raw_value, list):
         return raw_value
     if raw_value in (None, ""):
@@ -268,12 +245,8 @@ def _as_list(raw_value: Any) -> list:
 
 
 async def run_risk_analysis(db: AsyncSession, project_id: int) -> RiskReport:
-    """Chạy một lượt phân tích rủi ro đầy đủ và trả về bản ghi `RiskReport` mới.
-
-    Không upsert — bảng `risk_reports` là lịch sử, mỗi lượt quét luôn tạo dòng mới
-    (xem app/models/risk_report.py). Không commit: bên gọi (API endpoint hoặc
-    Celery task) chịu trách nhiệm commit, khớp pattern chung của codebase.
-    """
+    """Chạy một lượt phân tích rủi ro, luôn tạo `RiskReport` mới. Không commit; bên gọi chịu
+    trách nhiệm."""
     project = await db.get(Project, project_id)
     if project is None:
         raise ValueError(f"Project {project_id} not found")

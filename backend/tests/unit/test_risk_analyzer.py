@@ -100,7 +100,7 @@ async def test_invalid_risk_level_falls_back_to_score_derived_level():
     ):
         report = await run_risk_analysis(db, 7)
 
-    # score=6 khong khop bat ky enum RiskLevel nao -> suy ra tu thang diem: HIGH.
+    # score=6 không khớp enum RiskLevel nào -> suy ra từ thang điểm: HIGH.
     assert report.risk_score == 6.0
     assert report.risk_level == RiskLevel.HIGH
 
@@ -125,8 +125,8 @@ async def test_non_list_factors_and_suggestions_are_wrapped_not_raised():
 
 @pytest.mark.asyncio
 async def test_unusable_ai_output_still_produces_a_safe_report():
-    """AIResponseError (JSON hong/rong) khong duoc lam sap ca luot quet ma phai
-    roi ve mot RiskReport voi gia tri mac dinh an toan."""
+    """AIResponseError không được làm sập cả lượt quét mà phải trả RiskReport với giá trị mặc
+    định an toàn."""
     db = fake_db(project_obj=project())
     with patch(
         "app.services.ai.risk_analyzer.generate_risk_analysis",

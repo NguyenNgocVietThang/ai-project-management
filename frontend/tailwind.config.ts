@@ -1,11 +1,10 @@
 import type { Config } from 'tailwindcss'
 
-// Ham tao mau tu bien CSS HSL, giu duoc cu phap alpha cua Tailwind (bg-primary/10).
+// Tạo màu từ biến CSS HSL, giữ cú pháp alpha của Tailwind (bg-primary/10).
 const token = (name: string) => `hsl(var(--${name}) / <alpha-value>)`
 
 const config: Config = {
-  // Theo class chu khong theo media: nut chuyen theme phai ep duoc ca hai chieu.
-  // Mac dinh van la "theo he dieu hanh" — ThemeProvider tu phan giai ra class.
+  // Theo class chứ không theo media: nút chuyển theme phải ép được cả hai chiều.
   darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -36,7 +35,7 @@ const config: Config = {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
-      // Thang chu: moi cap gom co chu, line-height (boi so 4px) va letter-spacing.
+      // Thang chữ: mỗi cấp gồm cỡ chữ, line-height (bội số 4px) và letter-spacing.
       fontSize: {
         display: ['2.25rem', { lineHeight: '2.5rem', letterSpacing: '-0.01em', fontWeight: '500' }],
         h1: ['1.875rem', { lineHeight: '2.25rem', letterSpacing: '-0.005em', fontWeight: '500' }],
@@ -58,7 +57,7 @@ const config: Config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
-      // Bong mem nhieu tang; mau bong doi theo mode qua --shadow-color.
+      // Bóng mềm nhiều tầng; màu bóng đổi theo mode qua --shadow-color.
       boxShadow: {
         xs: '0 1px 2px 0 hsl(var(--shadow-color) / 0.06)',
         soft: '0 1px 2px 0 hsl(var(--shadow-color) / 0.05), 0 2px 8px -2px hsl(var(--shadow-color) / 0.06)',

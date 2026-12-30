@@ -224,8 +224,6 @@ async def test_disabled_provider_refuses_to_send(monkeypatch):
         await send_push(MESSAGE)
 
 
-# ── Cấu hình ────────────────────────────────────────────────────────────────
-
 PROD = dict(
     APP_ENV="production",
     SECRET_KEY="k" * 40,

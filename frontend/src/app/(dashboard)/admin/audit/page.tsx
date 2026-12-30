@@ -57,7 +57,6 @@ export default function AdminAuditPage() {
       {query.data && (
         <div className="space-y-4">
           <AuditLogTable logs={query.data.items} />
-          {/* Phân trang: xếp dọc trên mobile để không tràn ngang */}
           <nav
             aria-label={tAccount('auditLogPages')}
             className="flex flex-col gap-3 text-body-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"

@@ -29,7 +29,6 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Khởi động
     logger.info("Starting %s v%s", settings.APP_NAME, settings.APP_VERSION)
     listener_task = asyncio.create_task(redis_listener())
     from app.core.job_runner import JobRunner
@@ -132,7 +131,6 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.ALLOWED_HOSTS)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
 
-# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -144,7 +142,6 @@ app.add_middleware(
     expose_headers=["Retry-After"],
 )
 
-# Routers
 app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 app.include_router(ws_router, prefix="/ws")
 

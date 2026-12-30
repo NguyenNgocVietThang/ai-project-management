@@ -1,9 +1,4 @@
-"""Khoá tài khoản khi có quá nhiều lần đăng nhập sai.
-
-Rate limit của slowapi khoá theo IP, nên nó không chặn được kiểu tấn công thực
-tế hơn: một botnet thử cùng một tài khoản từ hàng nghìn địa chỉ, mỗi địa chỉ chỉ
-vài lần. Nhìn từ phía tài khoản, số lần thử trước đây là không giới hạn.
-"""
+"""Khoá tài khoản khi có quá nhiều lần đăng nhập sai."""
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 

@@ -52,12 +52,8 @@ async def test_push_persists_and_broadcasts_over_websocket():
 
 @pytest.mark.asyncio
 async def test_push_does_not_shield_callers_from_a_broadcast_exception():
-    """push() không bọc publish() trong try/except của riêng nó — sự bảo đảm rằng
-    một sự cố Redis không thể làm sập việc tạo notification nằm hoàn toàn trong
-    cơ chế soft-fail của chính ws_manager.publish() (nó bắt mọi thứ và chỉ ghi
-    log). Test này ghi lại hợp đồng đó: nếu publish() ngừng nuốt các lỗi của
-    chính nó, một trục trặc WS sẽ lan tới đây và rollback luôn dòng notification
-    cùng với nó, nên ws_manager.publish() phải tiếp tục bắt lỗi rộng rãi."""
+    """push() dựa vào soft-fail của ws_manager.publish(): lỗi WS lan tới đây sẽ rollback luôn
+    notification, nên publish() phải nuốt lỗi."""
     added = {}
 
     async def fake_flush():

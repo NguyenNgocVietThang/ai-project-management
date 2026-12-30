@@ -54,7 +54,6 @@ export default function VersionsPage() {
   const header = <SectionHeader title={t('title')} description={t('subtitle')} />
 
   if (versions.isLoading) {
-    // Khung xương theo bố cục thật: danh sách phiên bản trái, vùng so sánh phải.
     return (
       <div className="space-y-6">
         {header}
@@ -101,7 +100,6 @@ export default function VersionsPage() {
     <div className="space-y-6">
       {header}
 
-      {/* ===== Thanh tạo baseline: CTA chính duy nhất của trang ===== */}
       {canCreateBaseline && (
         <Card>
           <form onSubmit={submitBaseline} className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -122,7 +120,6 @@ export default function VersionsPage() {
         <EmptyState icon={History} title={t('emptyTitle')} description={t('emptyDescription')} />
       ) : (
         <div className="grid gap-6 xl:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
-          {/* ===== Lịch sử phiên bản ===== */}
           <section aria-labelledby="version-list" className="min-w-0 space-y-4">
             <div>
               <h3 id="version-list" className="text-h4 text-foreground">{t('listTitle')}</h3>
@@ -169,7 +166,6 @@ export default function VersionsPage() {
             </Button>
           </section>
 
-          {/* ===== Vùng so sánh ===== */}
           <Card as="section" aria-labelledby="version-compare" className="min-w-0">
             <CardHeader>
               <div className="min-w-0">

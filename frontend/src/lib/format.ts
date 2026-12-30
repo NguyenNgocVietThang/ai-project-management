@@ -34,7 +34,7 @@ const VI_LABELS: Record<string, string> = {
   CREATE: 'Tạo', UPDATE: 'Cập nhật', DELETE: 'Xóa', LOGIN: 'Đăng nhập', LOGOUT: 'Đăng xuất',
 }
 
-/** Built-in role names are UI labels; custom role names remain user content. */
+/** Tên vai trò có sẵn là nhãn giao diện; tên vai trò tùy chỉnh là nội dung người dùng. */
 export function formatRoleName(value: string, locale = 'en'): string {
   return locale === 'vi' ? VI_LABELS[value.toUpperCase().replace(/ /g, '_')] ?? value : value
 }

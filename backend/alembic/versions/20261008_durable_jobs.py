@@ -1,4 +1,4 @@
-"""Add transactional durable jobs/outbox.
+"""Thêm job bền và outbox trong transaction.
 
 Revision ID: 20261008_durable_jobs
 Revises: 20261008_drop_facebook_login
@@ -59,9 +59,9 @@ def upgrade() -> None:
     op.create_index("ix_jobs_lease", "jobs", ["status", "lease_expires_at"])
     op.create_index("ix_jobs_owner", "jobs", ["owner_id", "created_at"])
     if op.get_bind().dialect.name == "postgresql":
-        # Outbox payloads contain private mail and provider results. Supabase's
-        # public schema is exposed to Data APIs; only the backend table owner
-        # should access these rows. Owner connections bypass ordinary RLS.
+        # Payload outbox chứa email và kết quả provider riêng tư. Schema public
+        # của Supabase lộ qua Data API; chỉ chủ bảng (backend) được truy cập.
+        # Kết nối của chủ bảng không bị RLS thông thường chặn.
         op.execute("ALTER TABLE jobs ENABLE ROW LEVEL SECURITY")
         op.execute("REVOKE ALL ON TABLE jobs FROM PUBLIC")
         op.execute("REVOKE ALL ON SEQUENCE jobs_id_seq FROM PUBLIC")

@@ -17,7 +17,7 @@ from app.core.config import settings
 
 
 class StorageError(RuntimeError):
-    """Sanitized storage failure suitable for application logs."""
+    """Lỗi storage đã làm sạch, an toàn để ghi log."""
 
 
 class StorageNotFoundError(StorageError):
@@ -25,7 +25,7 @@ class StorageNotFoundError(StorageError):
 
 
 class StorageService:
-    """Private Supabase REST storage, with the existing local MinIO adapter."""
+    """Storage private qua Supabase REST, kèm adapter MinIO cho local."""
 
     def __init__(
         self, client: Minio | None = None, *, http_client: httpx.AsyncClient | None = None
@@ -46,8 +46,8 @@ class StorageService:
                 raise StorageError("Supabase HTTPS project URL configuration is required")
             self.base_url = settings.SUPABASE_URL.rstrip("/") + "/storage/v1"
             key = settings.SUPABASE_SERVICE_ROLE_KEY
-            # New secret keys are opaque; legacy keys must claim service_role.
-            # Supabase performs the actual signature verification.
+            # Secret key mới là chuỗi đục; key cũ phải có claim service_role. Supabase mới là bên
+            # xác minh chữ ký.
             server_key = key.startswith("sb_secret_") and len(key) > len("sb_secret_")
             if not server_key:
                 try:
@@ -115,7 +115,7 @@ class StorageService:
 
     @staticmethod
     def _status(response: httpx.Response) -> int:
-        # Storage wraps some 404/409 errors in HTTP 400 with statusCode.
+        # Storage bọc một số lỗi 404/409 trong HTTP 400 kèm statusCode.
         if response.status_code == 400:
             try:
                 code = int(response.json().get("statusCode", 400))
@@ -150,7 +150,7 @@ class StorageService:
                     raise
 
     async def initialize_bucket(self) -> None:
-        """Create a missing private bucket, or reject an existing public bucket."""
+        """Tạo bucket private nếu chưa có, từ chối nếu bucket đang public."""
         if self.provider == "minio":
             await asyncio.to_thread(self._ensure_bucket)
             return
@@ -240,7 +240,7 @@ class StorageService:
         await asyncio.to_thread(self.client.remove_object, self.bucket, key)
 
     async def signed_url(self, key: str, *, expires_seconds: int | None = None) -> str:
-        """Call only after authorization. URLs are bearer capabilities until expiry."""
+        """Chỉ gọi sau khi đã phân quyền: ai có URL đều truy cập được cho tới khi hết hạn."""
         path = self._key(key)
         ttl = (
             settings.STORAGE_SIGNED_URL_TTL_SECONDS if expires_seconds is None else expires_seconds
