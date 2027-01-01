@@ -12,13 +12,13 @@ Việc nghiệm thu còn mở: [tasks/todo.md](../tasks/todo.md). Tên biến m�
 ## Thiết lập lần đầu
 
 1. Tạo workspace Render Free và project Supabase Free (Singapore). Không bật nâng cấp, add-on, auto-upgrade, auto-topup. `render.yaml` ghi `plan: free`.
-2. Email (tùy chọn): Resend, xác minh sender, đặt `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM`. Chưa có sender thì để `disabled`. SMTP chỉ cho development.
+2. Email (tùy chọn): Resend, xác minh sender, đặt `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM`. Chưa có sender thì để `disabled`: đăng ký vẫn tạo tài khoản nhưng không xác minh được (tài khoản dùng thử nên do Admin tạo, được đánh dấu đã xác minh), quên mật khẩu và gửi lại xác minh trả 503, thêm thành viên không gửi lời mời. Muốn bật email thì đổi cả giá trị `EMAIL_PROVIDER` trong `render.yaml`. SMTP chỉ cho development.
 3. `DATABASE_URL` dạng `postgresql+asyncpg://` (percent-encode mật khẩu), dùng **Session pooler cổng 5432** hoặc direct, `DATABASE_SSL=true`. Nếu buộc dùng transaction pooler 6543 thì đặt `DATABASE_DISABLE_PREPARED_STATEMENTS=true` và kiểm thử thật.
 4. Migration chạy từ máy cục bộ/CI, trong `backend/`: `python -m alembic upgrade head` (backup trước). Không chạy tự động mỗi startup; không `stamp head` cho DB chưa đối chiếu.
 5. Chạy `supabase/private-data.sql`. Tắt Data API nếu không dùng; RLS không có policy cho anon/authenticated; backend dùng role owner/BYPASSRLS. Không thêm public policy để chữa lỗi quyền. Giữ auth của ứng dụng, không chuyển sang Supabase Auth.
 6. Storage bucket `ai-project-files`, **Public OFF**, `STORAGE_PROVIDER=supabase`, service-role key chỉ ở backend. Avatar tối đa 5 MiB, chuẩn hóa 512x512, `private,no-store`. URL ký sống 300 giây, ai có URL đều dùng được đến hết hạn. Chuyển từ MinIO: copy đúng object key, kiểm checksum, không xóa nguồn.
 7. Tạo dịch vụ theo `render.yaml`. Frontend chỉ giữ URL public và `BACKEND_PROXY_ORIGIN`; không đưa khóa vào `NEXT_PUBLIC_*`.
-8. Đặt `ALLOWED_HOSTS`, `CORS_ORIGINS`, `FRONTEND_URL` theo hostname thật. Frontend: `NEXT_PUBLIC_API_URL=/api/v1`, `NEXT_PUBLIC_WS_URL=wss://BACKEND.onrender.com`, `BACKEND_PROXY_ORIGIN=https://BACKEND.onrender.com` (proxy để cookie là first-party). Google OAuth callback đi qua frontend: `https://FRONTEND.onrender.com/api/v1/oauth/google/callback`.
+8. Đặt `ALLOWED_HOSTS`, `CORS_ORIGINS`, `FRONTEND_URL` theo hostname thật: đăng nhập, làm mới và đăng xuất chỉ nhận request từ `FRONTEND_URL` hoặc `CORS_ORIGINS`, sai tên thì trả 403. Frontend: `NEXT_PUBLIC_API_URL=/api/v1`, `NEXT_PUBLIC_WS_URL=wss://BACKEND.onrender.com`, `BACKEND_PROXY_ORIGIN=https://BACKEND.onrender.com` (proxy để cookie là first-party). Google OAuth callback đi qua frontend: `https://FRONTEND.onrender.com/api/v1/oauth/google/callback`.
 9. `TRUST_PROXY_HEADERS=false` cho tới khi xác minh proxy ghi đè `X-Forwarded-For`.
 10. Bật pg_cron, pg_net, Vault; thêm secret `demo_backend_origin`, `demo_cron_secret` (bằng `CRON_SECRET`); chạy `supabase/setup-cron.sql` (UTC 01:00/01:30 = 08:00/08:30 Việt Nam, retry +2/+5 phút, khóa theo ngày chống trùng).
 

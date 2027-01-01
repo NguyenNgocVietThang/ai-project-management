@@ -3,11 +3,13 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import Depends
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.exceptions import UnauthorizedException
 from app.db.session import get_db
 from app.models.device_token import DeviceToken
+from app.repositories.user_repository import UserRepository
 from app.schemas.device import DeviceRegisterRequest
 
 # Giới hạn số thiết bị hoạt động mỗi người: tránh phình bảng trên Supabase Free và
@@ -23,8 +25,13 @@ class DeviceService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def register(self, user_id: int, data: DeviceRegisterRequest) -> DeviceToken:
-        """Upsert theo token."""
+    async def register(
+        self, user_id: int, data: DeviceRegisterRequest, *, session_version: int
+    ) -> DeviceToken:
+        """Upsert theo token. Khóa dòng user để phiên vừa bị thu hồi không gắn thêm được máy."""
+        owner = await UserRepository(self.db).get_by_id_for_update(user_id)
+        if owner is None or owner.auth_version != session_version:
+            raise UnauthorizedException("Could not validate credentials")
         now = _utcnow()
         device = await self.db.scalar(
             select(DeviceToken).where(DeviceToken.token == data.token).with_for_update()
@@ -55,6 +62,14 @@ class DeviceService:
             if stale.id != keep_id:
                 stale.revoked_at = now
         await self.db.flush()
+
+    async def revoke_all(self, user_id: int) -> None:
+        """Thu hồi mọi thiết bị đang hoạt động của một người."""
+        await self.db.execute(
+            update(DeviceToken)
+            .where(DeviceToken.user_id == user_id, DeviceToken.revoked_at.is_(None))
+            .values(revoked_at=_utcnow())
+        )
 
     async def unregister(self, user_id: int, token: str) -> None:
         """Thu hồi token của chính người gọi."""

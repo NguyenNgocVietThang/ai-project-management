@@ -1,10 +1,12 @@
 from typing import Annotated
+from urllib.parse import urlsplit
 
 from fastapi import Depends, Request
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.auth_cookies import MEDIA_COOKIE_NAME
+from app.core.config import settings
 from app.core.exceptions import ForbiddenException, UnauthorizedException
 from app.core.security import decode_token
 from app.core.token_revocation import is_revoked
@@ -83,7 +85,36 @@ async def get_current_verified_user(current_user: "CurrentUser") -> User:
     return current_user
 
 
+_optional_bearer = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
+
+
+async def get_current_user_if_any(
+    token: Annotated[str | None, Depends(_optional_bearer)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> User | None:
+    """Người đang đăng nhập nếu access token còn dùng được; None thay vì 401 khi không."""
+    if not token:
+        return None
+    try:
+        return await _user_from_token(token, db)
+    except (UnauthorizedException, ForbiddenException):
+        return None
+
+
+def require_trusted_origin(request: Request) -> None:
+    """Chặn trang lạ tạo, đổi hay hủy phiên trong trình duyệt người khác (CSRF đăng nhập). Trình
+    duyệt luôn gửi `Origin` ở POST; app di động và công cụ dòng lệnh không gửi."""
+    origin = request.headers.get("origin")
+    if origin is None or origin == settings.FRONTEND_URL.rstrip("/") or origin in settings.CORS_ORIGINS:
+        return
+    # Trang do chính máy chủ này phục vụ, ví dụ Swagger UI khi phát triển.
+    if urlsplit(origin).netloc == request.headers.get("host"):
+        return
+    raise ForbiddenException("Cross-site request refused")
+
+
 CurrentUser = Annotated[User, Depends(get_current_user)]
+OptionalCurrentUser = Annotated[User | None, Depends(get_current_user_if_any)]
 CurrentMediaUser = Annotated[User, Depends(get_current_user_media)]
 CurrentVerifiedUser = Annotated[User, Depends(get_current_verified_user)]
 

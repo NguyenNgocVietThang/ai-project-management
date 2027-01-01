@@ -42,6 +42,19 @@ def test_render_free_settings_accept_complete_local_mock_credentials():
     assert configured.JOBS_ENABLED is True
 
 
+def test_render_free_accepts_disabled_email_without_a_sender_or_key():
+    configured = Settings(
+        _env_file=None,
+        **{
+            **FREE_SAFE,
+            "EMAIL_PROVIDER": "disabled",
+            "RESEND_API_KEY": "",
+            "EMAIL_FROM": "noreply@projectmanagement.com",
+        },
+    )
+    assert configured.EMAIL_PROVIDER == "disabled"
+
+
 @pytest.mark.parametrize("override, expected", [
     ({"JOBS_ENABLED": False}, "durable job runner"),
     ({"EMAIL_PROVIDER": "smtp"}, "HTTPS"),

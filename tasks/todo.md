@@ -23,3 +23,6 @@ Kế hoạch đồ án theo bước: [thesis-revision-plan.md](thesis-revision-p
 - [ ] Task đã lưu trữ vẫn bị tính trong `project_task_counts` (dashboard và investor).
 - [ ] Lỗi cấp quyền investor từ backend hiển thị tiếng Anh; cấp đồng thời hai lần có thể trả 500.
 - [ ] Thu hồi device token khi đổi mật khẩu; rate limit `/auth/refresh` theo thiết bị; chế độ bảo trì chưa chặn API.
+- [ ] Khi tắt email: trang quên mật khẩu vẫn hứa gửi liên kết; app Android chỉ báo lỗi chung cho tài khoản chưa xác minh; Admin không có nút đánh dấu đã xác minh.
+- [ ] Đăng nhập Google vào tài khoản chưa xác minh sẽ gỡ mật khẩu mà không báo; app Android phải đặt mật khẩu mới trên web.
+- [ ] Email khác chữ hoa thường tạo được hai tài khoản.

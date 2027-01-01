@@ -102,8 +102,10 @@ class UserService:
         ]
 
     async def change_password(self, current_user: User, data: ChangePasswordRequest) -> None:
+        # Lấy trước khi khóa dòng: lần nạp lại sẽ ghi đè phiên bản trên cùng đối tượng này.
+        session_version = current_user.auth_version
         user = await self.users.get_by_id_for_update(current_user.id)
-        if user is None or not user.is_active:
+        if user is None or not user.is_active or user.auth_version != session_version:
             raise UnauthorizedException("Could not validate credentials")
 
         if user.hashed_password:
@@ -243,8 +245,9 @@ class UserService:
         current_user: User,
         data: DeleteAccountRequest,
     ) -> None:
+        session_version = current_user.auth_version
         user = await self.users.get_by_id_for_update(current_user.id)
-        if user is None or not user.is_active:
+        if user is None or not user.is_active or user.auth_version != session_version:
             raise UnauthorizedException("Could not validate credentials")
         if not secrets.compare_digest(data.username, user.username):
             raise BadRequestException("Username confirmation does not match")

@@ -131,7 +131,8 @@ class Settings(BaseSettings):
     SMTP_SSL_TLS: bool = False
     SMTP_USE_CREDENTIALS: bool = True
     SMTP_VALIDATE_CERTS: bool = True
-    EMAIL_PROVIDER: Literal["smtp", "resend"] = "smtp"
+    # `disabled`: chưa có sender; không tạo job email, quên mật khẩu và gửi lại xác minh trả 503.
+    EMAIL_PROVIDER: Literal["smtp", "resend", "disabled"] = "smtp"
     RESEND_API_KEY: str = ""
     EMAIL_HTTP_TIMEOUT_SECONDS: float = 15.0
 
@@ -183,8 +184,8 @@ class Settings(BaseSettings):
         if self.DEPLOYMENT_PROFILE == "render_free":
             if not self.JOBS_ENABLED:
                 problems.append("Render Free requires the durable job runner")
-            if self.EMAIL_PROVIDER != "resend":
-                problems.append("Render Free requires email over HTTPS (resend)")
+            if self.EMAIL_PROVIDER == "smtp":
+                problems.append("Render Free requires email over HTTPS (resend) or disabled")
             if self.STORAGE_PROVIDER != "supabase":
                 problems.append("Render Free requires private Supabase Storage")
             if self.SECURITY_STATE_BACKEND != "database":

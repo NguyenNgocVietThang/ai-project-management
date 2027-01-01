@@ -34,6 +34,12 @@ class ResetPasswordRequest(BaseModel):
         return validate_password_policy(value)
 
 
+class VerifyEmailRequest(BaseModel):
+    token: str = Field(..., min_length=1, max_length=512)
+    # Mật khẩu đang có của tài khoản nên không kiểm chính sách; bỏ trống khi đã có phiên đúng.
+    password: str | None = Field(default=None, max_length=100)
+
+
 class TokenResponse(BaseModel):
     """Cặp token nội bộ. KHÔNG dùng làm response model cho route trình duyệt —
     xem AccessTokenResponse."""

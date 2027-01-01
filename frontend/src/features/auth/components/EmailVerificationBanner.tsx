@@ -46,7 +46,7 @@ export function EmailVerificationBanner({
             <h2 id="email-verification-title" className="text-body font-medium text-foreground">
                {tAccount('verifyYourEmailAddress')} </h2>
             <p className="mt-1 max-w-prose-ui break-words text-body-sm text-muted-foreground">
-               {tAccount('weSentAVerificationLinkTo')} {email} {tAccount('youCanContinueUsingYourAccountWhileYouVerifyIt')} </p>
+               {tAccount('unverifiedAddressPrefix')} {email} {tAccount('unverifiedAddressDetail')} </p>
           </div>
         </div>
         <Button

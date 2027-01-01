@@ -12,7 +12,7 @@ Phiên bản 2.5. Tài liệu liên quan: [brd.md](brd.md), [design.md](design.m
 | AUTH-03 | RBAC: 34 quyền gán cho 7 vai trò, vai trò gán cho người dùng. |
 | AUTH-04 | Đăng nhập Google OAuth 2.0, tự liên kết tài khoản theo email. |
 | AUTH-05 | Quên/đặt lại mật khẩu qua email, token dùng một lần (TTL 1 giờ). |
-| AUTH-06 | Xác thực email, bật cờ `email_verified`. |
+| AUTH-06 | Xác thực email, bật cờ `email_verified`: cần link trong thư cùng phiên đăng nhập hoặc mật khẩu của đúng tài khoản. |
 | AUTH-07 | `GET /api/v1/auth/me` trả người dùng kèm `roles` và `permissions`. |
 
 | Vai trò | Quyền chính |

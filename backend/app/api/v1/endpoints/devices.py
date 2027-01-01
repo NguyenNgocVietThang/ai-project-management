@@ -23,7 +23,9 @@ async def register_device(
     current_user: CurrentUser,
 ):
     """Đăng ký hoặc làm mới token thiết bị của người dùng hiện tại (idempotent)."""
-    return await service.register(current_user.id, body)
+    return await service.register(
+        current_user.id, body, session_version=current_user.auth_version
+    )
 
 
 @router.delete("/{token}", status_code=status.HTTP_204_NO_CONTENT)

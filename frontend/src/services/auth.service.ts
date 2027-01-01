@@ -80,10 +80,9 @@ export const authService = {
     return data
   },
 
-  async verifyEmail(token: string): Promise<AuthMessageResponse> {
-    const { data } = await api.get<AuthMessageResponse>('/auth/verify-email', {
-      params: { token },
-    })
+  async verifyEmail(token: string, password?: string): Promise<AuthMessageResponse> {
+    // Không có mật khẩu thì máy chủ chỉ chấp nhận khi đang đăng nhập đúng tài khoản.
+    const { data } = await api.post<AuthMessageResponse>('/auth/verify-email', { token, password })
     return data
   },
 

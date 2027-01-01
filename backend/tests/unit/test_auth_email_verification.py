@@ -2,7 +2,7 @@ import hashlib
 import logging
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 from urllib.parse import parse_qs, urlparse
 
 import httpx
@@ -19,6 +19,7 @@ from app.services.oauth_service import OAuthService
 
 def build_service(user=None) -> tuple[AuthService, AsyncMock]:
     db = AsyncMock()
+    db.add = MagicMock()
     service = AuthService(db)
     service.users = SimpleNamespace(
         get_by_email_verification_token_hash_for_update=AsyncMock(return_value=user),
@@ -85,6 +86,7 @@ async def test_valid_verification_token_is_one_time_and_handles_database_timezon
     if naive_expiry:
         expires_at = expires_at.replace(tzinfo=None)
     user = SimpleNamespace(
+        id=21,
         email_verified=False,
         email_verification_token_hash=hashlib.sha256(token.encode()).hexdigest(),
         email_verification_expires_at=expires_at,
@@ -92,7 +94,7 @@ async def test_valid_verification_token_is_one_time_and_handles_database_timezon
     service, db = build_service(user)
     service.users.get_by_email_verification_token_hash_for_update.side_effect = [user, None]
 
-    await service.verify_email(token)
+    await service.verify_email(token, session_user=user)
 
     assert user.email_verified is True
     assert user.email_verification_token_hash is None
@@ -269,10 +271,12 @@ async def test_oauth_merges_into_local_account_when_provider_verified_the_email(
         email_verification_expires_at=datetime.now(UTC) + timedelta(hours=1),
     )
     db = AsyncMock()
+    db.add = MagicMock()
     service = OAuthService(db)
     service.users = SimpleNamespace(
         get_by_google_id=AsyncMock(return_value=None),
         get_by_email=AsyncMock(return_value=existing_user),
+        get_by_id_for_update=AsyncMock(return_value=existing_user),
     )
 
     user = await service._get_or_create_social_user(

@@ -164,6 +164,7 @@ async def connect_social_account(
         provider,
         mode="link",
         user_id=current_user.id,
+        auth_version=current_user.auth_version or 0,
     )
     # Đặt cookie tại đây vì đây là response cuối cùng còn tới được trình duyệt trước khi rời
     # sang tên miền provider.

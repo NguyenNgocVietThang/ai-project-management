@@ -29,11 +29,15 @@ async def run_cpm(ctx):
 
 
 async def run_email(ctx):
+    from app.core.config import settings
     from app.utils.email import (
         send_email_verification_email,
         send_password_reset_email,
         send_project_invitation_email,
     )
+    # Job xếp hàng trước khi tắt email: dừng hẳn, không thử lại.
+    if settings.EMAIL_PROVIDER == "disabled":
+        raise PermanentJobError("email_unconfigured")
     now = datetime.now(UTC)
     if ctx.job.request_dispatched_at and now >= aware(ctx.job.request_dispatched_at) + timedelta(hours=23):
         raise PermanentJobError("email_expired")

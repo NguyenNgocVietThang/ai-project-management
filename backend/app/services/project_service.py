@@ -306,13 +306,14 @@ class ProjectService:
             new_values={"user_id": member.id, "role_id": role.id, "role": role.name},
             description=f"Added {member.full_name} as {role.name}",
         )
-        await enqueue(self.db, "email.invite", {
-            "user_id": member.id, "inviter_name": inviter.full_name,
-            "project_name": project.name, "role_name": role.name,
-            "link": f"{settings.FRONTEND_URL.rstrip('/')}/projects/{project.id}/overview",
-        }, f"email:invite:{project.id}:{member.id}:{uuid.uuid4().hex}",
-            owner_id=member.id, project_id=project.id,
-            expires_at=datetime.now(UTC) + timedelta(hours=23))
+        if settings.EMAIL_PROVIDER != "disabled":
+            await enqueue(self.db, "email.invite", {
+                "user_id": member.id, "inviter_name": inviter.full_name,
+                "project_name": project.name, "role_name": role.name,
+                "link": f"{settings.FRONTEND_URL.rstrip('/')}/projects/{project.id}/overview",
+            }, f"email:invite:{project.id}:{member.id}:{uuid.uuid4().hex}",
+                owner_id=member.id, project_id=project.id,
+                expires_at=datetime.now(UTC) + timedelta(hours=23))
         row = await self.repo.get_member(project_id, member.id)
         return ProjectMemberResponse(
             user=UserSummary.model_validate(row[0]),

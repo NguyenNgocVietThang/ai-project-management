@@ -426,13 +426,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        get?: never;
+        put?: never;
         /**
          * Verify Email
-         * @description Xác thực token xác minh email one-time hợp lệ.
+         * @description Cần token trong thư, cộng phiên của đúng tài khoản đó hoặc mật khẩu của nó.
          */
-        get: operations["verify_email_api_v1_auth_verify_email_get"];
-        put?: never;
-        post?: never;
+        post: operations["verify_email_api_v1_auth_verify_email_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5365,6 +5365,13 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** VerifyEmailRequest */
+        VerifyEmailRequest: {
+            /** Password */
+            password?: string | null;
+            /** Token */
+            token: string;
+        };
         /** VersionDiffResponse */
         VersionDiffResponse: {
             base: components["schemas"]["ProjectVersionResponse"];
@@ -6136,16 +6143,18 @@ export interface operations {
             };
         };
     };
-    verify_email_api_v1_auth_verify_email_get: {
+    verify_email_api_v1_auth_verify_email_post: {
         parameters: {
-            query?: {
-                token?: string | null;
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyEmailRequest"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

@@ -263,7 +263,7 @@ async def test_oauth_link_state_binds_provider_mode_user_and_browser():
 
     with patch("app.core.oauth_state_store.get_redis", return_value=FakeRedis()):
         state, secret, challenge = await service.start_flow(
-            "google", mode="link", user_id=7
+            "google", mode="link", user_id=7, auth_version=0
         )
         assert challenge, "Google phải dùng PKCE"
 
@@ -297,7 +297,9 @@ async def test_oauth_state_is_rejected_for_a_different_provider():
             return store.pop(key, None)
 
     with patch("app.core.oauth_state_store.get_redis", return_value=FakeRedis()):
-        state, secret, _ = await service.start_flow("google", mode="link", user_id=7)
+        state, secret, _ = await service.start_flow(
+            "google", mode="link", user_id=7, auth_version=0
+        )
         with pytest.raises(HTTPException):
             await service.consume_flow(state, secret, "other-provider")
 
@@ -311,7 +313,7 @@ async def test_oauth_link_rejects_provider_account_owned_by_another_user():
         get_by_id_for_update=AsyncMock(return_value=user),
         get_by_google_id=AsyncMock(return_value=other),
     )
-    state = OAuthState(provider="google", mode="link", user_id=user.id)
+    state = OAuthState(provider="google", mode="link", user_id=user.id, auth_version=0)
 
     with pytest.raises(HTTPException) as error:
         await service.link_social_account(
@@ -329,7 +331,7 @@ async def test_oauth_link_connects_provider_without_issuing_tokens():
         get_by_id_for_update=AsyncMock(return_value=user),
         get_by_google_id=AsyncMock(return_value=None),
     )
-    state = OAuthState(provider="google", mode="link", user_id=user.id)
+    state = OAuthState(provider="google", mode="link", user_id=user.id, auth_version=0)
 
     linked = await service.link_social_account(
         state,

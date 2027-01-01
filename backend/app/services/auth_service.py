@@ -40,6 +40,7 @@ from app.models.audit_log import AuditLog
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth import RegisterRequest, ResetPasswordRequest, TokenResponse
+from app.services.account_claim import evict_prior_holder
 from app.services.job_service import enqueue
 
 logger = logging.getLogger(__name__)
@@ -49,6 +50,10 @@ INVALID_RESET_TOKEN_MESSAGE = "Invalid or expired reset token"
 EMAIL_VERIFICATION_EXPIRES_HOURS = 24
 EMAIL_VERIFICATION_RESEND_COOLDOWN_SECONDS = 60
 INVALID_EMAIL_VERIFICATION_TOKEN_MESSAGE = "Invalid or expired email verification token"
+EMAIL_DISABLED_MESSAGE = "Email delivery is disabled on this server"
+VERIFY_PASSWORD_REQUIRED_MESSAGE = "Enter your account password to verify this email"
+VERIFY_WRONG_PASSWORD_MESSAGE = "Incorrect password"
+VERIFY_PAUSED_MESSAGE = "Too many failed attempts. Please try again later."
 
 
 class AuthService:
@@ -77,6 +82,9 @@ class AuthService:
             email_verified=False,
         )
         user = await self.users.create(user)
+        # Email tắt: tài khoản vẫn chưa xác minh (không tự xác minh địa chỉ chưa chứng minh).
+        if settings.EMAIL_PROVIDER == "disabled":
+            return user
         raw_token = await self._replace_email_verification_token(user)
         verification_link = self._email_verification_link(raw_token)
 
@@ -154,6 +162,9 @@ class AuthService:
 
     async def request_password_reset(self, email: str) -> None:
         """Tạo token dùng một lần và đưa email vào hàng đợi mà không tiết lộ trạng thái tài khoản."""
+        # Kiểm tra trước khi tra user để câu trả lời không phụ thuộc email có tồn tại hay không.
+        if settings.EMAIL_PROVIDER == "disabled":
+            raise ServiceUnavailableException(EMAIL_DISABLED_MESSAGE)
         user = await self.users.get_by_email(email)
         if user is None:
             return
@@ -184,6 +195,10 @@ class AuthService:
         if expires_at <= datetime.now(UTC):
             raise BadRequestException(INVALID_RESET_TOKEN_MESSAGE)
 
+        # Link đặt lại đến được hộp thư nên người này là chủ email.
+        if not user.email_verified:
+            await evict_prior_holder(self.db, user)
+
         user.hashed_password = hash_password(data.new_password)
         user.auth_version = (getattr(user, "auth_version", 0) or 0) + 1
         user.password_reset_token_hash = None
@@ -198,7 +213,13 @@ class AuthService:
         # trạng thái khoá sẽ phạt chính nạn nhân của cuộc tấn công brute-force.
         await clear_login_failures(user.email)
 
-    async def verify_email(self, token: str | None) -> None:
+    async def verify_email(
+        self,
+        token: str | None,
+        *,
+        password: str | None = None,
+        session_user: User | None = None,
+    ) -> None:
         if not token:
             raise BadRequestException(INVALID_EMAIL_VERIFICATION_TOKEN_MESSAGE)
 
@@ -211,10 +232,29 @@ class AuthService:
         if expires_at <= datetime.now(UTC):
             raise BadRequestException(INVALID_EMAIL_VERIFICATION_TOKEN_MESSAGE)
 
+        # Link chỉ chứng minh đọc được hộp thư. Còn phải là người giữ tài khoản, nếu không chủ email
+        # bấm vào là xác minh hộ tài khoản người khác tạo bằng địa chỉ của họ.
+        if session_user is None or session_user.id != user.id:
+            await self._require_account_password(user, password)
+
         user.email_verified = True
         user.email_verification_token_hash = None
         user.email_verification_expires_at = None
+        self._audit("EMAIL_VERIFIED", user_id=user.id, description="Verified by account holder")
         await self.db.flush()
+
+    async def _require_account_password(self, user: User, password: str | None) -> None:
+        if not password:
+            raise ForbiddenException(VERIFY_PASSWORD_REQUIRED_MESSAGE)
+        # Bộ đếm riêng: gõ sai ở đây không khóa đăng nhập của ai.
+        throttle_key = f"verify:{user.id}"
+        locked_for = await seconds_until_unlocked(throttle_key)
+        if locked_for:
+            raise TooManyRequestsException(VERIFY_PAUSED_MESSAGE, retry_after=locked_for)
+        if user.hashed_password is None or not verify_password(password, user.hashed_password):
+            await record_login_failure(throttle_key)
+            raise ForbiddenException(VERIFY_WRONG_PASSWORD_MESSAGE)
+        await clear_login_failures(throttle_key)
 
     async def resend_email_verification(self, user_id: int) -> bool:
         """Đưa token mới vào hàng đợi, áp cooldown dưới row lock; False nếu đã xác minh. Lỗi hàng
@@ -224,6 +264,8 @@ class AuthService:
             raise UnauthorizedException("Could not validate credentials")
         if user.email_verified:
             return False
+        if settings.EMAIL_PROVIDER == "disabled":
+            raise ServiceUnavailableException(EMAIL_DISABLED_MESSAGE)
 
         now = datetime.now(UTC)
         if user.email_verification_expires_at is not None:

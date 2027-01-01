@@ -102,13 +102,13 @@ async def test_oauth_browser_binding_survives_loss_and_consumes_once(durable_sto
 
 @pytest.mark.asyncio
 async def test_exchange_and_ws_ticket_are_durable_single_use(durable_store):
-    exchange = await oauth_exchange.issue("test-access", "test-refresh")
+    exchange, browser = await oauth_exchange.issue("test-access", "test-refresh")
     ticket = await ws_tickets.issue(7, 4)
     with patch("app.core.oauth_exchange.get_redis", side_effect=RuntimeError("Redis lost")), patch(
         "app.core.ws_tickets.get_redis", side_effect=RuntimeError("Redis lost")
     ):
-        assert await oauth_exchange.redeem(exchange) == ("test-access", "test-refresh")
-        assert await oauth_exchange.redeem(exchange) is None
+        assert await oauth_exchange.redeem(exchange, browser) == ("test-access", "test-refresh")
+        assert await oauth_exchange.redeem(exchange, browser) is None
         results = await asyncio.gather(*(ws_tickets.redeem(ticket) for _ in range(12)))
         assert results.count({"user_id": 7, "auth_version": 4}) == 1
         assert results.count(None) == 11
@@ -199,7 +199,7 @@ async def test_database_failure_never_falls_back_to_redis(durable_store, monkeyp
         lambda: oauth_state_store.issue({"mode": "login"}),
         lambda: oauth_state_store.consume("state", "browser"),
         lambda: oauth_exchange.issue("access", "refresh"),
-        lambda: oauth_exchange.redeem("exchange"),
+        lambda: oauth_exchange.redeem("exchange", "browser"),
         lambda: ws_tickets.issue(1, 0),
         lambda: ws_tickets.redeem("ticket"),
     ]

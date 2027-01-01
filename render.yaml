@@ -50,8 +50,9 @@ services:
           type: keyvalue
           name: ai-project-redis
           property: connectionString
+      # Demo chưa có sender nên tắt email; đổi thành resend khi đã có RESEND_API_KEY và EMAIL_FROM.
       - key: EMAIL_PROVIDER
-        value: resend
+        value: disabled
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM

@@ -5,6 +5,7 @@ from fastapi.responses import RedirectResponse
 
 from app.core.config import settings
 from app.core.exceptions import BadRequestException
+from app.core.oauth_exchange import EXCHANGE_COOKIE_NAME, exchange_cookie_kwargs
 from app.core.oauth_exchange import issue as issue_exchange_code
 from app.core.oauth_state_store import (
     STATE_COOKIE_NAME,
@@ -73,13 +74,17 @@ async def _handle_callback(
         # Redirect chỉ mang theo một mã dùng một lần, không bao giờ mang chính các token —
         # xem app/core/oauth_exchange.py để biết lý do.
         try:
-            code = await issue_exchange_code(tokens.access_token, tokens.refresh_token)
+            code, browser_secret = await issue_exchange_code(
+                tokens.access_token, tokens.refresh_token
+            )
         except Exception as exc:
             raise BadRequestException(
                 "Sign-in is temporarily unavailable. Please try again."
             ) from exc
         query = urlencode({"code": code})
-        return _finish(f"/oauth-callback?{query}")
+        response = _finish(f"/oauth-callback?{query}")
+        response.set_cookie(EXCHANGE_COOKIE_NAME, browser_secret, **exchange_cookie_kwargs())
+        return response
     except HTTPException as exc:
         message = str(exc.detail)
     except Exception:

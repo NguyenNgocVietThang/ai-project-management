@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Request, Response, status
+from fastapi import APIRouter, Depends, Request, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
 
 from app.core.auth_cookies import (
@@ -9,8 +9,9 @@ from app.core.auth_cookies import (
     read_refresh_token,
     set_session_cookies,
 )
-from app.core.dependencies import CurrentUser
+from app.core.dependencies import CurrentUser, OptionalCurrentUser, require_trusted_origin
 from app.core.exceptions import ServiceUnavailableException, UnauthorizedException
+from app.core.oauth_exchange import EXCHANGE_COOKIE_NAME, exchange_cookie_kwargs
 from app.core.oauth_exchange import redeem as redeem_exchange_code
 from app.core.rate_limit import (
     EMAIL_VERIFY_LIMIT,
@@ -32,6 +33,7 @@ from app.schemas.auth import (
     RefreshRequest,
     RegisterRequest,
     ResetPasswordRequest,
+    VerifyEmailRequest,
     WebSocketTicketResponse,
 )
 from app.schemas.common import MessageResponse
@@ -71,7 +73,9 @@ async def register(request: Request, body: RegisterRequest, auth_service: AuthSe
     return user
 
 
-@router.post("/login", response_model=SessionResponse)
+@router.post(
+    "/login", response_model=SessionResponse, dependencies=[Depends(require_trusted_origin)]
+)
 @limiter.limit(LOGIN_LIMIT)
 async def login(
     request: Request,
@@ -90,7 +94,9 @@ async def login(
     return _session_response(request, response, tokens.access_token, tokens.refresh_token)
 
 
-@router.post("/refresh", response_model=SessionResponse)
+@router.post(
+    "/refresh", response_model=SessionResponse, dependencies=[Depends(require_trusted_origin)]
+)
 @limiter.limit(REFRESH_LIMIT)
 async def refresh_token(
     request: Request,
@@ -118,7 +124,11 @@ async def refresh_token(
     )
 
 
-@router.post("/oauth/exchange", response_model=SessionResponse)
+@router.post(
+    "/oauth/exchange",
+    response_model=SessionResponse,
+    dependencies=[Depends(require_trusted_origin)],
+)
 @limiter.limit(LOGIN_LIMIT)
 async def exchange_oauth_code(
     request: Request, response: Response, body: OAuthExchangeRequest
@@ -129,16 +139,20 @@ async def exchange_oauth_code(
     trong lịch sử duyệt web hoặc log proxy sau khi SPA đã dùng sẽ vô hiệu.
     """
     try:
-        tokens = await redeem_exchange_code(body.code)
+        tokens = await redeem_exchange_code(body.code, request.cookies.get(EXCHANGE_COOKIE_NAME))
     except Exception as exc:
         raise UnauthorizedException("Sign-in link is no longer valid") from exc
     if tokens is None:
         raise UnauthorizedException("Sign-in link is no longer valid")
     access_token, refresh_token = tokens
+    if EXCHANGE_COOKIE_NAME in request.cookies:
+        response.delete_cookie(EXCHANGE_COOKIE_NAME, path=exchange_cookie_kwargs()["path"])
     return _session_response(request, response, access_token, refresh_token)
 
 
-@router.post("/logout", response_model=MessageResponse)
+@router.post(
+    "/logout", response_model=MessageResponse, dependencies=[Depends(require_trusted_origin)]
+)
 async def logout(
     request: Request,
     response: Response,
@@ -190,15 +204,16 @@ async def reset_password(
     return MessageResponse(message="Password reset successful")
 
 
-@router.get("/verify-email", response_model=MessageResponse)
+@router.post("/verify-email", response_model=MessageResponse)
 @limiter.limit(EMAIL_VERIFY_LIMIT)
 async def verify_email(
     request: Request,
+    body: VerifyEmailRequest,
     auth_service: AuthServiceDep,
-    token: str | None = Query(default=None),
+    session_user: OptionalCurrentUser,
 ):
-    """Xác thực token xác minh email one-time hợp lệ."""
-    await auth_service.verify_email(token)
+    """Cần token trong thư, cộng phiên của đúng tài khoản đó hoặc mật khẩu của nó."""
+    await auth_service.verify_email(body.token, password=body.password, session_user=session_user)
     return MessageResponse(message=EMAIL_VERIFIED_MESSAGE)
 
 

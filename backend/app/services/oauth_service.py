@@ -28,6 +28,7 @@ from app.models.audit_log import AuditLog
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth import TokenResponse
+from app.services.account_claim import evict_prior_holder
 
 SUPPORTED_PROVIDERS = {"google"}
 STATE_MAX_AGE_SECONDS = 15 * 60
@@ -38,6 +39,8 @@ class OAuthState:
     provider: str
     mode: str
     user_id: int | None
+    # Chỉ dùng cho mode=link: phiên bản phiên của người mở luồng.
+    auth_version: int | None = None
 
 
 class OAuthService:
@@ -51,11 +54,12 @@ class OAuthService:
         *,
         mode: str = "login",
         user_id: int | None = None,
+        auth_version: int | None = None,
     ) -> tuple[str, str, str | None]:
         """Bắt đầu một luồng OAuth, trả về `(state, browser_secret, code_challenge)`."""
         if provider not in SUPPORTED_PROVIDERS or mode not in {"login", "link"}:
             raise BadRequestException("Unsupported OAuth request")
-        if mode == "link" and user_id is None:
+        if mode == "link" and (user_id is None or auth_version is None):
             raise BadRequestException("A user is required to link an OAuth account")
 
         verifier = new_code_verifier()
@@ -65,6 +69,7 @@ class OAuthService:
                     "provider": provider,
                     "mode": mode,
                     "user_id": user_id,
+                    "auth_version": auth_version,
                     "code_verifier": verifier,
                 }
             )
@@ -93,14 +98,17 @@ class OAuthService:
         provider = payload.get("provider")
         mode = payload.get("mode")
         user_id = payload.get("user_id")
+        auth_version = payload.get("auth_version")
         if provider != expected_provider or provider not in SUPPORTED_PROVIDERS:
             raise BadRequestException("Invalid or expired OAuth state parameter")
         if mode not in {"login", "link"}:
             raise BadRequestException("Invalid or expired OAuth state parameter")
-        if mode == "link" and user_id is None:
+        if mode == "link" and (user_id is None or auth_version is None):
             raise BadRequestException("Invalid or expired OAuth state parameter")
         return (
-            OAuthState(provider=provider, mode=mode, user_id=user_id),
+            OAuthState(
+                provider=provider, mode=mode, user_id=user_id, auth_version=auth_version
+            ),
             payload.get("code_verifier"),
         )
 
@@ -221,6 +229,12 @@ class OAuthService:
                         "An account with this email already exists. Sign in with your "
                         "password and link this provider from your profile settings."
                     )
+                # Khóa dòng để lệnh đổi mật khẩu chạy song song không ghi đè việc thu hồi.
+                user = await self.users.get_by_id_for_update(user.id)
+                if user is None or user.is_active is False:
+                    raise UnauthorizedException("Account is inactive")
+                if not user.email_verified:
+                    await evict_prior_holder(self.db, user)
                 user.google_id = provider_id
                 if avatar_url and not user.avatar_url:
                     user.avatar_url = avatar_url
@@ -270,6 +284,9 @@ class OAuthService:
         user = await self.users.get_by_id_for_update(state.user_id)
         if user is None or not user.is_active:
             raise UnauthorizedException("Account is inactive")
+        # Phiên mở luồng đã bị thu hồi thì luồng cũng hết hiệu lực.
+        if (user.auth_version or 0) != state.auth_version:
+            raise UnauthorizedException("Sign-in link is no longer valid")
 
         provider_id = user_info["id"]
         existing = await self.users.get_by_google_id(provider_id)
